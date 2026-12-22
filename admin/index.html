@@ -49,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 4px
 <div id="app" class="oculto">
  <div id="mapa">
   <div class="tools"><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
-  <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
+  <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre (el color del área si tiene)</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
   <div class="tip" id="tip"></div>
  </div>
  <aside id="side">
@@ -63,7 +63,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 4px
 <script>
 var K = leer('adK'), INV = {}, INVL = [], AS = {}, CFG = { areas: [], secarea: {}, puertas: [] }, SEL = {}, SECS = {}, SEATS = {}, ELSEAT = {};
 var NS = 'http://www.w3.org/2000/svg', PALETA = ['#4db6f5', '#ff4174', '#ffa368', '#a78bfa', '#34d399', '#f472b6', '#fbbf24', '#60a5fa'];
-var ELEG = null, ELEG_P = 'inv', lazo = false, vb = { x: 0, y: 0, w: ARENA.w, h: ARENA.h }, tabAct = 'asignar';
+var SR = 26, ELEG = null, ELEG_P = 'inv', lazo = false, vb = { x: 0, y: 0, w: ARENA.w, h: ARENA.h }, tabAct = 'asignar';
 
 function skey(sid, f, n) { return sid + '|' + f + '|' + n; }
 function aviso(t, ms) { var e = $('estado'); e.textContent = t; e.style.display = 'block'; clearTimeout(aviso.t); aviso.t = setTimeout(function () { e.style.display = 'none'; }, ms || 2200); }
@@ -117,11 +117,11 @@ function dibujar() {
     }); });
   });
   SVG.addEventListener('pointerdown', pd); SVG.addEventListener('pointermove', pm); SVG.addEventListener('pointerup', pu); SVG.addEventListener('pointercancel', pu);
-  SVG.addEventListener('wheel', function (e) { e.preventDefault(); zoom(e.deltaY < 0 ? .8 : 1.25, e.clientX, e.clientY); }, { passive: false });
+  SVG.addEventListener('wheel', function (e) { e.preventDefault(); var d = Math.max(-60, Math.min(60, e.deltaY)); zoom(Math.exp(d * 0.0012), e.clientX, e.clientY); }, { passive: false });
   m.addEventListener('pointerleave', function () { $('tip').style.display = 'none'; });
   ajustar();
 }
-function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); GP.style.display = vb.w > 5200 ? 'none' : ''; GL.style.display = vb.w < 3000 ? 'none' : ''; }
+function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); var nsr = vb.w > 6000 ? 26 : vb.w > 3500 ? 20 : 15; if (nsr !== SR) { SR = nsr; for (var k in ELSEAT) if (!SEL[k]) ELSEAT[k].setAttribute('r', SR); } GL.style.display = vb.w < 3000 ? 'none' : ''; }
 function ajustar() { vb = { x: 0, y: 0, w: ARENA.w, h: ARENA.h }; var r = $('mapa').getBoundingClientRect(), a = r.width / r.height, b = ARENA.w / ARENA.h; if (a > b) { vb.w = ARENA.h * a; vb.x = -(vb.w - ARENA.w) / 2; } else { vb.h = ARENA.w / a; vb.y = -(vb.h - ARENA.h) / 2; } setVB(); }
 function aSVG(cx, cy) { var r = $('mapa').getBoundingClientRect(), esc = Math.min(r.width / vb.w, r.height / vb.h), ox = (r.width - vb.w * esc) / 2, oy = (r.height - vb.h * esc) / 2; return { x: vb.x + (cx - r.left - ox) / esc, y: vb.y + (cy - r.top - oy) / esc, esc: esc }; }
 function zoom(f, cx, cy) {
@@ -180,12 +180,12 @@ function colorSeat(k) {
   var a = AS[k]; if (SEL[k]) return '#ffa368';
   if (a && a.est === 'bloqueado') return '#fe0000';
   if (a && a.inv) { var i = INV[a.inv]; return i && i.estado === 'confirmó' ? '#12b76a' : '#f5a524'; }
-  return '#cfd6ff';
+  var ar = areaDe(SEATS[k].s.id); return ar ? ar.color : '#cfd6ff';
 }
 function pintar() {
   if (!window.SVG) return;
-  Object.keys(ELSEAT).forEach(function (k) { var c = ELSEAT[k], sel = SEL[k] ? 1 : 0; c.setAttribute('fill', colorSeat(k)); c.setAttribute('r', sel ? 21 : 15); c.setAttribute('stroke', sel ? '#fff' : 'none'); c.setAttribute('stroke-width', sel ? 6 : 0); });
-  ARENA.secs.forEach(function (s) { var ar = areaDe(s.id); s.el.setAttribute('fill', ar ? ar.color + '55' : 'rgba(255,255,255,.06)'); var asg = s.ga ? gaCuenta(s.id) : 0; });
+  Object.keys(ELSEAT).forEach(function (k) { var c = ELSEAT[k], sel = SEL[k] ? 1 : 0; c.setAttribute('fill', colorSeat(k)); c.setAttribute('r', sel ? SR + 6 : SR); c.setAttribute('stroke', sel ? '#fff' : 'none'); c.setAttribute('stroke-width', sel ? 6 : 0); });
+  ARENA.secs.forEach(function (s) { var ar = areaDe(s.id); s.el.setAttribute('fill', ar ? ar.color + '1f' : 'rgba(255,255,255,.04)'); var asg = s.ga ? gaCuenta(s.id) : 0; });
   var cab = $('cab'); if (cab) cab.textContent = Object.keys(AS).filter(function (k) { return AS[k].inv; }).length + ' lugares asignados · ' + Object.keys(SEL).length + ' seleccionados';
   ['asignar', 'areas', 'resumen'].forEach(function (t) { $('t-' + t).classList.toggle('oculto', t !== tabAct); });
   if (tabAct === 'asignar') vAsignar(); else if (tabAct === 'areas') vAreas(); else vResumen();
@@ -346,7 +346,7 @@ function csv() {
 
 /* ---------- arranque ---------- */
 document.addEventListener('click', function (ev) { var b = ev.target.closest('.tabs button'); if (b) { tabAct = b.dataset.t; Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (x) { x.classList.toggle('on', x === b); }); var e = $('t-areas'); delete e.dataset.edit; delete $('t-resumen').dataset.imp; pintar(); } });
-$('b-mas').onclick = function () { zoom(.7); }; $('b-menos').onclick = function () { zoom(1.4); }; $('b-fit').onclick = ajustar;
+$('b-mas').onclick = function () { zoom(.8); }; $('b-menos').onclick = function () { zoom(1.25); }; $('b-fit').onclick = ajustar;
 $('b-limpiar').onclick = function () { SEL = {}; SELSEC = null; pintar(); };
 $('b-lazo').onclick = function () { lazo = !lazo; this.classList.toggle('on', lazo); $('mapa').classList.toggle('sel', lazo); };
 $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').value.replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toUpperCase(); $('l-err').classList.add('oculto'); cargar(true); };
