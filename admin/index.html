@@ -106,7 +106,7 @@ function guardarCfg(c) { return api({ a: 'as_cfg', k: K, c: c, v: JSON.stringify
 function dibujar() {
   var m = $('mapa'), svg = mk('svg', { viewBox: vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h, preserveAspectRatio: 'xMidYMid meet' });
   m.insertBefore(svg, m.firstChild); window.SVG = svg;
-  mk('image', { href: 'plano.svg', x: 0, y: 0, width: ARENA.w, height: ARENA.h, opacity: .12 }, svg);
+  mk('image', { href: 'plano.svg', x: 0, y: 0, width: ARENA.w, height: ARENA.h, opacity: .06 }, svg);
   var gs = mk('g', {}, svg), gl = mk('g', { 'pointer-events': 'none' }, svg), gp = mk('g', {}, svg); window.GP = gp; window.GL = gl;
   ARENA.secs.forEach(function (s) {
     SECS[s.id] = s;
