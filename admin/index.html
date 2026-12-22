@@ -106,12 +106,12 @@ function guardarCfg(c) { return api({ a: 'as_cfg', k: K, c: c, v: JSON.stringify
 function dibujar() {
   var m = $('mapa'), svg = mk('svg', { viewBox: vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h, preserveAspectRatio: 'xMidYMid meet' });
   m.insertBefore(svg, m.firstChild); window.SVG = svg;
-  mk('image', { href: 'plano.svg', x: 0, y: 0, width: ARENA.w, height: ARENA.h, opacity: .35 }, svg);
+  mk('image', { href: 'plano.svg', x: 0, y: 0, width: ARENA.w, height: ARENA.h, opacity: .12 }, svg);
   var gs = mk('g', {}, svg), gl = mk('g', { 'pointer-events': 'none' }, svg), gp = mk('g', {}, svg); window.GP = gp; window.GL = gl;
   ARENA.secs.forEach(function (s) {
     SECS[s.id] = s;
-    var p = mk('path', { d: s.d, 'data-s': s.id, fill: 'rgba(255,255,255,.06)', stroke: 'rgba(255,255,255,.55)', 'stroke-width': 8 }, gs); s.el = p;
-    if (s.l && s.l[0]) { var t = mk('text', { x: s.l[1], y: s.l[2], 'font-size': Math.min(s.l[3] || 120, 150), fill: '#fff', 'text-anchor': 'middle', 'font-weight': 800, 'font-family': 'Montserrat,sans-serif', opacity: .85 }, gl); t.textContent = s.l[0]; s.tx = t; }
+    var p = mk('path', { d: s.d, 'data-s': s.id, fill: 'rgba(255,255,255,.006)', stroke: s.ga ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.2)', 'stroke-width': 5 }, gs); s.el = p; s.nse = s.r ? s.r.reduce(function (a, r) { return a + r.s.length; }, 0) : 0;
+    if (s.l && s.l[0]) { var t = mk('text', { x: s.l[1], y: s.l[2], 'font-size': Math.min(s.l[3] || 120, 110), fill: '#fff', stroke: '#0a1070', 'stroke-width': 26, 'paint-order': 'stroke', 'stroke-linejoin': 'round', 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-weight': 800, 'font-family': 'Montserrat,sans-serif' }, gl); t.textContent = s.l[0]; s.tx = t; }
     if (s.r) s.r.forEach(function (row) { row.s.forEach(function (q) {
       var k = skey(s.id, row.f, q[0]), c = mk('circle', { cx: q[1], cy: q[2], r: 15, 'data-k': k, fill: '#cfd6ff' }, gp); ELSEAT[k] = c; SEATS[k] = { s: s, f: row.f, n: q[0], x: q[1], y: q[2] };
     }); });
@@ -121,8 +121,20 @@ function dibujar() {
   m.addEventListener('pointerleave', function () { $('tip').style.display = 'none'; });
   ajustar();
 }
-function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); var nsr = vb.w > 6000 ? 26 : vb.w > 3500 ? 20 : 15; if (nsr !== SR) { SR = nsr; for (var k in ELSEAT) if (!SEL[k]) ELSEAT[k].setAttribute('r', SR); } GL.style.display = vb.w < 3000 ? 'none' : ''; }
-function ajustar() { vb = { x: 0, y: 0, w: ARENA.w, h: ARENA.h }; var r = $('mapa').getBoundingClientRect(), a = r.width / r.height, b = ARENA.w / ARENA.h; if (a > b) { vb.w = ARENA.h * a; vb.x = -(vb.w - ARENA.w) / 2; } else { vb.h = ARENA.w / a; vb.y = -(vb.h - ARENA.h) / 2; } setVB(); }
+function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); var nsr = vb.w > 6000 ? 26 : vb.w > 3500 ? 20 : 15; if (nsr !== SR) { SR = nsr; for (var k in ELSEAT) if (!SEL[k]) ELSEAT[k].setAttribute('r', SR); } labels(); }
+function labels() {
+  var far = vb.w > 6000, near = vb.w < 3000;
+  ARENA.secs.forEach(function (s) { if (!s.tx) return; var show = near ? false : far ? (s.ga || s.nse >= 100) : s.g.indexOf('VIP') !== 0; s.tx.style.display = show ? '' : 'none'; });
+}
+function ajustar() {
+  var r = $('mapa').getBoundingClientRect(), bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+  ARENA.secs.forEach(function (s) { var b = s.el.getBBox(); bx0 = Math.min(bx0, b.x); by0 = Math.min(by0, b.y); bx1 = Math.max(bx1, b.x + b.width); by1 = Math.max(by1, b.y + b.height); });
+  var bw = bx1 - bx0, bh = by1 - by0, top = 64, bot = 56, pad = 24, esc = Math.min((r.width - 2 * pad) / bw, (r.height - top - bot - 2 * pad) / bh);
+  vb.w = r.width / esc; vb.h = r.height / esc;
+  vb.x = bx0 + bw / 2 - vb.w / 2;                                  // centrado horizontal
+  vb.y = by0 + bh / 2 - (top + (r.height - top - bot) / 2) / esc;  // centrado en el espacio libre entre botones y leyenda
+  setVB();
+}
 function aSVG(cx, cy) { var r = $('mapa').getBoundingClientRect(), esc = Math.min(r.width / vb.w, r.height / vb.h), ox = (r.width - vb.w * esc) / 2, oy = (r.height - vb.h * esc) / 2; return { x: vb.x + (cx - r.left - ox) / esc, y: vb.y + (cy - r.top - oy) / esc, esc: esc }; }
 function zoom(f, cx, cy) {
   var r = $('mapa').getBoundingClientRect(); if (cx == null) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
