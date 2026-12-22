@@ -91,10 +91,11 @@ function pase(titulo, nombre, codigo, entro, nota) {
   d.querySelector('button').onclick = function () { descargar(titulo, nombre, codigo); };
   return d;
 }
+function lugar(l) { if (!l) return ''; var t = [l.area, l.sec, l.fila ? 'fila ' + l.fila : '', l.asiento ? 'asiento ' + l.asiento : ''].filter(String).join(' · '); return 'Tu lugar: ' + t + (l.puertas && l.puertas.length ? '. Entrada por ' + l.puertas.join(' o ') : '') + '.'; }
 function pintarOk(e) {
   var c = $('o-pases'); c.innerHTML = '';
-  c.appendChild(pase('Invitado', e.nombre, e.qr1, e.entro1));
-  if (e.acomp) c.appendChild(pase('Acompañante', e.nombreAcomp || 'Acompañante de ' + primer(e.nombre), e.qr2, e.entro2, e.nombreAcomp ? '' : 'Puedes agregar su nombre en «Modificar mi respuesta».'));
+  c.appendChild(pase('Invitado', e.nombre, e.qr1, e.entro1, lugar(e.lugar1)));
+  if (e.acomp) c.appendChild(pase('Acompañante', e.nombreAcomp || 'Acompañante de ' + primer(e.nombre), e.qr2, e.entro2, [lugar(e.lugar2), e.nombreAcomp ? '' : 'Puedes agregar su nombre en «Modificar mi respuesta».'].filter(String).join(' ')));
   ver('v-ok');
 }
 // Imagen del pase para guardar o compartir (1080×1500).

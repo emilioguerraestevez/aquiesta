@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Admin · Asientos, áreas y accesos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vip/vip.css">
+<style>
+body{overflow-x:hidden}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.top img{height:34px}.top h1{font-size:20px;margin:0}.top .mut{margin-left:auto;font-size:12px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
+#mapa{position:relative;background:#0a1070;overflow:hidden;touch-action:none;cursor:grab}
+#mapa.sel{cursor:crosshair}#mapa svg{width:100%;height:100%;display:block}
+#side{overflow-y:auto;border-left:1px solid rgba(255,255,255,.14);padding:12px 14px 40px;background:rgba(6,11,92,.6)}
+.tools{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+.tools button{border:0;border-radius:10px;background:rgba(6,11,92,.88);color:#fff;font:700 12px Montserrat,sans-serif;padding:9px 12px;cursor:pointer;border:1px solid rgba(255,255,255,.25)}
+.tools button.on{background:var(--rojo)}
+.leyenda{position:absolute;left:10px;bottom:10px;background:rgba(6,11,92,.88);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;font-size:11px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#101528;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;z-index:3;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:9px 6px;font:800 11px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.tabs button.on{background:var(--azul);border-color:var(--azul)}
+.card{padding:14px;margin:10px 0}.card h2{font-size:14px;margin-bottom:6px}
+#side input,#side select,#side textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 14px Montserrat,sans-serif;margin:4px 0}
+#side select option{color:#101528}
+.btn.peq{margin:4px 4px 4px 0}
+.fila2{display:flex;gap:8px;align-items:center}.fila2>*{flex:1}
+.lst{max-height:210px;overflow-y:auto;border:1px solid rgba(255,255,255,.14);border-radius:10px}
+.it{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px;cursor:pointer}.it:hover,.it.on{background:rgba(77,182,245,.25)}
+.it small{display:block;color:rgba(255,255,255,.65);font-size:11.5px}
+.pill{display:inline-block;font:800 10px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.18);margin-right:4px}
+.pill.v{background:var(--ok)}.pill.a{background:var(--aviso);color:#000}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(255,255,255,.5)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left}th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cielo)}
+.ok2{color:#7cf0b2;font-weight:700}.mal{color:#ff9aa8;font-weight:700}
+#estado{position:fixed;right:14px;bottom:14px;background:#fff;color:#101528;padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px;z-index:9;display:none}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#side{border-left:0}}
+</style></head><body>
+<div class="top"><img src="../alcaldia.png" alt=""><h1><span class="cb">[</span> Admin de asientos <span class="cb">]</span></h1><span class="mut" id="cab"></span></div>
+
+<main class="wrap" id="login" style="margin-top:30px">
+ <p class="mut">Panel privado de organización: asientos, áreas y control de acceso.</p>
+ <form id="f-login"><input type="password" id="clave" placeholder="Clave del admin" autocomplete="off" autocapitalize="characters" style="width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:600 15px Montserrat"><button class="btn" style="max-width:320px">Entrar</button></form>
+ <div id="l-err" class="err oculto">Clave incorrecta.</div>
+</main>
+
+<div id="app" class="oculto">
+ <div id="mapa">
+  <div class="tools"><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
+  <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
+  <div class="tip" id="tip"></div>
+ </div>
+ <aside id="side">
+  <div class="tabs"><button data-t="asignar" class="on">Asignar</button><button data-t="areas">Áreas y accesos</button><button data-t="resumen">Resumen</button></div>
+  <div id="t-asignar"></div><div id="t-areas" class="oculto"></div><div id="t-resumen" class="oculto"></div>
+ </aside>
+</div>
+<div id="estado"></div>
+<script src="../vip/vip.js?v=3"></script>
+<script src="arena_data.js"></script><script src="bloqueos_venue.js"></script>
+<script>
+var K = leer('adK'), INV = {}, INVL = [], AS = {}, CFG = { areas: [], secarea: {}, puertas: [] }, SEL = {}, SECS = {}, SEATS = {}, ELSEAT = {};
+var NS = 'http://www.w3.org/2000/svg', PALETA = ['#4db6f5', '#ff4174', '#ffa368', '#a78bfa', '#34d399', '#f472b6', '#fbbf24', '#60a5fa'];
+var ELEG = null, ELEG_P = 'inv', lazo = false, vb = { x: 0, y: 0, w: ARENA.w, h: ARENA.h }, tabAct = 'asignar';
+
+function skey(sid, f, n) { return sid + '|' + f + '|' + n; }
+function aviso(t, ms) { var e = $('estado'); e.textContent = t; e.style.display = 'block'; clearTimeout(aviso.t); aviso.t = setTimeout(function () { e.style.display = 'none'; }, ms || 2200); }
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function mk(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function areaDe(sid) { var id = CFG.secarea[sid]; return CFG.areas.filter(function (a) { return a.id === id; })[0] || null; }
+function lugarTxt(k) { var p = k.split('|'), s = SECS[p[0]]; return (s ? s.n : p[0]) + (p[1] === '*' ? '' : ' · fila ' + p[1] + ' · asiento ' + p[2]); }
+
+/* ---------- carga y guardado ---------- */
+function cargar(primera) {
+  return api({ a: 'as_get', k: K }).then(function (r) {
+    if (!r.ok) { if (primera) $('l-err').classList.remove('oculto'); return; }
+    guardar('adK', K); INV = {}; INVL = r.inv; r.inv.forEach(function (x) { INV[x.id] = x; });
+    AS = {}; r.as.forEach(function (x) { AS[x[0]] = { inv: x[1], per: x[2], est: x[3], nota: x[4] }; });
+    CFG = { areas: r.cfg.areas || [], secarea: r.cfg.secarea || {}, puertas: (r.cfg.puertas && r.cfg.puertas.length) ? r.cfg.puertas : [{ id: 'p1', nombre: 'Puerta 1' }], secnom: r.cfg.secnom || {} };
+    var sn = {}; ARENA.secs.forEach(function (s) { sn[s.id] = s.n; });          // la puerta y el pase del invitado muestran el nombre, no la clave
+    if (JSON.stringify(sn) !== JSON.stringify(CFG.secnom)) { CFG.secnom = sn; guardarCfg('secnom'); }
+    if (!$('mapa').dataset.ok) { $('login').classList.add('oculto'); $('app').classList.remove('oculto'); dibujar(); $('mapa').dataset.ok = 1; }
+    pintar();
+  }).catch(function () { if (primera) { $('l-err').textContent = 'No se pudo conectar.'; $('l-err').classList.remove('oculto'); } });
+}
+function guardarAsientos(items, forzar) {   // items: [{k,inv,per,est,nota}]
+  var trozos = [], i; for (i = 0; i < items.length; i += 60) trozos.push(items.slice(i, i + 60));
+  var seq = Promise.resolve({ ok: true });
+  trozos.forEach(function (t) {
+    seq = seq.then(function (prev) {
+      if (!prev.ok) return prev;
+      return api({ a: 'as_set', k: K, f: forzar ? 1 : 0, i: t.map(function (x) { return [x.k, x.inv || '', x.per || '', x.est || '', x.nota || ''].join('~'); }).join(';') });
+    });
+  });
+  return seq.then(function (r) {
+    if (!r.ok && r.e === 'ocupado') { aviso('Hay asientos ya ocupados por otra persona. Libéralos primero.', 4000); }
+    else if (!r.ok) aviso('No se pudo guardar. Reintenta.', 3500); else aviso('Guardado');
+    return cargar(false).then(function () { return r; });
+  }).catch(function () { aviso('Sin conexión. No se guardó.', 3500); return { ok: false }; });
+}
+function guardarCfg(c) { return api({ a: 'as_cfg', k: K, c: c, v: JSON.stringify(CFG[c]) }).then(function (r) { aviso(r.ok ? 'Guardado' : 'No se pudo guardar', 1600); }).catch(function () { aviso('Sin conexión', 2500); }); }
+
+/* ---------- mapa ---------- */
+function dibujar() {
+  var m = $('mapa'), svg = mk('svg', { viewBox: vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h, preserveAspectRatio: 'xMidYMid meet' });
+  m.insertBefore(svg, m.firstChild); window.SVG = svg;
+  mk('image', { href: 'plano.svg', x: 0, y: 0, width: ARENA.w, height: ARENA.h, opacity: .35 }, svg);
+  var gs = mk('g', {}, svg), gl = mk('g', { 'pointer-events': 'none' }, svg), gp = mk('g', {}, svg); window.GP = gp; window.GL = gl;
+  ARENA.secs.forEach(function (s) {
+    SECS[s.id] = s;
+    var p = mk('path', { d: s.d, 'data-s': s.id, fill: 'rgba(255,255,255,.06)', stroke: 'rgba(255,255,255,.55)', 'stroke-width': 8 }, gs); s.el = p;
+    if (s.l && s.l[0]) { var t = mk('text', { x: s.l[1], y: s.l[2], 'font-size': Math.min(s.l[3] || 120, 150), fill: '#fff', 'text-anchor': 'middle', 'font-weight': 800, 'font-family': 'Montserrat,sans-serif', opacity: .85 }, gl); t.textContent = s.l[0]; s.tx = t; }
+    if (s.r) s.r.forEach(function (row) { row.s.forEach(function (q) {
+      var k = skey(s.id, row.f, q[0]), c = mk('circle', { cx: q[1], cy: q[2], r: 15, 'data-k': k, fill: '#cfd6ff' }, gp); ELSEAT[k] = c; SEATS[k] = { s: s, f: row.f, n: q[0], x: q[1], y: q[2] };
+    }); });
+  });
+  SVG.addEventListener('pointerdown', pd); SVG.addEventListener('pointermove', pm); SVG.addEventListener('pointerup', pu); SVG.addEventListener('pointercancel', pu);
+  SVG.addEventListener('wheel', function (e) { e.preventDefault(); zoom(e.deltaY < 0 ? .8 : 1.25, e.clientX, e.clientY); }, { passive: false });
+  m.addEventListener('pointerleave', function () { $('tip').style.display = 'none'; });
+  ajustar();
+}
+function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); GP.style.display = vb.w > 5200 ? 'none' : ''; GL.style.display = vb.w < 3000 ? 'none' : ''; }
+function ajustar() { vb = { x: 0, y: 0, w: ARENA.w, h: ARENA.h }; var r = $('mapa').getBoundingClientRect(), a = r.width / r.height, b = ARENA.w / ARENA.h; if (a > b) { vb.w = ARENA.h * a; vb.x = -(vb.w - ARENA.w) / 2; } else { vb.h = ARENA.w / a; vb.y = -(vb.h - ARENA.h) / 2; } setVB(); }
+function aSVG(cx, cy) { var r = $('mapa').getBoundingClientRect(), esc = Math.min(r.width / vb.w, r.height / vb.h), ox = (r.width - vb.w * esc) / 2, oy = (r.height - vb.h * esc) / 2; return { x: vb.x + (cx - r.left - ox) / esc, y: vb.y + (cy - r.top - oy) / esc, esc: esc }; }
+function zoom(f, cx, cy) {
+  var r = $('mapa').getBoundingClientRect(); if (cx == null) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+  var p = aSVG(cx, cy), nw = Math.max(500, Math.min(ARENA.w * 1.6, vb.w * f)), g = nw / vb.w;
+  vb.x = p.x - (p.x - vb.x) * g; vb.y = p.y - (p.y - vb.y) * g; vb.w = nw; vb.h *= g; setVB();
+}
+var PT = {}, DR = null;
+function pd(e) {
+  PT[e.pointerId] = { x: e.clientX, y: e.clientY }; SVG.setPointerCapture(e.pointerId);
+  if (Object.keys(PT).length === 2) { DR = { tipo: 'pinch', d: dist() }; return; }
+  var t = e.target, esLazo = lazo || e.shiftKey;
+  DR = { tipo: esLazo ? 'lazo' : 'pan', x0: e.clientX, y0: e.clientY, vx: vb.x, vy: vb.y, mov: false, t: t, p0: aSVG(e.clientX, e.clientY) };
+}
+function dist() { var a = Object.keys(PT).map(function (k) { return PT[k]; }); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+function pm(e) {
+  if (PT[e.pointerId]) PT[e.pointerId] = { x: e.clientX, y: e.clientY };
+  if (!DR) { return hover(e); }
+  if (DR.tipo === 'pinch' && Object.keys(PT).length === 2) { var d = dist(); zoom(DR.d / d, (Object.values(PT)[0].x + Object.values(PT)[1].x) / 2, (Object.values(PT)[0].y + Object.values(PT)[1].y) / 2); DR.d = d; return; }
+  var dx = e.clientX - DR.x0, dy = e.clientY - DR.y0; if (Math.abs(dx) + Math.abs(dy) > 4) DR.mov = true;
+  if (DR.tipo === 'pan' && DR.mov) { var esc = aSVG(0, 0).esc; vb.x = DR.vx - dx / esc; vb.y = DR.vy - dy / esc; setVB(); }
+  if (DR.tipo === 'lazo' && DR.mov) {
+    var p = aSVG(e.clientX, e.clientY), a = DR.p0, r = DR.rect || (DR.rect = mk('rect', { fill: 'rgba(255,163,104,.2)', stroke: '#ffa368', 'stroke-width': 6, 'pointer-events': 'none' }, SVG));
+    r.setAttribute('x', Math.min(a.x, p.x)); r.setAttribute('y', Math.min(a.y, p.y)); r.setAttribute('width', Math.abs(p.x - a.x)); r.setAttribute('height', Math.abs(p.y - a.y)); DR.p1 = p;
+  }
+}
+function pu(e) {
+  delete PT[e.pointerId]; if (!DR) return; var d = DR; if (Object.keys(PT).length === 0) DR = null; else return;
+  if (d.tipo === 'lazo' && d.mov && d.p1) {
+    var x0 = Math.min(d.p0.x, d.p1.x), x1 = Math.max(d.p0.x, d.p1.x), y0 = Math.min(d.p0.y, d.p1.y), y1 = Math.max(d.p0.y, d.p1.y), n = 0;
+    Object.keys(SEATS).forEach(function (k) { var q = SEATS[k]; if (q.x >= x0 && q.x <= x1 && q.y >= y0 && q.y <= y1 && !(AS[k] && AS[k].est)) { SEL[k] = 1; n++; } });
+    if (d.rect) d.rect.remove(); aviso(n + ' asientos libres seleccionados'); pintar(); return;
+  }
+  if (d.rect) d.rect.remove();
+  if (!d.mov) clic(d.t, e);
+}
+function clic(t, e) {
+  var k = t.getAttribute && t.getAttribute('data-k'), s = t.getAttribute && t.getAttribute('data-s');
+  if (k) { if (SEL[k]) delete SEL[k]; else SEL[k] = 1; ELEG_K = k; pintar(); return; }
+  if (s) { var S = SECS[s]; if (S.ga) { SELSEC = s; pintar(); return; }
+    if (vb.w > 5200) { var b = S.el.getBBox(), r = $('mapa').getBoundingClientRect(); vb.w = Math.max(900, b.width * 1.5); vb.h = vb.w * r.height / r.width; vb.x = b.x + b.width / 2 - vb.w / 2; vb.y = b.y + b.height / 2 - vb.h / 2; setVB(); } }
+}
+var ELEG_K = null, SELSEC = null;
+function hover(e) {
+  var t = e.target, k = t.getAttribute && t.getAttribute('data-k'), s = t.getAttribute && t.getAttribute('data-s'), tip = $('tip'), txt = '';
+  if (k) { var a = AS[k]; txt = lugarTxt(k) + (a && a.est === 'bloqueado' ? ' — bloqueado' : a && a.inv && INV[a.inv] ? ' — ' + INV[a.inv].nombre + (a.per === 'acomp' ? ' (acomp.)' : '') : ' — libre'); }
+  else if (s) { var S = SECS[s], ar = areaDe(s); txt = S.n + (S.ga ? ' · aforo general ' + S.ga : '') + (ar ? ' · ' + ar.nombre : ''); }
+  if (!txt) { tip.style.display = 'none'; return; }
+  var r = $('mapa').getBoundingClientRect(); tip.textContent = txt; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX - r.left + 14, r.width - 260) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px';
+}
+function selSec(s) { var S = SECS[s]; if (!S.r) return; var libres = []; S.r.forEach(function (row) { row.s.forEach(function (q) { var k = skey(s, row.f, q[0]); if (!(AS[k] && AS[k].est)) libres.push(k); }); });
+  var todos = libres.every(function (k) { return SEL[k]; }); libres.forEach(function (k) { if (todos) delete SEL[k]; else SEL[k] = 1; }); pintar(); }
+
+/* ---------- pintado de estado ---------- */
+function colorSeat(k) {
+  var a = AS[k]; if (SEL[k]) return '#ffa368';
+  if (a && a.est === 'bloqueado') return '#fe0000';
+  if (a && a.inv) { var i = INV[a.inv]; return i && i.estado === 'confirmó' ? '#12b76a' : '#f5a524'; }
+  return '#cfd6ff';
+}
+function pintar() {
+  if (!window.SVG) return;
+  Object.keys(ELSEAT).forEach(function (k) { var c = ELSEAT[k], sel = SEL[k] ? 1 : 0; c.setAttribute('fill', colorSeat(k)); c.setAttribute('r', sel ? 21 : 15); c.setAttribute('stroke', sel ? '#fff' : 'none'); c.setAttribute('stroke-width', sel ? 6 : 0); });
+  ARENA.secs.forEach(function (s) { var ar = areaDe(s.id); s.el.setAttribute('fill', ar ? ar.color + '55' : 'rgba(255,255,255,.06)'); var asg = s.ga ? gaCuenta(s.id) : 0; });
+  var cab = $('cab'); if (cab) cab.textContent = Object.keys(AS).filter(function (k) { return AS[k].inv; }).length + ' lugares asignados · ' + Object.keys(SEL).length + ' seleccionados';
+  ['asignar', 'areas', 'resumen'].forEach(function (t) { $('t-' + t).classList.toggle('oculto', t !== tabAct); });
+  if (tabAct === 'asignar') vAsignar(); else if (tabAct === 'areas') vAreas(); else vResumen();
+}
+function gaCuenta(sid) { return Object.keys(AS).filter(function (k) { return k.indexOf(sid + '|') === 0 && AS[k].est === 'zona'; }).length; }
+function selArr() { return Object.keys(SEL).sort(ordenKey); }
+function ordenKey(a, b) { var A = SEATS[a], B = SEATS[b]; if (!A || !B) return 0; if (A.s.id !== B.s.id) return A.s.n < B.s.n ? -1 : 1; if (A.f !== B.f) return String(A.f) < String(B.f) ? -1 : 1; return (parseInt(A.n, 10) || 0) - (parseInt(B.n, 10) || 0) || (A.x - B.x); }
+function resumenSel(ks) {
+  var g = {}; ks.forEach(function (k) { var q = SEATS[k]; var t = q.s.n + ' · fila ' + q.f; (g[t] = g[t] || []).push(q.n); });
+  var rg = function (a) { var n = a.map(function (x) { return parseInt(x, 10); }); if (n.some(isNaN) || a.length < 4) return a.join(', '); n.sort(function (x, y) { return x - y; }); var o = [], i = 0; while (i < n.length) { var j = i; while (j + 1 < n.length && n[j + 1] === n[j] + 1) j++; o.push(j > i ? n[i] + '–' + n[j] : String(n[i])); i = j + 1; } return o.join(', '); };
+  var ts = Object.keys(g), mas = ts.length > 40 ? ts.length - 40 : 0;
+  return ts.slice(0, 40).map(function (t) { return '<div style="font-size:12.5px"><b>' + esc(t) + '</b>: ' + esc(rg(g[t])) + ' <span class="mut">(' + g[t].length + ')</span></div>'; }).join('') + (mas ? '<div class="mut" style="font-size:12px">… y ' + mas + ' filas más</div>' : '');
+}
+
+/* ---------- pestaña Asignar ---------- */
+var BUSCA = '';
+function vAsignar() {
+  var el = $('t-asignar'), ks = selArr(), foco = ELEG_K && SEATS[ELEG_K] ? ELEG_K : null, h = '';
+  if (el.dataset.f) { actualizaSel(); actualizaLista(); return; }
+  h += '<div class="card"><h2>Asientos seleccionados: <span id="nsel">' + ks.length + '</span></h2><div id="rsel"></div>' +
+    '<button class="btn peq sec" id="b-secc" style="display:none"></button><p class="mut" style="font-size:12px;margin:6px 0 0">Clic en un asiento para elegirlo. Arrastra para mover el mapa; con «Selección por área» (o Shift) arrastra para elegir muchos. Clic en una sección lejana para acercarte.</p></div>';
+  h += '<div class="card"><h2>Asignar a un invitado</h2><input id="q" type="search" placeholder="Buscar invitado por nombre, cargo o ID" value="' + esc(BUSCA) + '" autocomplete="off">' +
+    '<div class="lst" id="lst"></div><div id="elegido" style="margin-top:8px"></div>' +
+    '<button class="btn peq" id="b-asig">Asignar</button><button class="btn peq sec" id="b-bloq">Bloquear</button><button class="btn peq sec" id="b-lib">Liberar</button></div>';
+  h += '<div id="gacard"></div><div id="info"></div>';
+  el.innerHTML = h; el.dataset.f = 1; actualizaSel(); actualizaLista();
+  $('q').oninput = function () { BUSCA = this.value; actualizaLista(); };
+  $('b-asig').onclick = asignar; $('b-bloq').onclick = function () { masivo('bloqueado'); }; $('b-lib').onclick = function () { masivo(''); };
+  if (foco) infoAsiento(foco);
+}
+function infoAsiento(k) { var a = AS[k], q = SEATS[k], d = $('info'); if (!d) return; var ar = areaDe(q.s.id);
+  d.innerHTML = '<div class="card"><h2>' + esc(lugarTxt(k)) + '</h2><div class="mut">' + (ar ? 'Área: ' + esc(ar.nombre) : 'Sin área asignada') + '</div>' +
+    (a && a.inv && INV[a.inv] ? '<div style="margin-top:6px"><b>' + esc(INV[a.inv].nombre) + '</b> ' + (a.per === 'acomp' ? '<span class="pill">Acompañante</span>' : '<span class="pill">Invitado</span>') + '<br><span class="mut">' + esc(INV[a.inv].cargo) + '</span></div>' : a && a.est === 'bloqueado' ? '<div class="mal" style="margin-top:6px">Bloqueado</div>' : '<div class="ok2" style="margin-top:6px">Libre</div>') + '</div>'; }
+function gaCard() {
+  var d = $('gacard'); if (!d) return; var S = SELSEC && SECS[SELSEC];
+  if (!S || !S.ga) { d.innerHTML = ''; return; }
+  var u = gaCuenta(S.id), x = INV[ELEG];
+  d.innerHTML = '<div class="card"><h2>' + esc(S.n) + ' · aforo general ' + S.ga + '</h2><p class="mut" style="font-size:12.5px;margin:0 0 6px">Sin asientos numerados. Se puede ubicar a un invitado en la zona (sin asiento). Ubicados aquí: ' + u + '.</p>' +
+    '<button class="btn peq" id="b-zona">Ubicar ' + (x ? esc(x.nombre.split(' ')[0]) : 'al invitado elegido') + ' en esta zona</button><button class="btn peq sec" id="b-zona-no">Cerrar</button></div>';
+  $('b-zona-no').onclick = function () { SELSEC = null; gaCard(); };
+  $('b-zona').onclick = function () {
+    var x = INV[ELEG]; if (!x) return aviso('Elige primero un invitado.', 2500);
+    var per = $('per') ? $('per').value : 'inv', its = [];
+    if (per === 'inv' || per === 'ambos') its.push({ k: S.id + '|*|' + x.id + '-i', inv: x.id, per: 'inv', est: 'zona' });
+    if (per === 'acomp' || per === 'ambos') its.push({ k: S.id + '|*|' + x.id + '-a', inv: x.id, per: 'acomp', est: 'zona' });
+    guardarAsientos(its).then(function (r) { if (r.ok) pintar(); });
+  };
+}
+function actualizaSel() { gaCard(); var ks = selArr(), bs = $('b-secc');
+  if (bs) { var sid = ELEG_K && SEATS[ELEG_K] ? SEATS[ELEG_K].s : null; bs.style.display = sid ? 'inline-block' : 'none'; if (sid) { bs.textContent = 'Seleccionar toda la sección ' + sid.n; bs.onclick = function () { selSec(sid.id); }; } } if ($('nsel')) { $('nsel').textContent = ks.length; $('rsel').innerHTML = ks.length ? resumenSel(ks) : '<span class="mut">Ninguno. Elige asientos en el mapa.</span>'; } if (ELEG_K && SEATS[ELEG_K]) infoAsiento(ELEG_K); }
+function sinLugar(i) { var t = { inv: 0, acomp: 0 }; Object.keys(AS).forEach(function (k) { if (AS[k].inv === i.id && (AS[k].est === 'asignado' || AS[k].est === 'zona')) t[AS[k].per] = 1; }); return t; }
+function actualizaLista() {
+  var q = norm(BUSCA), L = INVL.filter(function (x) { return !q || norm(x.nombre + ' ' + x.cargo + ' ' + x.id).indexOf(q) >= 0; }).slice(0, 60);
+  $('lst').innerHTML = L.map(function (x) { var t = sinLugar(x);
+    return '<div class="it' + (ELEG === x.id ? ' on' : '') + '" data-i="' + esc(x.id) + '"><b>' + esc(x.nombre) + '</b> ' + (t.inv ? '<span class="pill v">Lugar</span>' : '<span class="pill a">Sin lugar</span>') + (x.acomp ? (t.acomp ? '<span class="pill v">Acomp.</span>' : '<span class="pill a">Acomp. sin lugar</span>') : '') + '<small>' + esc(x.cargo || x.cat) + ' · ' + esc(x.estado || 'pendiente') + '</small></div>'; }).join('') || '<div class="it mut">Sin resultados</div>';
+  var its = $('lst').querySelectorAll('.it[data-i]'); for (var i = 0; i < its.length; i++) its[i].onclick = function () { ELEG = this.dataset.i; ELEG_P = 'inv'; actualizaLista(); eleg(); };
+  eleg();
+}
+function eleg() { var d = $('elegido'); if (!d) return; var x = INV[ELEG]; if (!x) { d.innerHTML = '<span class="mut">Elige un invitado de la lista.</span>'; return; }
+  d.innerHTML = '<div><b>' + esc(x.nombre) + '</b></div><div class="fila2"><select id="per"><option value="inv">Asignar al invitado</option>' + (x.acomp ? '<option value="acomp">Asignar a su acompañante' + (x.nacomp ? ' (' + esc(x.nacomp) + ')' : '') + '</option><option value="ambos">Invitado + acompañante (2 asientos)</option>' : '') + '</select></div>';
+  $('per').value = ELEG_P; $('per').onchange = function () { ELEG_P = this.value; }; }
+function asignar() {
+  var x = INV[ELEG], ks = selArr(); if (!x) return aviso('Elige primero un invitado.', 2500);
+  var per = $('per') ? $('per').value : 'inv', n = per === 'ambos' ? 2 : 1;
+  if (ks.length === 0) return aviso('Elige primero los asientos en el mapa.', 2500);
+  if (ks.length !== n) return aviso('Para esta opción selecciona exactamente ' + n + ' asiento' + (n > 1 ? 's' : '') + '.', 3500);
+  var items = ks.map(function (k, i) { return { k: k, inv: x.id, per: per === 'ambos' ? (i === 0 ? 'inv' : 'acomp') : per, est: 'asignado' }; });
+  guardarAsientos(items).then(function (r) { if (r.ok) { SEL = {}; pintar(); } });
+}
+function masivo(est) {
+  var ks = selArr(); if (!ks.length) return aviso('Elige asientos primero.', 2200);
+  if (est === '' && ks.some(function (k) { return false; })) return;
+  guardarAsientos(ks.map(function (k) { return { k: k, est: est }; }), est === '').then(function (r) { if (r.ok) { SEL = {}; pintar(); } });
+}
+
+/* ---------- pestaña Áreas y accesos ---------- */
+function vAreas() {
+  var el = $('t-areas'); if (el.dataset.edit) return;
+  var h = '<div class="card"><h2>Áreas</h2><p class="mut" style="font-size:12.5px">Un área agrupa secciones (por ejemplo «Presídium», «Prensa», «General») y define por qué puertas se entra.</p>';
+  CFG.areas.forEach(function (a) { h += '<div class="it" style="cursor:default"><span class="sw" style="background:' + a.color + '"></span><b>' + esc(a.nombre) + '</b> <small>Puertas: ' + esc(nomPuertas(a.puertas)) + ' · Secciones: ' + secDeArea(a.id).length + '</small><div><button class="btn peq sec" data-ea="' + esc(a.id) + '">Editar</button><button class="btn peq sec" data-da="' + esc(a.id) + '">Borrar</button></div></div>'; });
+  h += '<button class="btn peq" id="b-na">Nueva área</button></div>';
+  h += '<div class="card"><h2>Asignar área a secciones</h2><select id="sel-area"><option value="">— Quitar área —</option>' + CFG.areas.map(function (a) { return '<option value="' + esc(a.id) + '">' + esc(a.nombre) + '</option>'; }).join('') + '</select>' +
+    '<div class="fila2"><select id="sel-g"><option value="">Por grupo de secciones…</option>' + grupos().map(function (g) { return '<option>' + esc(g) + '</option>'; }).join('') + '</select></div>' +
+    '<button class="btn peq" id="b-ar-sel">A las secciones de mi selección</button><button class="btn peq sec" id="b-ar-grp">Al grupo elegido</button></div>';
+  h += '<div class="card"><h2>Puertas de acceso</h2><p class="mut" style="font-size:12.5px">La puerta escáner (/puerta) pedirá en qué puerta está. Si el invitado no debe entrar por ahí, le indicará la correcta.</p>';
+  CFG.puertas.forEach(function (p) { h += '<div class="fila2" style="margin:3px 0"><input data-pn="' + esc(p.id) + '" value="' + esc(p.nombre) + '"><button class="btn peq sec" style="flex:0 0 auto" data-dp="' + esc(p.id) + '">Quitar</button></div>'; });
+  h += '<button class="btn peq" id="b-np">Agregar puerta</button><button class="btn peq sec" id="b-gp">Guardar puertas</button></div>';
+  h += '<div class="card"><h2>Secciones por área</h2><table><tr><th>Sección</th><th>Área</th></tr>' + ARENA.secs.map(function (s) { var a = areaDe(s.id); return '<tr><td>' + esc(s.n) + (s.ga ? ' <small class="mut">(' + s.ga + ' general)</small>' : '') + '</td><td>' + (a ? '<span class="sw" style="background:' + a.color + '"></span>' + esc(a.nombre) : '<span class="mut">—</span>') + '</td></tr>'; }).join('') + '</table></div>';
+  el.innerHTML = h;
+  var b;
+  $('b-na').onclick = function () { editarArea(null); };
+  Array.prototype.forEach.call(el.querySelectorAll('[data-ea]'), function (b) { b.onclick = function () { editarArea(this.dataset.ea); }; });
+  Array.prototype.forEach.call(el.querySelectorAll('[data-da]'), function (b) { b.onclick = function () { var id = this.dataset.da; CFG.areas = CFG.areas.filter(function (a) { return a.id !== id; }); Object.keys(CFG.secarea).forEach(function (s) { if (CFG.secarea[s] === id) delete CFG.secarea[s]; }); Promise.all([guardarCfg('areas'), guardarCfg('secarea')]).then(pintar); pintar(); }; });
+  $('b-ar-sel').onclick = function () { var ss = {}; selArr().forEach(function (k) { ss[SEATS[k].s.id] = 1; }); if (SELSEC) ss[SELSEC] = 1; aplicaArea(Object.keys(ss)); };
+  $('b-ar-grp').onclick = function () { var g = $('sel-g').value; if (!g) return aviso('Elige un grupo.', 2000); aplicaArea(ARENA.secs.filter(function (s) { return s.g === g; }).map(function (s) { return s.id; })); };
+  $('b-np').onclick = function () { CFG.puertas.push({ id: 'p' + (Date.now() % 1e6), nombre: 'Puerta ' + (CFG.puertas.length + 1) }); guardarCfg('puertas'); pintar(); };
+  $('b-gp').onclick = function () { Array.prototype.forEach.call(el.querySelectorAll('[data-pn]'), function (i) { CFG.puertas.forEach(function (p) { if (p.id === i.dataset.pn) p.nombre = i.value.trim().slice(0, 40) || p.nombre; }); }); guardarCfg('puertas'); pintar(); };
+  Array.prototype.forEach.call(el.querySelectorAll('[data-dp]'), function (b) { b.onclick = function () { var id = this.dataset.dp; if (CFG.puertas.length < 2) return aviso('Debe quedar al menos una puerta.', 2500); CFG.puertas = CFG.puertas.filter(function (p) { return p.id !== id; }); CFG.areas.forEach(function (a) { a.puertas = (a.puertas || []).filter(function (x) { return x !== id; }); }); Promise.all([guardarCfg('puertas'), guardarCfg('areas')]); pintar(); }; });
+}
+function grupos() { var g = {}; ARENA.secs.forEach(function (s) { g[s.g] = 1; }); return Object.keys(g); }
+function secDeArea(id) { return Object.keys(CFG.secarea).filter(function (s) { return CFG.secarea[s] === id; }); }
+function nomPuertas(ids) { var n = CFG.puertas.filter(function (p) { return (ids || []).indexOf(p.id) >= 0; }).map(function (p) { return p.nombre; }); return n.length ? n.join(', ') : 'todas'; }
+function aplicaArea(secs) {
+  if (!secs.length) return aviso('Elige asientos (o un grupo) primero.', 2500); var a = $('sel-area').value;
+  secs.forEach(function (s) { if (a) CFG.secarea[s] = a; else delete CFG.secarea[s]; }); guardarCfg('secarea'); aviso(secs.length + ' secciones actualizadas'); pintar();
+}
+function editarArea(id) {
+  var a = CFG.areas.filter(function (x) { return x.id === id; })[0] || { id: 'a' + (Date.now() % 1e7), nombre: '', color: PALETA[CFG.areas.length % PALETA.length], puertas: [] }, el = $('t-areas'); el.dataset.edit = 1;
+  el.innerHTML = '<div class="card"><h2>' + (id ? 'Editar área' : 'Nueva área') + '</h2><input id="a-n" placeholder="Nombre (ej. Presídium, Prensa, General)" value="' + esc(a.nombre) + '"><label class="mut" style="font-size:12px">Color</label><input type="color" id="a-c" value="' + a.color + '" style="height:42px;padding:4px">' +
+    '<label class="mut" style="font-size:12px">Puertas por las que se entra (ninguna marcada = cualquiera)</label>' + CFG.puertas.map(function (p) { return '<label class="ch" style="font-size:14px"><input type="checkbox" data-p="' + esc(p.id) + '"' + ((a.puertas || []).indexOf(p.id) >= 0 ? ' checked' : '') + '>' + esc(p.nombre) + '</label>'; }).join('') +
+    '<button class="btn peq" id="a-ok">Guardar</button><button class="btn peq sec" id="a-no">Cancelar</button></div>';
+  $('a-no').onclick = function () { delete el.dataset.edit; pintar(); };
+  $('a-ok').onclick = function () {
+    a.nombre = $('a-n').value.trim().slice(0, 40); if (!a.nombre) return aviso('Ponle nombre al área.', 2200); a.color = $('a-c').value;
+    a.puertas = Array.prototype.filter.call(el.querySelectorAll('[data-p]'), function (c) { return c.checked; }).map(function (c) { return c.dataset.p; });
+    if (!id) CFG.areas.push(a); delete el.dataset.edit; guardarCfg('areas'); pintar();
+  };
+}
+
+/* ---------- Resumen ---------- */
+function vResumen() {
+  var el = $('t-resumen'); if (el.dataset.imp) return; var tot = ARENA.asientos, asg = 0, blq = 0, porA = {}, sinA = { n: 0, a: 0 };
+  Object.keys(AS).forEach(function (k) { var e = AS[k].est; if (e === 'asignado' || e === 'zona') asg++; else if (e === 'bloqueado') blq++; });
+  ARENA.secs.forEach(function (s) { var a = areaDe(s.id), id = a ? a.id : '_', o = porA[id] = porA[id] || { n: 0, a: 0, b: 0, nom: a ? a.nombre : 'Sin área', c: a ? a.color : '#888' };
+    if (s.r) s.r.forEach(function (row) { row.s.forEach(function (q) { var k = skey(s.id, row.f, q[0]), e = AS[k] && AS[k].est; o.n++; if (e === 'asignado') o.a++; if (e === 'bloqueado') o.b++; }); }); });
+  var conf = INVL.filter(function (x) { return x.estado === 'confirmó'; }), faltan = [];
+  INVL.forEach(function (x) { var t = sinLugar(x); if (x.estado !== 'declinó') { if (!t.inv) faltan.push(x.nombre); else if (x.acomp && !t.acomp) faltan.push(x.nombre + ' (acompañante)'); } });
+  var h = '<div class="card"><h2>Asientos numerados</h2><table><tr><td>Total</td><td><b>' + tot + '</b></td></tr><tr><td>Asignados</td><td><b class="ok2">' + asg + '</b></td></tr><tr><td>Bloqueados</td><td><b class="mal">' + blq + '</b></td></tr><tr><td>Libres</td><td><b>' + (tot - asg - blq) + '</b></td></tr><tr><td>Aforo general (sin numerar)</td><td><b>' + ARENA.ga + '</b></td></tr></table></div>';
+  h += '<div class="card"><h2>Por área</h2><table><tr><th>Área</th><th>Asientos</th><th>Asig.</th><th>Libres</th></tr>' + Object.keys(porA).map(function (k) { var o = porA[k]; return '<tr><td><span class="sw" style="background:' + o.c + '"></span>' + esc(o.nom) + '</td><td>' + o.n + '</td><td>' + o.a + '</td><td>' + (o.n - o.a - o.b) + '</td></tr>'; }).join('') + '</table></div>';
+  h += '<div class="card"><h2>Invitados sin lugar (' + faltan.length + ')</h2><div class="lst" style="max-height:180px">' + (faltan.map(function (n) { return '<div class="it" style="cursor:default">' + esc(n) + '</div>'; }).join('') || '<div class="it mut">Todos tienen lugar.</div>') + '</div></div>';
+  var pend = (window.BLOQUEOS_VENUE || []).filter(function (x) { return !(AS[x.k] && AS[x.k].est === 'bloqueado'); });
+  if (window.BLOQUEOS_VENUE) h += '<div class="card"><h2>Bloqueos del venue</h2><p class="mut" style="font-size:12.5px">Esquina del Ring Verde (15 asientos marcados en la visita). ' + (pend.length ? 'Faltan por bloquear: ' + pend.length + '.' : 'Ya están bloqueados.') + '</p>' + (pend.length ? '<button class="btn peq" id="b-bv">Aplicar bloqueos</button>' : '') + '</div>';
+  h += '<div class="card"><h2>Importar asignación (CSV)</h2><p class="mut" style="font-size:12.5px">Columnas: ID, Persona (inv o acomp), Sección (s_31…), Fila, Asiento. El archivo se lee en este navegador; no se sube a ningún lado.</p><input type="file" id="f-imp" accept=".csv,text/csv"><div id="imp-r" class="mut" style="font-size:12.5px;margin-top:6px"></div></div>';
+  h += '<div class="card"><h2>Exportar</h2><button class="btn peq" id="b-csv">Descargar lista de asientos (CSV)</button></div>';
+  el.innerHTML = h; $('b-csv').onclick = csv;
+  $('f-imp').onchange = function () { el.dataset.imp = 1;
+    var f = this.files[0]; if (!f) return; var rd = new FileReader();
+    rd.onload = function () {
+      var L = String(rd.result).replace(/^\uFEFF/, '').split(/\r?\n/).filter(String).slice(1), its = [], mal = 0;
+      L.forEach(function (ln) { var c = ln.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(function (x) { return x.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'); });
+        var id = (c[0] || '').trim(), k = (c[2] || '').trim() + '|' + (c[3] || '').trim() + '|' + (c[4] || '').trim();
+        if (/^\d{1,4}$/.test(id)) id = ('0000' + id).slice(-4);
+        if (INV[id] && SEATS[k]) its.push({ k: k, inv: id, per: c[1] === 'acomp' ? 'acomp' : 'inv', est: 'asignado' }); else mal++; });
+      $('imp-r').innerHTML = its.length + ' asignaciones válidas' + (mal ? ', ' + mal + ' omitidas (ID o asiento que no existe)' : '') + '. <button class="btn peq" id="b-imp-ok">Aplicar</button>';
+      if ($('b-imp-ok')) $('b-imp-ok').onclick = function () { this.disabled = true; guardarAsientos(its).then(function (r) { $('imp-r').textContent = r.ok ? 'Listo: ' + its.length + ' lugares asignados.' : 'No se aplicó (hay asientos ocupados o falló la conexión).'; pintar(); }); };
+    };
+    rd.readAsText(f, 'utf-8');
+  };
+  if ($('b-bv')) $('b-bv').onclick = function () { guardarAsientos(pend.map(function (x) { return { k: x.k, est: 'bloqueado', nota: x.nota }; })).then(pintar); };
+}
+function csv() {
+  var L = [['ID', 'Nombre', 'Persona', 'Sección', 'Fila', 'Asiento', 'Área', 'Puertas', 'Estado del invitado', 'Nota']];
+  Object.keys(AS).sort(ordenKey).forEach(function (k) { var a = AS[k]; if (!a.est) return; var p = k.split('|'), s = SECS[p[0]] || { n: p[0] }, ar = areaDe(p[0]), i = INV[a.inv] || {};
+    L.push([a.inv, i.nombre || (a.est === 'bloqueado' ? 'BLOQUEADO' : ''), a.per === 'acomp' ? (i.nacomp || 'Acompañante') : (a.per ? 'Invitado' : ''), s.n, p[1] === '*' ? '' : p[1], p[2], ar ? ar.nombre : '', ar ? nomPuertas(ar.puertas) : '', i.estado || '', a.nota || '']); });
+  var t = '﻿' + L.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = 'asientos_informe.csv'; a.click();
+}
+
+/* ---------- arranque ---------- */
+document.addEventListener('click', function (ev) { var b = ev.target.closest('.tabs button'); if (b) { tabAct = b.dataset.t; Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (x) { x.classList.toggle('on', x === b); }); var e = $('t-areas'); delete e.dataset.edit; delete $('t-resumen').dataset.imp; pintar(); } });
+$('b-mas').onclick = function () { zoom(.7); }; $('b-menos').onclick = function () { zoom(1.4); }; $('b-fit').onclick = ajustar;
+$('b-limpiar').onclick = function () { SEL = {}; SELSEC = null; pintar(); };
+$('b-lazo').onclick = function () { lazo = !lazo; this.classList.toggle('on', lazo); $('mapa').classList.toggle('sel', lazo); };
+$('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').value.replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toUpperCase(); $('l-err').classList.add('oculto'); cargar(true); };
+window.addEventListener('resize', function () { if (window.SVG) ajustar(); });
+if (K) cargar(false);
+setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) cargar(false); }, 45000);
+</script></body></html>
