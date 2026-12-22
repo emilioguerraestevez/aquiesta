@@ -107,14 +107,21 @@ function dibujar() {
   var m = $('mapa'), svg = mk('svg', { viewBox: vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h, preserveAspectRatio: 'xMidYMid meet' });
   m.insertBefore(svg, m.firstChild); window.SVG = svg;
   mk('image', { href: 'plano.svg', x: 0, y: 0, width: ARENA.w, height: ARENA.h, opacity: .06 }, svg);
-  var gs = mk('g', {}, svg), gl = mk('g', { 'pointer-events': 'none' }, svg), gp = mk('g', {}, svg); window.GP = gp; window.GL = gl;
+  var gs = mk('g', {}, svg), gp = mk('g', {}, svg), gl = mk('g', { 'pointer-events': 'none' }, svg); window.GP = gp; window.GL = gl;
   ARENA.secs.forEach(function (s) {
     SECS[s.id] = s;
     var p = mk('path', { d: s.d, 'data-s': s.id, fill: 'rgba(255,255,255,.006)', stroke: s.ga ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.2)', 'stroke-width': 5 }, gs); s.el = p; s.nse = s.r ? s.r.reduce(function (a, r) { return a + r.s.length; }, 0) : 0;
-    if (s.l && s.l[0]) { var t = mk('text', { x: s.l[1], y: s.l[2], 'font-size': Math.min(s.l[3] || 120, 110), fill: '#fff', stroke: '#0a1070', 'stroke-width': 26, 'paint-order': 'stroke', 'stroke-linejoin': 'round', 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-weight': 800, 'font-family': 'Montserrat,sans-serif' }, gl); t.textContent = s.l[0]; s.tx = t; }
+    if (s.l && s.l[0]) { s.lbl = s.l[0]; s.lx = s.l[1]; s.ly = s.l[2]; }
     if (s.r) s.r.forEach(function (row) { row.s.forEach(function (q) {
       var k = skey(s.id, row.f, q[0]), c = mk('circle', { cx: q[1], cy: q[2], r: 15, 'data-k': k, fill: '#cfd6ff' }, gp); ELSEAT[k] = c; SEATS[k] = { s: s, f: row.f, n: q[0], x: q[1], y: q[2] };
     }); });
+  });
+  ARENA.secs.forEach(function (s) {
+    if (!s.lbl) return;
+    var g = mk('g', {}, gl), t = mk('text', { x: 0, y: 0, 'font-size': 10, fill: '#fff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-weight': 800, 'font-family': 'Montserrat,sans-serif', 'letter-spacing': .4 }, g);
+    t.textContent = s.lbl; var w = t.getComputedTextLength() || s.lbl.length * 6.4;
+    var r = mk('rect', { x: -w / 2 - 5, y: -8, width: w + 10, height: 16, rx: 8, fill: 'rgba(8,14,96,.9)', stroke: 'rgba(255,255,255,.35)', 'stroke-width': .6 }, g); g.insertBefore(r, t);
+    s.tx = g;
   });
   SVG.addEventListener('pointerdown', pd); SVG.addEventListener('pointermove', pm); SVG.addEventListener('pointerup', pu); SVG.addEventListener('pointercancel', pu);
   SVG.addEventListener('wheel', function (e) { e.preventDefault(); var d = Math.max(-60, Math.min(60, e.deltaY)); zoom(Math.exp(d * 0.0012), e.clientX, e.clientY); }, { passive: false });
@@ -123,8 +130,13 @@ function dibujar() {
 }
 function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); var nsr = vb.w > 6000 ? 26 : vb.w > 3500 ? 20 : 15; if (nsr !== SR) { SR = nsr; for (var k in ELSEAT) if (!SEL[k]) ELSEAT[k].setAttribute('r', SR); } labels(); }
 function labels() {
-  var far = vb.w > 6000, near = vb.w < 3000;
-  ARENA.secs.forEach(function (s) { if (!s.tx) return; var show = near ? false : far ? (s.ga || s.nse >= 100) : s.g.indexOf('VIP') !== 0; s.tx.style.display = show ? '' : 'none'; });
+  var px = $('mapa').getBoundingClientRect().width || 1200, k = vb.w / px * 1.25, far = vb.w > 6000, near = vb.w < 2600;
+  ARENA.secs.forEach(function (s) {
+    if (!s.tx) return;
+    var show = near ? false : far ? (s.ga || s.nse >= 100) : s.g.indexOf('VIP') !== 0 && (vb.w > 4200 ? s.nse >= 40 || s.ga : true);
+    s.tx.style.display = show ? '' : 'none';
+    if (show) s.tx.setAttribute('transform', 'translate(' + s.lx + ' ' + s.ly + ') scale(' + k.toFixed(3) + ')');
+  });
 }
 function ajustar() {
   var r = $('mapa').getBoundingClientRect(), bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
