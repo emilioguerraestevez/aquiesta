@@ -18,6 +18,7 @@ body{overflow-x:hidden}
 .tools button{border:0;border-radius:10px;background:rgba(6,11,92,.88);color:#fff;font:700 12px Montserrat,sans-serif;padding:9px 12px;cursor:pointer;border:1px solid rgba(255,255,255,.25)}
 .tools button.on{background:var(--rojo)}
 .leyenda{position:absolute;left:10px;bottom:10px;background:rgba(6,11,92,.88);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;font-size:11px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
+.pwr{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:6px;opacity:.4;pointer-events:none}.pwr span{font:600 8px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase}.pwr img{height:10px;width:auto}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .tip{position:absolute;pointer-events:none;background:#fff;color:#101528;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;z-index:3;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:9px 6px;font:800 11px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
@@ -50,6 +51,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 4px
  <div id="mapa">
   <div class="tools"><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
   <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre (el color del área si tiene)</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
+  <div class="pwr"><span>powered by cosmos.ai</span><img src="cosmos.png" alt="cosmos.ai"></div>
   <div class="tip" id="tip"></div>
  </div>
  <aside id="side">
