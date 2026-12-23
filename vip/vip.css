@@ -70,3 +70,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--cielo);outline-o
 .imp{margin:34px 0 0;text-align:center;opacity:.55}
 .imp span{display:block;font:600 9px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-bottom:6px}
 .imp img{height:13px;width:auto}
+
+/* pase de PRENSA */
+.pase.prensa:before{background:var(--rojo)}
+.pase.prensa .prgr{display:block;font:900 italic 52px/1 Montserrat,sans-serif;letter-spacing:.02em;color:#fff;background:var(--rojo);margin:-20px -20px 16px;padding:26px 10px 18px;border-radius:20px 20px 0 0}
+.pase.prensa small{display:none}

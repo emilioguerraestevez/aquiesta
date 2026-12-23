@@ -6,7 +6,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css">
-<style>.fila.p{grid-template-columns:1fr}.fila .ac a.btn{text-decoration:none}.btn.ok{background:var(--ok)}.btn.no{background:transparent;border:2px solid rgba(254,0,0,.7);color:#ffb3b3}.fila a.lk{color:var(--cielo);word-break:break-all}.est.aprobado{background:rgba(18,183,106,.28);color:#7ef0b8}.est.rechazado{background:rgba(254,0,0,.3);color:#ffb3b3}</style>
+<style>.fila.p{grid-template-columns:1fr}.fila .ac a.btn{text-decoration:none}.btn.ok{background:var(--ok)}.btn.no{background:transparent;border:2px solid rgba(254,0,0,.7);color:#ffb3b3}.fila a.lk{color:var(--cielo);word-break:break-all}.est.aprobado{background:rgba(18,183,106,.28);color:#7ef0b8}.est.rechazado{background:rgba(254,0,0,.3);color:#ffb3b3}
+#hoja{display:none}
+@media print{
+ @page{size:Letter portrait;margin:.8cm}
+ body{background:#fff!important;color:#000}
+ body>*:not(#hoja){display:none!important}
+ #hoja{display:grid!important;grid-template-columns:repeat(2,9.9cm);grid-auto-rows:13.1cm;gap:.4cm;justify-content:center}
+ .gf{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;border:1px dashed #9aa;width:9.9cm;height:13.1cm;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:Montserrat,Arial,sans-serif;background:#fff;color:#101528;overflow:hidden}
+ .gf .top{width:100%;background:#0017bf;padding:.3cm 0 .25cm;display:flex;justify-content:center}.gf .top img{height:1.5cm}
+ .gf .pr{width:100%;background:#fe0000;color:#fff;font:900 italic 1.95cm/1 Montserrat,Arial,sans-serif;padding:.38cm 0 .32cm;letter-spacing:.01em}
+ .gf .nm{font:900 .78cm/1.12 Montserrat,Arial,sans-serif;margin:.4cm .5cm .1cm;text-transform:uppercase}
+ .gf .md{font:700 .42cm/1.2 Montserrat,Arial,sans-serif;color:#4a5468;margin:0 .5cm .25cm}
+ .gf canvas{width:4.7cm;height:4.7cm;image-rendering:pixelated}
+ .gf .cd{font:700 .36cm ui-monospace,Menlo,monospace;letter-spacing:.1em;margin:.12cm 0 .1cm}
+ .gf .ev{margin-top:auto;width:100%;background:#060b5c;color:#fff;font:700 .33cm/1.35 Montserrat,Arial,sans-serif;padding:.25cm 0;letter-spacing:.03em}
+}
+</style>
 </head><body>
 <main class="wrap ancho">
 <img class="logo" src="../alcaldia.png" alt="Alcaldía Cuauhtémoc">
@@ -22,10 +38,11 @@
  <div class="cifras" id="cifras"></div>
  <div class="card">
   <h2>Mensaje de WhatsApp</h2>
-  <p class="mut">Flujo: Aprobar → Generar pase (aquí nace el QR) → Enviar. Con el envío automático activado, Aprobar hace los tres. Usa <b>{nombre}</b> y <b>{enlace}</b>. Se guarda en este navegador. WhatsApp se abre con el mensaje listo; tú lo envías.</p>
+  <p class="mut">Flujo: Aprobar (sale el aviso «pasa por tu gafete a Comunicación Social», sin QR) → un día antes, «Imprimir gafetes»: ahí se generan los QR y salen impresos. Usa <b>{nombre}</b> en el mensaje. Se guarda en este navegador. WhatsApp se abre con el mensaje listo; tú lo envías.</p>
   <textarea id="plantilla" class="msg"></textarea>
  </div>
- <label class="ch card" style="margin:10px 0"><input type="checkbox" id="auto"><span>Al aprobar, generar el pase y enviarlo por correo automáticamente<br><small class="mut">El WhatsApp sigue siendo un clic por persona (botón verde).</small></span></label>
+ <label class="ch card" style="margin:10px 0"><input type="checkbox" id="auto"><span>Al aprobar, enviar por correo el aviso de recoger su gafete<br><small class="mut">Sin QR. El WhatsApp sigue siendo un clic por persona (botón verde).</small></span></label>
+ <button class="btn peq" id="imp-todos" type="button">Imprimir gafetes de las aprobadas</button> <span class="mut" id="imp-n"></span>
  <div class="chips" id="chips"></div>
  <input type="search" id="buscar" placeholder="Buscar por nombre, medio o correo">
  <p class="mut" id="cuenta" style="margin-top:12px"></p>
@@ -33,12 +50,13 @@
 </section>
 <p class="imp"><span>powered with</span><img src="../cosmos.png" alt="cosmos.ai"></p>
 </main>
-<script src="../vip/vip.js?v=3"></script>
+<div id="hoja"></div>
+<script src="../vip/qr.js"></script><script src="../vip/vip.js?v=3"></script>
 <script>
 var K = leer('acK'), LISTA = [], FILTRO = 'pendiente', SITIO = location.origin + '/';
-var PLANT = 'Hola {nombre}, te saluda Comunicación Social de la Alcaldía Cuauhtémoc. Tu acreditación de prensa para el 2º Informe de Actividades (sábado 16 de enero) fue aprobada. Este es tu pase personal: {enlace}\nMuéstralo en el acceso de prensa el día del evento.';
-try { $('plantilla').value = localStorage.getItem('acPlant') || PLANT; } catch (e) { $('plantilla').value = PLANT; }
-$('plantilla').addEventListener('input', function () { try { localStorage.setItem('acPlant', this.value); } catch (e) {} });
+var PLANT = 'Hola {nombre}, te saluda Comunicación Social de la Alcaldía Cuauhtémoc. Tu acreditación de PRENSA para el 2º Informe de Actividades (sábado 16 de enero) fue aprobada. Pasa por ella, impresa, a la oficina de Comunicación Social.';
+try { $('plantilla').value = localStorage.getItem('acPlant2') || PLANT; } catch (e) { $('plantilla').value = PLANT; }
+$('plantilla').addEventListener('input', function () { try { localStorage.setItem('acPlant2', this.value); } catch (e) {} });
 function entrar(k) {
   return api({ a: 'pr_lista', k: k }).then(function (r) {
     if (!r.ok) { $('l-err').classList.remove('oculto'); return; }
@@ -53,6 +71,7 @@ function dibujar() {
   $('chips').innerHTML = [['pendiente', 'Por validar'], ['aprobado', 'Aprobadas'], ['rechazado', 'Rechazadas'], ['', 'Todas']].map(function (c) { return '<button class="chip' + (FILTRO === c[0] ? ' on' : '') + '" data-f="' + c[0] + '">' + c[1] + '</button>'; }).join('');
   var q = $('buscar').value.trim().toLowerCase();
   var v = LISTA.filter(function (x) { return (!FILTRO || x.est === FILTRO) && (!q || (x.nombre + ' ' + x.medio + ' ' + x.mail).toLowerCase().indexOf(q) >= 0); }).reverse();
+  var np = LISTA.filter(function (x) { return x.est === 'aprobado' && x.pase; }).length; $('imp-n').textContent = LISTA.filter(function (x) { return x.est === 'aprobado'; }).length + ' aprobada(s) · ' + np + ' con QR ya generado';
   $('cuenta').textContent = v.length + ' solicitud' + (v.length === 1 ? '' : 'es');
   $('lista').innerHTML = v.map(function (x) {
     var lk = x.link ? '<a class="lk" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">' + esc(x.link.replace(/^https?:\/\//, '').slice(0, 60)) + '</a>' : '<span class="mut">Sin enlace</span>';
@@ -60,31 +79,54 @@ function dibujar() {
     if (x.est !== 'aprobado') acc += '<button class="btn peq ok" data-a="aprobado" data-i="' + esc(x.id) + '">Aprobar</button>';
     if (x.est !== 'rechazado') acc += '<button class="btn peq no" data-a="rechazado" data-i="' + esc(x.id) + '">Rechazar</button>';
     if (x.est !== 'pendiente') acc += '<button class="btn peq sec" data-a="pendiente" data-i="' + esc(x.id) + '">Regresar a por validar</button>';
-    if (x.est === 'aprobado' && !x.pase) acc += '<button class="btn peq" data-p="1" data-i="' + esc(x.id) + '">Generar pase (QR)</button>';
-    if (x.est === 'aprobado' && x.pase) {
-      acc += '<button class="btn peq" data-m="1" data-i="' + esc(x.id) + '">' + (x.env ? 'Reenviar pase por correo' : 'Enviar pase por correo') + '</button>' +
+    if (x.est === 'aprobado') {
+      acc += '<button class="btn peq" data-m="1" data-i="' + esc(x.id) + '">' + (x.env ? 'Reenviar aviso por correo' : 'Enviar aviso por correo') + '</button>' +
         '<a class="btn peq" style="background:#128c7e" target="_blank" rel="noopener" href="' + wa(x) + '">WhatsApp</a>' +
-        '<button class="btn peq sec" data-c="' + esc(x.t) + '">Copiar enlace del pase</button>';
+        '<button class="btn peq sec" data-g="' + esc(x.id) + '">Imprimir gafete</button>';
     }
     return '<div class="fila p"><div><div class="nm">' + esc(x.nombre) + ' <span class="est ' + esc(x.est) + '">' + esc(x.est === 'pendiente' ? 'por validar' : x.est) + '</span></div>' +
       '<div class="cg"><b>' + esc(x.medio) + '</b> · ' + esc(x.fun) + '<br>' + esc(x.mail) + ' · ' + esc(x.cel) + '<br>' + lk +
-      '<br>Registro: ' + esc(fh(x.fecha)) + (x.ori ? ' · origen: ' + esc(x.ori) : '') + '<br>Acuse de recibo: ' + (x.acuse === 'sí' ? 'enviado' : x.acuse ? 'falló (' + esc(x.acuse) + ')' : 'no enviado') + (x.est === 'aprobado' ? '<br>' + (x.pase ? 'Pase generado' : 'Aprobada · aún sin pase ni QR') : '') + (x.env ? ' · enviado por correo: ' + esc(x.env) : '') + '</div></div><div class="ac">' + acc + '</div></div>';
+      '<br>Registro: ' + esc(fh(x.fecha)) + (x.ori ? ' · origen: ' + esc(x.ori) : '') + '<br>Acuse de recibo: ' + (x.acuse === 'sí' ? 'enviado' : x.acuse ? 'falló (' + esc(x.acuse) + ')' : 'no enviado') + (x.est === 'aprobado' ? '<br>' + (x.pase ? 'Gafete con QR generado' : 'Aprobada · el QR se genera al imprimir') : '') + (x.env ? ' · enviado por correo: ' + esc(x.env) : '') + '</div></div><div class="ac">' + acc + '</div></div>';
   }).join('') || '<p class="mut">No hay solicitudes en esta vista.</p>';
 }
 function fh(v) { var d = new Date(v); if (isNaN(d) || /^\d{2}\/\d{2}/.test(v)) return v; var z = function (n) { return ('0' + n).slice(-2); }; return z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+function gafete(x) {
+  var d = document.createElement('div'); d.className = 'gf';
+  d.innerHTML = '<div class="top"><img src="../alcaldia.png" alt=""></div><div class="pr">PRENSA</div><div class="nm"></div><div class="md"></div><canvas></canvas><div class="cd"></div><div class="ev">2º INFORME DE ACTIVIDADES<br>SÁBADO 16 DE ENERO · ARENA MÉXICO</div>';
+  d.querySelector('.nm').textContent = x.nombre; d.querySelector('.md').textContent = x.medio + ' · ' + x.fun; d.querySelector('.cd').textContent = x.qr;
+  dibujarQR(d.querySelector('canvas'), x.qr, 600); return d;
+}
+function imprimir(items) {
+  items = items.filter(function (x) { return x.est === 'aprobado'; });
+  if (!items.length) { alert('No hay acreditaciones aprobadas para imprimir.'); return; }
+  var falta = items.filter(function (x) { return !x.pase; }), btns = document.querySelectorAll('[data-g],#imp-todos'), cadena = Promise.resolve();
+  btns.forEach(function (b) { b.disabled = true; });
+  if (falta.length) $('imp-n').textContent = 'Generando ' + falta.length + ' QR…';
+  falta.forEach(function (x) { cadena = cadena.then(function () { return api({ a: 'pr_pase', k: K, id: x.id }).then(function (r) { if (!r.ok) throw 0; aplicar(r); }); }); });
+  cadena.then(function () {
+    var ids = items.map(function (x) { return x.id; }), listos = LISTA.filter(function (x) { return ids.indexOf(x.id) >= 0 && x.pase && x.qr; });
+    var h = $('hoja'); h.innerHTML = ''; listos.forEach(function (x) { h.appendChild(gafete(x)); });
+    var fin = function () { window.removeEventListener('afterprint', fin); h.innerHTML = ''; }; window.addEventListener('afterprint', fin);
+    setTimeout(function () { window.print(); }, 200);
+  }).catch(function () { alert('No se pudieron generar todos los QR (revisa tu conexión). Intenta de nuevo.'); })
+    .then(function () { btns = document.querySelectorAll('[data-g],#imp-todos'); btns.forEach(function (b) { b.disabled = false; }); dibujar(); });
+}
 function wa(x) {
-  var m = $('plantilla').value.replace(/\{nombre\}/g, x.nombre.split(/\s+/)[0]).replace(/\{enlace\}/g, SITIO + 'invitado/?t=' + x.t);
+  var m = $('plantilla').value.replace(/\{nombre\}/g, x.nombre.split(/\s+/)[0]);
   return 'https://wa.me/52' + x.cel + '?text=' + encodeURIComponent(m);
 }
 $('buscar').addEventListener('input', dibujar);
 $('plantilla').addEventListener('input', dibujar);
+$('imp-todos').addEventListener('click', function () { imprimir(LISTA); });
 document.addEventListener('click', function (ev) {
   var t = ev.target.closest('button'); if (!t) return;
   if (t.dataset.f !== undefined && t.classList.contains('chip')) { FILTRO = t.dataset.f; dibujar(); return; }
   if (t.dataset.a) {
     var nom = (LISTA.filter(function (x) { return x.id === t.dataset.i; })[0] || {}).nombre || '';
     if (t.dataset.a === 'rechazado' && !confirm('¿Rechazar la solicitud de ' + nom + '?')) return;
-    t.disabled = true; api({ a: 'pr_set', k: K, id: t.dataset.i, est: t.dataset.a, auto: (t.dataset.a === 'aprobado' && $('auto').checked) ? '1' : '' }).then(function (r) { if (r.ok) { aplicar(r); if (r.mail) alert('Quedó aprobada y con pase, pero el correo no salió' + (r.mail === 'cuota' ? ' (Gmail alcanzó su tope diario)' : '') + '. Usa «Enviar pase por correo» más tarde.'); } else { alert('No se pudo guardar. Intenta de nuevo.'); t.disabled = false; } }).catch(function () { alert('Sin conexión.'); t.disabled = false; });
+    t.disabled = true; api({ a: 'pr_set', k: K, id: t.dataset.i, est: t.dataset.a, auto: (t.dataset.a === 'aprobado' && $('auto').checked) ? '1' : '' }).then(function (r) { if (r.ok) { aplicar(r); if (r.mail) alert('Quedó aprobada, pero el correo no salió' + (r.mail === 'cuota' ? ' (Gmail alcanzó su tope diario)' : '') + '. Usa «Enviar aviso por correo» más tarde.'); } else { alert('No se pudo guardar. Intenta de nuevo.'); t.disabled = false; } }).catch(function () { alert('Sin conexión.'); t.disabled = false; });
+  } else if (t.dataset.g) {
+    imprimir(LISTA.filter(function (x) { return x.id === t.dataset.g; }));
   } else if (t.dataset.p) {
     t.disabled = true; t.textContent = 'Generando…';
     api({ a: 'pr_pase', k: K, id: t.dataset.i }).then(function (r) { if (r.ok) aplicar(r); else { alert('No se pudo generar el pase. Intenta de nuevo.'); dibujar(); } }).catch(function () { alert('Sin conexión.'); dibujar(); });
