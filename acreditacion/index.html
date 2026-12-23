@@ -13,17 +13,23 @@
  body{background:#fff!important;color:#000}
  body>*:not(#hoja){display:none!important}
  #hoja{display:grid!important;grid-template-columns:repeat(2,9.9cm);grid-auto-rows:13.1cm;gap:.4cm;justify-content:center}
- .gf{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;border:1px dashed #9aa;width:9.9cm;height:13.1cm;display:flex;flex-direction:column;align-items:stretch;text-align:center;font-family:Montserrat,Arial,sans-serif;background:#fff;color:#101528;overflow:hidden;position:relative}
- .gf .sl{position:absolute;top:.28cm;left:50%;width:1.7cm;height:.32cm;margin-left:-.85cm;border-radius:.16cm;border:1.5px solid rgba(255,255,255,.9);background:#fff}
- .gf .top{background:#0017bf;color:#fff;padding:.62cm .4cm .2cm;display:flex;align-items:center;justify-content:center;gap:.35cm;text-align:left}.gf .top img{height:.95cm}
- .gf .top div{font:800 .3cm/1.3 Montserrat,Arial,sans-serif;letter-spacing:.05em}
- .gf .pr{background:#fe0000;color:#fff;font:900 italic 2.05cm/1 Montserrat,Arial,sans-serif;padding:.3cm 0 .26cm;letter-spacing:.01em;border-bottom:.22cm solid #ffd400}
- .gf .id{padding:.28cm .4cm 0}
+ .gf{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;outline:1px solid #9aa;width:9.9cm;height:13.1cm;display:flex;flex-direction:column;align-items:stretch;text-align:center;font-family:Montserrat,Arial,sans-serif;background:#fff;color:#101528;overflow:hidden;position:relative}
+ .gf .top{background:#0017bf;color:#fff;padding:.3cm .4cm;display:flex;align-items:center;gap:.3cm;text-align:left;border-bottom:.06cm solid #fff}.gf .top img{height:.95cm}
+ .gf .top .tt{flex:1;font:800 .29cm/1.3 Montserrat,Arial,sans-serif;letter-spacing:.06em}
+ .gf .top .no{background:#fff;color:#101528;font:800 .36cm/1 ui-monospace,Menlo,monospace;padding:.2cm .26cm;letter-spacing:.06em;border-radius:.05cm}
+ .gf .pr{background:#fe0000;color:#fff;font:900 italic 1.8cm/1 Montserrat,Arial,sans-serif;padding:.28cm 0 .24cm;letter-spacing:.01em;position:relative}
+ .gf .pr:after{content:'';position:absolute;left:0;right:0;bottom:0;height:.2cm;background:#ffd400}
+ .gf .rj{height:.26cm;background:repeating-linear-gradient(90deg,#0017bf 0 .22cm,#fff .22cm .3cm)}
+ .gf .id{padding:.26cm .4cm 0}
  .gf .nm{font:900 .62cm/1.1 Montserrat,Arial,sans-serif;text-transform:uppercase}
- .gf .md{font:800 .42cm/1.2 Montserrat,Arial,sans-serif;color:#0017bf;margin-top:.1cm}
- .gf .em{font:600 .33cm/1.2 Montserrat,Arial,sans-serif;color:#4a5468;margin-top:.06cm;word-break:break-all}
- .gf .qw{margin:auto 0 .3cm}.gf canvas{width:5cm;height:5cm;image-rendering:pixelated}
- .gf .cd{font:700 .32cm ui-monospace,Menlo,monospace;letter-spacing:.1em;margin-top:.04cm}
+ .gf .md{font:800 .42cm/1.2 Montserrat,Arial,sans-serif;color:#0017bf;margin-top:.08cm}
+ .gf .em{font:600 .32cm/1.2 Montserrat,Arial,sans-serif;color:#4a5468;margin-top:.04cm;word-break:break-all}
+ .gf .qw{margin:.14cm 0 0}.gf canvas{width:3.7cm;height:3.7cm;image-rendering:pixelated;padding:.1cm;border:.04cm solid #101528;border-radius:.1cm}
+ .gf .cd{font:700 .3cm ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:.06cm}
+ .gf .zn{margin:.3cm .4cm .18cm;text-align:left}.gf .zn small{display:block;font:800 .25cm/1 Montserrat,Arial,sans-serif;letter-spacing:.14em;color:#4a5468;margin-bottom:.1cm}
+ .gf .zn div{display:flex;gap:.12cm}.gf .zn i{flex:1;height:.82cm;border:.04cm solid #101528;border-radius:.07cm;font:900 normal .46cm/.74cm Montserrat,Arial,sans-serif;text-align:center;color:#101528;background:#fff}
+ .gf .zn i.on{background:#101528;color:#fff}
+ .gf .pie{background:#060b5c;color:#fff;font:600 .24cm/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:.17cm 0}
 }
 </style>
 </head><body>
@@ -93,11 +99,14 @@ function dibujar() {
   }).join('') || '<p class="mut">No hay solicitudes en esta vista.</p>';
 }
 function fh(v) { var d = new Date(v); if (isNaN(d) || /^\d{2}\/\d{2}/.test(v)) return v; var z = function (n) { return ('0' + n).slice(-2); }; return z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+var ZONAS_PRENSA = [1, 2, 3];   // zonas autorizadas en el gafete de prensa (1–8)
 function gafete(x) {
-  var d = document.createElement('div'); d.className = 'gf';
-  d.innerHTML = '<span class="sl"></span><div class="top"><img src="../alcaldia.png" alt=""><div>2º INFORME DE ACTIVIDADES<br>16 DE ENERO · ARENA MÉXICO</div></div><div class="pr">PRENSA</div>' +
-    '<div class="id"><div class="nm"></div><div class="md"></div><div class="em"></div></div><div class="qw"><canvas></canvas><div class="cd"></div></div>';
-  d.querySelector('.nm').textContent = x.nombre; d.querySelector('.md').textContent = x.medio; d.querySelector('.em').textContent = x.mail; d.querySelector('.cd').textContent = x.qr;
+  var d = document.createElement('div'), z = ''; d.className = 'gf';
+  for (var i = 1; i <= 8; i++) z += '<i' + (ZONAS_PRENSA.indexOf(i) >= 0 ? ' class="on"' : '') + '>' + i + '</i>';
+  d.innerHTML = '<div class="top"><img src="../alcaldia.png" alt=""><div class="tt">2º INFORME DE ACTIVIDADES<br>16 ENERO 2027 · ARENA MÉXICO</div><div class="no"></div></div><div class="pr">PRENSA</div><div class="rj"></div>' +
+    '<div class="id"><div class="nm"></div><div class="md"></div><div class="em"></div></div><div class="qw"><canvas></canvas><div class="cd"></div></div>' +
+    '<div class="zn"><small>ZONAS AUTORIZADAS</small><div>' + z + '</div></div><div class="pie">PERSONAL E INTRANSFERIBLE · USO ÚNICO EN ACCESO</div>';
+  d.querySelector('.no').textContent = x.id || ''; d.querySelector('.nm').textContent = x.nombre; d.querySelector('.md').textContent = x.medio; d.querySelector('.em').textContent = x.mail; d.querySelector('.cd').textContent = x.qr;
   dibujarQR(d.querySelector('canvas'), x.qr, 600); return d;
 }
 function imprimir(items) {
