@@ -1,0 +1,18 @@
+.gf{--c:#fe0000;-webkit-print-color-adjust:exact;print-color-adjust:exact;width:9.9cm;height:13.1cm;display:flex;flex-direction:column;align-items:stretch;text-align:center;font-family:Montserrat,Arial,sans-serif;background:#fff;color:#101528;overflow:hidden;position:relative;box-sizing:border-box}
+.gf *{box-sizing:border-box}
+.gf .top{background:#0017bf;color:#fff;padding:.3cm .4cm;display:flex;align-items:center;gap:.3cm;text-align:left;border-bottom:.06cm solid #fff}.gf .top img{height:.95cm}
+.gf .top .tt{flex:1;font:800 .29cm/1.3 Montserrat,Arial,sans-serif;letter-spacing:.06em}
+.gf .top .no{background:#fff;color:#101528;font:800 .36cm/1 ui-monospace,Menlo,monospace;padding:.2cm .26cm;letter-spacing:.06em;border-radius:.05cm}
+.gf .pr{background:var(--c);color:#fff;font:900 italic 1.7cm/1 Montserrat,Arial,sans-serif;height:2.45cm;display:flex;align-items:center;justify-content:center;padding-bottom:.1cm;letter-spacing:.01em;position:relative;white-space:nowrap}
+.gf .pr:after{content:'';position:absolute;left:0;right:0;bottom:0;height:.2cm;background:#ffd400}
+.gf .rj{height:.26cm;background:repeating-linear-gradient(90deg,#0017bf 0 .22cm,#fff .22cm .3cm)}
+.gf .id{padding:.26cm .4cm 0}
+.gf .nm{font:900 .62cm/1.1 Montserrat,Arial,sans-serif;text-transform:uppercase}
+.gf .md{font:800 .42cm/1.2 Montserrat,Arial,sans-serif;color:#0017bf;margin-top:.08cm}
+.gf .em{font:600 .32cm/1.2 Montserrat,Arial,sans-serif;color:#4a5468;margin-top:.04cm;word-break:break-all;min-height:.38cm}
+.gf .qw{margin:.14cm 0 0}.gf canvas{width:3.45cm;height:3.45cm;image-rendering:pixelated;padding:.08cm;border:.03cm solid #101528}
+.gf .cd{font:700 .3cm ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:.06cm}
+.gf .zn{margin:auto .4cm .22cm;display:grid;grid-template-columns:repeat(8,1fr);gap:.13cm}
+.gf .zn i{aspect-ratio:1;border:.03cm solid #9aa1b3;display:flex;align-items:center;justify-content:center;font:700 .38cm/1 ui-monospace,Menlo,monospace;font-style:normal;color:#b3b9c9}
+.gf .zn i.on{background:var(--c);border-color:var(--c);color:#fff}
+.gf .pie{background:#060b5c;color:#fff;font:600 .24cm/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:.17cm 0}

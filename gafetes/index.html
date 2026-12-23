@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Sistema de gafetes · 2º Informe de Actividades</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vip/gafete.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f5;color:#101528;font:500 14px/1.5 Montserrat,Arial,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font:900 26px/1.1 Montserrat,sans-serif;margin:0 0 4px}h2{font:800 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4a5468;margin:34px 0 12px}
+.sub{color:#4a5468;margin:0 0 6px}
+table{border-collapse:collapse;width:100%;background:#fff;font:600 13px/1.4 Montserrat,sans-serif}th,td{border:1px solid #cfd4e1;padding:9px 11px;text-align:left}th{background:#e9ecf4;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+td.m{text-align:center;font:700 14px ui-monospace,Menlo,monospace}td.m.on{color:#fff}
+.galeria{display:flex;flex-wrap:wrap;gap:24px}.galeria .it small{display:block;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#4a5468;margin:0 0 8px}
+.gf{box-shadow:0 8px 26px rgba(16,21,40,.18)}
+.spec{background:#fff;border:1px solid #cfd4e1;padding:16px 20px}.spec li{margin:5px 0}
+button{font:800 13px Montserrat,sans-serif;letter-spacing:.06em;padding:12px 20px;border:0;border-radius:999px;background:#0017bf;color:#fff;cursor:pointer;margin-top:14px}
+#hoja{display:none}
+@media print{
+ @page{size:Letter portrait;margin:.8cm}
+ body{background:#fff}.w{display:none}
+ #hoja{display:grid;grid-template-columns:repeat(2,9.9cm);grid-auto-rows:13.1cm;gap:.4cm;justify-content:center}
+ #hoja .gf{outline:1px solid #9aa;box-shadow:none;break-inside:avoid}
+}
+</style>
+</head><body>
+<div class="w">
+ <h1>Sistema de gafetes</h1>
+ <p class="sub">2º Informe de Actividades · Arena México · sábado 16 de enero de 2027</p>
+
+ <h2>Categorías y zonas</h2>
+ <table id="mx"></table>
+ <p class="sub" style="margin-top:8px">Cada gafete marca con un cuadro de color las zonas que autoriza; las demás quedan en gris. Las zonas son una propuesta de trabajo y se ajustan según la operación de la Arena.</p>
+
+ <h2>Gafetes</h2>
+ <div class="galeria" id="gal"></div>
+
+ <h2>Especificaciones de impresión</h2>
+ <ul class="spec">
+  <li><b>Tamaño del gafete:</b> 9.9 × 13.1 cm, vertical, sin orificio. Se imprime y se inserta en una funda (mica) transparente con ganchos a ambos lados.</li>
+  <li><b>Funda sugerida:</b> mica transparente vertical de unos 10.5 × 14 cm, con dos argollas o ganchos laterales para el cordón.</li>
+  <li><b>Papel:</b> cartulina o PVC blanco mate de 250 g o más. Impresión a color, por una sola cara.</li>
+  <li><b>Código QR:</b> único por persona y de un solo uso en el acceso. El código impreso debajo del QR sirve para captura manual si el escáner falla.</li>
+  <li><b>Color por categoría:</b> negro = All Access · verde = Staff · rojo = Prensa · guinda = Gabinete.</li>
+ </ul>
+ <button id="imp">Imprimir hoja de muestras</button>
+</div>
+<div id="hoja"></div>
+<script src="../vip/qr.js"></script><script src="../vip/vip.js?v=3"></script><script src="../vip/gafete.js"></script>
+<script>
+var EJ = {
+  allaccess: { id: 'AA-0001', nombre: 'Nombre Apellidos', medio: 'Cargo o área', mail: '', qr: 'AQ-A1B2C3D4E5' },
+  staff:     { id: 'ST-0001', nombre: 'Nombre Apellidos', medio: 'Área', mail: '', qr: 'AQ-F6G7H8J9K0' },
+  prensa:    { id: 'PR-0001', nombre: 'Nombre Apellidos', medio: 'Medio de comunicación', mail: 'correo@medio.com', qr: 'AQ-L1M2N3P4Q5' },
+  gabinete:  { id: 'GA-0001', nombre: 'Nombre Apellidos', medio: 'Cargo', mail: '', qr: 'AQ-R6S7T8U9V0' }
+};
+var mx = '<tr><th>Zona</th><th>Descripción</th>' + Object.keys(GF_CATS).map(function (k) { return '<th style="text-align:center">' + GF_CATS[k].nombre + '</th>'; }).join('') + '</tr>';
+GF_ZONAS.forEach(function (z, i) {
+  mx += '<tr><td><b style="font-family:ui-monospace,Menlo,monospace">' + z[0] + '</b></td><td>' + z[1] + '</td>' + Object.keys(GF_CATS).map(function (k) {
+    var on = GF_CATS[k].zonas.indexOf(i + 1) >= 0; return '<td class="m' + (on ? ' on' : '') + '"' + (on ? ' style="background:' + GF_CATS[k].color + '"' : ' style="color:#b3b9c9"') + '>' + (on ? '■' : '–') + '</td>';
+  }).join('') + '</tr>';
+});
+document.getElementById('mx').innerHTML = mx;
+Object.keys(GF_CATS).forEach(function (k) {
+  var it = document.createElement('div'); it.className = 'it'; it.innerHTML = '<small>' + GF_CATS[k].nombre + '</small>'; it.appendChild(gafete(EJ[k], k)); document.getElementById('gal').appendChild(it);
+});
+document.getElementById('imp').onclick = function () {
+  var h = document.getElementById('hoja'); h.innerHTML = ''; Object.keys(GF_CATS).forEach(function (k) { h.appendChild(gafete(EJ[k], k)); });
+  setTimeout(function () { window.print(); }, 200);
+};
+</script></body></html>
