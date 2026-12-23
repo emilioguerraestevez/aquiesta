@@ -22,7 +22,7 @@
  <div class="cifras" id="cifras"></div>
  <div class="card">
   <h2>Mensaje de WhatsApp</h2>
-  <p class="mut">Usa <b>{nombre}</b> y <b>{enlace}</b>. Se guarda en este navegador. WhatsApp se abre con el mensaje listo; tú lo envías.</p>
+  <p class="mut">Flujo: 1) Aprobar (no hay QR todavía) · 2) Generar pase (aquí nace el QR) · 3) Enviar. Usa <b>{nombre}</b> y <b>{enlace}</b>. Se guarda en este navegador. WhatsApp se abre con el mensaje listo; tú lo envías.</p>
   <textarea id="plantilla" class="msg"></textarea>
  </div>
  <div class="chips" id="chips"></div>
@@ -59,14 +59,15 @@ function dibujar() {
     if (x.est !== 'aprobado') acc += '<button class="btn peq ok" data-a="aprobado" data-i="' + esc(x.id) + '">Aprobar</button>';
     if (x.est !== 'rechazado') acc += '<button class="btn peq no" data-a="rechazado" data-i="' + esc(x.id) + '">Rechazar</button>';
     if (x.est !== 'pendiente') acc += '<button class="btn peq sec" data-a="pendiente" data-i="' + esc(x.id) + '">Regresar a por validar</button>';
-    if (x.est === 'aprobado') {
+    if (x.est === 'aprobado' && !x.pase) acc += '<button class="btn peq" data-p="1" data-i="' + esc(x.id) + '">Generar pase (QR)</button>';
+    if (x.est === 'aprobado' && x.pase) {
       acc += '<button class="btn peq" data-m="1" data-i="' + esc(x.id) + '">' + (x.env ? 'Reenviar pase por correo' : 'Enviar pase por correo') + '</button>' +
         '<a class="btn peq" style="background:#128c7e" target="_blank" rel="noopener" href="' + wa(x) + '">WhatsApp</a>' +
         '<button class="btn peq sec" data-c="' + esc(x.t) + '">Copiar enlace del pase</button>';
     }
     return '<div class="fila p"><div><div class="nm">' + esc(x.nombre) + ' <span class="est ' + esc(x.est) + '">' + esc(x.est === 'pendiente' ? 'por validar' : x.est) + '</span></div>' +
       '<div class="cg"><b>' + esc(x.medio) + '</b> · ' + esc(x.fun) + '<br>' + esc(x.mail) + ' · ' + esc(x.cel) + '<br>' + lk +
-      '<br>Registro: ' + esc(x.fecha) + (x.ori ? ' · origen: ' + esc(x.ori) : '') + (x.env ? '<br>Pase enviado por correo: ' + esc(x.env) : '') + '</div></div><div class="ac">' + acc + '</div></div>';
+      '<br>Registro: ' + esc(x.fecha) + (x.ori ? ' · origen: ' + esc(x.ori) : '') + (x.est === 'aprobado' ? '<br>' + (x.pase ? 'Pase generado' : 'Aprobada · aún sin pase ni QR') : '') + (x.env ? ' · enviado por correo: ' + esc(x.env) : '') + '</div></div><div class="ac">' + acc + '</div></div>';
   }).join('') || '<p class="mut">No hay solicitudes en esta vista.</p>';
 }
 function wa(x) {
@@ -82,6 +83,9 @@ document.addEventListener('click', function (ev) {
     var nom = (LISTA.filter(function (x) { return x.id === t.dataset.i; })[0] || {}).nombre || '';
     if (t.dataset.a === 'rechazado' && !confirm('¿Rechazar la solicitud de ' + nom + '?')) return;
     t.disabled = true; api({ a: 'pr_set', k: K, id: t.dataset.i, est: t.dataset.a }).then(function (r) { if (r.ok) aplicar(r); else { alert('No se pudo guardar. Intenta de nuevo.'); t.disabled = false; } }).catch(function () { alert('Sin conexión.'); t.disabled = false; });
+  } else if (t.dataset.p) {
+    t.disabled = true; t.textContent = 'Generando…';
+    api({ a: 'pr_pase', k: K, id: t.dataset.i }).then(function (r) { if (r.ok) aplicar(r); else { alert('No se pudo generar el pase. Intenta de nuevo.'); dibujar(); } }).catch(function () { alert('Sin conexión.'); dibujar(); });
   } else if (t.dataset.m) {
     t.disabled = true; t.textContent = 'Enviando…';
     api({ a: 'pr_mail', k: K, id: t.dataset.i }).then(function (r) { if (r.ok) aplicar(r); else { alert(r.e === 'cuota' ? 'Gmail alcanzó su tope diario. Intenta más tarde.' : 'No se pudo enviar el correo.'); dibujar(); } }).catch(function () { alert('Sin conexión.'); dibujar(); });
