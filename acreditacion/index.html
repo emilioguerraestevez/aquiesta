@@ -13,14 +13,17 @@
  body{background:#fff!important;color:#000}
  body>*:not(#hoja){display:none!important}
  #hoja{display:grid!important;grid-template-columns:repeat(2,9.9cm);grid-auto-rows:13.1cm;gap:.4cm;justify-content:center}
- .gf{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;border:1px dashed #9aa;width:9.9cm;height:13.1cm;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:Montserrat,Arial,sans-serif;background:#fff;color:#101528;overflow:hidden}
- .gf .top{width:100%;background:#0017bf;padding:.3cm 0 .25cm;display:flex;justify-content:center}.gf .top img{height:1.5cm}
- .gf .pr{width:100%;background:#fe0000;color:#fff;font:900 italic 1.95cm/1 Montserrat,Arial,sans-serif;padding:.38cm 0 .32cm;letter-spacing:.01em}
- .gf .nm{font:900 .78cm/1.12 Montserrat,Arial,sans-serif;margin:.4cm .5cm .1cm;text-transform:uppercase}
- .gf .md{font:700 .42cm/1.2 Montserrat,Arial,sans-serif;color:#4a5468;margin:0 .5cm .25cm}
- .gf canvas{width:4.7cm;height:4.7cm;image-rendering:pixelated}
- .gf .cd{font:700 .36cm ui-monospace,Menlo,monospace;letter-spacing:.1em;margin:.12cm 0 .1cm}
- .gf .ev{margin-top:auto;width:100%;background:#060b5c;color:#fff;font:700 .33cm/1.35 Montserrat,Arial,sans-serif;padding:.25cm 0;letter-spacing:.03em}
+ .gf{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;border:1px dashed #9aa;width:9.9cm;height:13.1cm;display:flex;flex-direction:column;align-items:stretch;text-align:center;font-family:Montserrat,Arial,sans-serif;background:#fff;color:#101528;overflow:hidden;position:relative}
+ .gf .sl{position:absolute;top:.28cm;left:50%;width:1.7cm;height:.32cm;margin-left:-.85cm;border-radius:.16cm;border:1.5px solid rgba(255,255,255,.9);background:#fff}
+ .gf .top{background:#0017bf;color:#fff;padding:.62cm .4cm .2cm;display:flex;align-items:center;justify-content:center;gap:.35cm;text-align:left}.gf .top img{height:.95cm}
+ .gf .top div{font:800 .3cm/1.3 Montserrat,Arial,sans-serif;letter-spacing:.05em}
+ .gf .pr{background:#fe0000;color:#fff;font:900 italic 2.05cm/1 Montserrat,Arial,sans-serif;padding:.3cm 0 .26cm;letter-spacing:.01em;border-bottom:.22cm solid #ffd400}
+ .gf .id{padding:.28cm .4cm 0}
+ .gf .nm{font:900 .62cm/1.1 Montserrat,Arial,sans-serif;text-transform:uppercase}
+ .gf .md{font:800 .42cm/1.2 Montserrat,Arial,sans-serif;color:#0017bf;margin-top:.1cm}
+ .gf .em{font:600 .33cm/1.2 Montserrat,Arial,sans-serif;color:#4a5468;margin-top:.06cm;word-break:break-all}
+ .gf .qw{margin:auto 0 .3cm}.gf canvas{width:5cm;height:5cm;image-rendering:pixelated}
+ .gf .cd{font:700 .32cm ui-monospace,Menlo,monospace;letter-spacing:.1em;margin-top:.04cm}
 }
 </style>
 </head><body>
@@ -92,8 +95,9 @@ function dibujar() {
 function fh(v) { var d = new Date(v); if (isNaN(d) || /^\d{2}\/\d{2}/.test(v)) return v; var z = function (n) { return ('0' + n).slice(-2); }; return z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
 function gafete(x) {
   var d = document.createElement('div'); d.className = 'gf';
-  d.innerHTML = '<div class="top"><img src="../alcaldia.png" alt=""></div><div class="pr">PRENSA</div><div class="nm"></div><div class="md"></div><canvas></canvas><div class="cd"></div><div class="ev">2º INFORME DE ACTIVIDADES<br>SÁBADO 16 DE ENERO · ARENA MÉXICO</div>';
-  d.querySelector('.nm').textContent = x.nombre; d.querySelector('.md').textContent = x.medio + ' · ' + x.fun; d.querySelector('.cd').textContent = x.qr;
+  d.innerHTML = '<span class="sl"></span><div class="top"><img src="../alcaldia.png" alt=""><div>2º INFORME DE ACTIVIDADES<br>16 DE ENERO · ARENA MÉXICO</div></div><div class="pr">PRENSA</div>' +
+    '<div class="id"><div class="nm"></div><div class="md"></div><div class="em"></div></div><div class="qw"><canvas></canvas><div class="cd"></div></div>';
+  d.querySelector('.nm').textContent = x.nombre; d.querySelector('.md').textContent = x.medio; d.querySelector('.em').textContent = x.mail; d.querySelector('.cd').textContent = x.qr;
   dibujarQR(d.querySelector('canvas'), x.qr, 600); return d;
 }
 function imprimir(items) {
