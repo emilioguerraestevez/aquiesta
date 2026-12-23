@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Registro de prensa · 2º Informe de Actividades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vip/vip.css">
+<style>.campo{margin:0 0 14px}.campo label{display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cielo);margin:0 0 6px}.campo small{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-top:5px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.ok-ic{width:58px;height:58px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 0 14px}</style>
+</head><body>
+<main class="wrap">
+<img class="logo" src="../alcaldia.png" alt="Alcaldía Cuauhtémoc">
+<span class="k">Acreditación de prensa</span>
+<h1><span class="cb">[</span> Registro de prensa <span class="cb">]</span></h1>
+
+<section id="forma">
+ <p>Solicita tu acreditación para cubrir el <b>2º Informe de Actividades</b> de la alcaldesa Alessandra Rojo de la Vega · <b>sábado 16 de enero</b>.</p>
+ <p class="mut">Comunicación Social valida cada solicitud para confirmar que pertenece a un medio. Los datos solo se usan para tu acreditación.</p>
+ <form id="f" class="card" novalidate autocomplete="on">
+  <div class="campo"><label for="n">Nombre completo</label><input type="text" id="n" autocomplete="name" placeholder="Nombre y apellidos" maxlength="100"></div>
+  <div class="campo"><label for="m">Medio de comunicación</label><input type="text" id="m" autocomplete="organization" placeholder="Periódico, canal, estación, portal…" maxlength="100"></div>
+  <div class="campo"><label for="fu">Función</label><select id="fu"><option value="">Elige una opción</option><option>Reportero/a</option><option>Fotógrafo/a</option><option>Camarógrafo/a</option><option>Productor/a</option><option>Conductor/a</option><option>Corresponsal</option><option>Columnista</option><option>Otro</option></select></div>
+  <div class="campo"><label for="c">Correo electrónico</label><input type="text" id="c" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="tucorreo@medio.com" maxlength="120"><small>Aquí te enviaremos tu pase.</small></div>
+  <div class="campo"><label for="w">WhatsApp</label><input type="text" id="w" inputmode="numeric" autocomplete="tel-national" placeholder="10 dígitos" maxlength="14"><small>También te lo haremos llegar por este número.</small></div>
+  <div class="campo"><label for="l">Sitio de tu medio o perfil profesional <span style="text-transform:none;letter-spacing:0;font-weight:600;color:rgba(255,255,255,.6)">(opcional)</span></label><input type="text" id="l" inputmode="url" autocapitalize="none" placeholder="https://" maxlength="200"><small>Ayuda a validar tu acreditación más rápido.</small></div>
+  <div class="trampa" aria-hidden="true"><label>No llenar<input type="text" id="h" tabindex="-1" autocomplete="off"></label></div>
+  <div id="err" class="err oculto"></div>
+  <button class="btn" id="b" type="submit">Enviar solicitud</button>
+ </form>
+</section>
+
+<section id="listo" class="oculto">
+ <div class="card">
+  <div class="ok-ic">✓</div>
+  <h2>Solicitud recibida</h2>
+  <p>Comunicación Social validará que perteneces a un medio de comunicación.</p>
+  <p><b>Tu pase de prensa te llegará a tu correo electrónico y a tu WhatsApp en los próximos días.</b></p>
+  <p class="mut">No necesitas volver a registrarte. Si cambias de correo o de número, escríbenos a Comunicación Social.</p>
+ </div>
+</section>
+<p class="pie">Alcaldía Cuauhtémoc · Comunicación Social</p>
+<p class="imp"><span>powered with</span><img src="../cosmos.png" alt="cosmos.ai"></p>
+</main>
+<script src="../vip/vip.js?v=3"></script>
+<script>
+var ORI = (location.search.match(/[?&]o=([A-Za-z0-9_-]{1,30})/) || [])[1] || '';
+function mal(t) { var e = $('err'); e.textContent = t; e.classList.remove('oculto'); }
+$('f').addEventListener('submit', function (ev) {
+  ev.preventDefault(); $('err').classList.add('oculto');
+  var n = $('n').value.trim(), m = $('m').value.trim(), fu = $('fu').value, c = $('c').value.trim().toLowerCase(), w = $('w').value.replace(/\D/g, '').slice(-10), l = $('l').value.trim();
+  if (n.split(/\s+/).filter(Boolean).length < 2) return mal('Escribe tu nombre completo (nombre y apellido).');
+  if (m.length < 2) return mal('Escribe el nombre de tu medio.');
+  if (!fu) return mal('Elige tu función.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) return mal('Revisa tu correo electrónico.');
+  if (/@(gmail\.co|gmail\.con|gmail\.cm|gmial\.com|gmai\.com|hotmial\.com|hotmail\.con|outlook\.con|yahoo\.con)$/.test(c)) return mal('Parece que hay un error en tu correo. Revísalo.');
+  if (w.length !== 10) return mal('Escribe tu WhatsApp a 10 dígitos.');
+  if (l && !/^https?:\/\//i.test(l)) l = 'https://' + l;
+  var b = $('b'); b.disabled = true; b.textContent = 'Enviando…';
+  api({ a: 'pr_reg', n: n, m: m, f: fu, c: c, w: w, l: l, o: ORI, h: $('h').value }).then(function (r) {
+    if (r && r.ok) { $('forma').classList.add('oculto'); $('listo').classList.remove('oculto'); window.scrollTo(0, 0); }
+    else { b.disabled = false; b.textContent = 'Enviar solicitud'; mal(r && r.e === 'espera' ? 'Hay mucho tráfico. Intenta de nuevo en un minuto.' : 'Revisa tus datos e intenta de nuevo.'); }
+  }).catch(function () { b.disabled = false; b.textContent = 'Enviar solicitud'; mal('No se pudo enviar. Revisa tu conexión e intenta de nuevo.'); });
+});
+</script>
+</body></html>
