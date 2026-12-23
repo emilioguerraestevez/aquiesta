@@ -22,9 +22,10 @@
  <div class="cifras" id="cifras"></div>
  <div class="card">
   <h2>Mensaje de WhatsApp</h2>
-  <p class="mut">Flujo: 1) Aprobar (no hay QR todavía) · 2) Generar pase (aquí nace el QR) · 3) Enviar. Usa <b>{nombre}</b> y <b>{enlace}</b>. Se guarda en este navegador. WhatsApp se abre con el mensaje listo; tú lo envías.</p>
+  <p class="mut">Flujo: Aprobar → Generar pase (aquí nace el QR) → Enviar. Con el envío automático activado, Aprobar hace los tres. Usa <b>{nombre}</b> y <b>{enlace}</b>. Se guarda en este navegador. WhatsApp se abre con el mensaje listo; tú lo envías.</p>
   <textarea id="plantilla" class="msg"></textarea>
  </div>
+ <label class="ch card" style="margin:10px 0"><input type="checkbox" id="auto"><span>Al aprobar, generar el pase y enviarlo por correo automáticamente<br><small class="mut">El WhatsApp sigue siendo un clic por persona (botón verde).</small></span></label>
  <div class="chips" id="chips"></div>
  <input type="search" id="buscar" placeholder="Buscar por nombre, medio o correo">
  <p class="mut" id="cuenta" style="margin-top:12px"></p>
@@ -83,7 +84,7 @@ document.addEventListener('click', function (ev) {
   if (t.dataset.a) {
     var nom = (LISTA.filter(function (x) { return x.id === t.dataset.i; })[0] || {}).nombre || '';
     if (t.dataset.a === 'rechazado' && !confirm('¿Rechazar la solicitud de ' + nom + '?')) return;
-    t.disabled = true; api({ a: 'pr_set', k: K, id: t.dataset.i, est: t.dataset.a }).then(function (r) { if (r.ok) aplicar(r); else { alert('No se pudo guardar. Intenta de nuevo.'); t.disabled = false; } }).catch(function () { alert('Sin conexión.'); t.disabled = false; });
+    t.disabled = true; api({ a: 'pr_set', k: K, id: t.dataset.i, est: t.dataset.a, auto: (t.dataset.a === 'aprobado' && $('auto').checked) ? '1' : '' }).then(function (r) { if (r.ok) { aplicar(r); if (r.mail) alert('Quedó aprobada y con pase, pero el correo no salió' + (r.mail === 'cuota' ? ' (Gmail alcanzó su tope diario)' : '') + '. Usa «Enviar pase por correo» más tarde.'); } else { alert('No se pudo guardar. Intenta de nuevo.'); t.disabled = false; } }).catch(function () { alert('Sin conexión.'); t.disabled = false; });
   } else if (t.dataset.p) {
     t.disabled = true; t.textContent = 'Generando…';
     api({ a: 'pr_pase', k: K, id: t.dataset.i }).then(function (r) { if (r.ok) aplicar(r); else { alert('No se pudo generar el pase. Intenta de nuevo.'); dibujar(); } }).catch(function () { alert('Sin conexión.'); dibujar(); });
@@ -95,6 +96,8 @@ document.addEventListener('click', function (ev) {
     (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { t.textContent = 'Copiado'; }, function () { prompt('Copia el enlace:', u); });
   }
 });
+try { $('auto').checked = localStorage.getItem('acAuto') !== '0'; } catch (e) { $('auto').checked = true; }
+$('auto').addEventListener('change', function () { try { localStorage.setItem('acAuto', this.checked ? '1' : '0'); } catch (e) {} });
 if (K) entrar(K);
 </script>
 </body></html>
