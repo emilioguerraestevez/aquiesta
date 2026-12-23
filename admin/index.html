@@ -102,7 +102,7 @@ function guardarAsientos(items, forzar) {   // items: [{k,inv,per,est,nota}]
     return cargar(false).then(function () { return r; });
   }).catch(function () { aviso('Sin conexión. No se guardó.', 3500); return { ok: false }; });
 }
-function guardarCfg(c) { return api({ a: 'as_cfg', k: K, c: c, v: JSON.stringify(CFG[c]) }).then(function (r) { aviso(r.ok ? 'Guardado' : 'No se pudo guardar', 1600); }).catch(function () { aviso('Sin conexión', 2500); }); }
+function guardarCfg(c) { return api({ a: 'as_cfg', k: K, cf: c, v: JSON.stringify(CFG[c]) }).then(function (r) { aviso(r.ok ? 'Guardado' : 'No se pudo guardar', 1600); }).catch(function () { aviso('Sin conexión', 2500); }); }
 
 /* ---------- mapa ---------- */
 function dibujar() {
