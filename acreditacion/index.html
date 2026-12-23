@@ -67,7 +67,7 @@ function dibujar() {
     }
     return '<div class="fila p"><div><div class="nm">' + esc(x.nombre) + ' <span class="est ' + esc(x.est) + '">' + esc(x.est === 'pendiente' ? 'por validar' : x.est) + '</span></div>' +
       '<div class="cg"><b>' + esc(x.medio) + '</b> · ' + esc(x.fun) + '<br>' + esc(x.mail) + ' · ' + esc(x.cel) + '<br>' + lk +
-      '<br>Registro: ' + esc(fh(x.fecha)) + (x.ori ? ' · origen: ' + esc(x.ori) : '') + (x.est === 'aprobado' ? '<br>' + (x.pase ? 'Pase generado' : 'Aprobada · aún sin pase ni QR') : '') + (x.env ? ' · enviado por correo: ' + esc(x.env) : '') + '</div></div><div class="ac">' + acc + '</div></div>';
+      '<br>Registro: ' + esc(fh(x.fecha)) + (x.ori ? ' · origen: ' + esc(x.ori) : '') + '<br>Acuse de recibo: ' + (x.acuse === 'sí' ? 'enviado' : x.acuse ? 'falló (' + esc(x.acuse) + ')' : 'no enviado') + (x.est === 'aprobado' ? '<br>' + (x.pase ? 'Pase generado' : 'Aprobada · aún sin pase ni QR') : '') + (x.env ? ' · enviado por correo: ' + esc(x.env) : '') + '</div></div><div class="ac">' + acc + '</div></div>';
   }).join('') || '<p class="mut">No hay solicitudes en esta vista.</p>';
 }
 function fh(v) { var d = new Date(v); if (isNaN(d) || /^\d{2}\/\d{2}/.test(v)) return v; var z = function (n) { return ('0' + n).slice(-2); }; return z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
