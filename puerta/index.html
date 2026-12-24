@@ -17,14 +17,14 @@
 </section>
 
 <section id="app" class="oculto">
- <label class="mut" style="display:block;margin-bottom:4px;font-size:12px">Esta puerta</label><select id="pta" style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 15px Montserrat,sans-serif;margin-bottom:10px"><option value="" style="color:#101528">Sin puerta (no revisa áreas)</option></select>
- <label class="mut" id="zl" style="display:block;margin-bottom:4px;font-size:12px">Zona de esta puerta</label><select id="zon" style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 15px Montserrat,sans-serif;margin-bottom:10px"><option value="" style="color:#101528">Sin zona (no revisa zonas)</option></select>
+ <label class="mut" style="display:block;margin:0;font-size:13px">Esta puerta</label><select id="pta"><option value="">Sin puerta (no revisa áreas)</option></select>
+ <label class="mut" id="zl" style="display:block;margin:12px 0 0;font-size:13px">Zona de esta puerta</label><select id="zon"><option value="">Sin zona (no revisa zonas)</option></select>
  <div class="visor"><video id="video" playsinline muted></video></div>
  <p class="mut" id="estado" style="text-align:center">Apunta la cámara al código QR.</p>
  <div id="res" class="oculto"></div>
  <form id="f-man" class="card"><h2>¿No lee? Escribe el código</h2><input type="text" id="man" placeholder="AQ-XXXXXXXXXX" autocomplete="off" autocapitalize="characters"><button class="btn">Verificar</button></form>
 </section>
-<p class="imp"><span>powered with</span><img src="../cosmos.png" alt="cosmos.ai"></p>
+<p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
 </main>
 <canvas id="cv" class="oculto"></canvas>
 <script src="../vip/jsqr.js"></script><script src="../vip/vip.js?v=3"></script>
@@ -68,7 +68,7 @@ function camara() {
     STREAM = s; var v = $('video'); v.srcObject = s; v.play(); ciclo();
   }).catch(function () { $('estado').textContent = 'No se pudo abrir la cámara (revisa el permiso). Puedes escribir el código a mano.'; });
 }
-function puertas() { api({ a: 'puertas', k: K }).then(function (r) { if (!r.ok) return; var zs = $('zon'); (r.zonas || []).forEach(function (z) { var o = document.createElement('option'); o.value = z.n; o.textContent = 'Zona ' + z.n + ' · ' + z.nombre; o.style.color = '#101528'; zs.appendChild(o); }); zs.value = ZON; if (zs.value !== ZON) { ZON = ''; zs.value = ''; } var s = $('pta'); r.puertas.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.nombre; o.style.color = '#101528'; s.appendChild(o); }); s.value = PTA; if (s.value !== PTA) { PTA = ''; s.value = ''; } }).catch(function () {}); $('zon').onchange = function () { ZON = this.value; guardar('puZon', ZON); };
+function puertas() { api({ a: 'puertas', k: K }).then(function (r) { if (!r.ok) return; var zs = $('zon'); (r.zonas || []).forEach(function (z) { var o = document.createElement('option'); o.value = z.n; o.textContent = 'Zona ' + z.n + ' · ' + z.nombre; zs.appendChild(o); }); zs.value = ZON; if (zs.value !== ZON) { ZON = ''; zs.value = ''; } var s = $('pta'); r.puertas.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.nombre; s.appendChild(o); }); s.value = PTA; if (s.value !== PTA) { PTA = ''; s.value = ''; } }).catch(function () {}); $('zon').onchange = function () { ZON = this.value; guardar('puZon', ZON); };
  $('pta').onchange = function () { PTA = this.value; guardar('puPta', PTA); }; }
 function entrar() { puertas(); $('login').classList.add('oculto'); $('app').classList.remove('oculto'); camara(); }
 $('f-login').onsubmit = function (ev) {
