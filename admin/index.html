@@ -47,6 +47,21 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 .fantasma{position:fixed;z-index:2147483000;pointer-events:none;background:#fff;color:var(--tinta);border-radius:12px;padding:10px 14px;font:600 13px var(--sf);box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translate(14px,14px)}
 .fantasma small{display:block;font-weight:500;color:var(--mut);font-size:12px}
 .fantasma.ok{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 2px #34c759}.fantasma.no{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 2px #ff3b30}
+
+#mapa.insp{cursor:default}#mapa.insp circle{cursor:pointer}
+.tools button.on{background:var(--az);color:#fff}
+#pop{position:absolute;z-index:6;width:300px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.32);color:var(--tinta)}
+#pop .x{position:absolute;right:10px;top:8px;border:0;background:#f0f0f3;border-radius:50%;width:26px;height:26px;font:500 16px/1 var(--sf);color:var(--mut);cursor:pointer}
+.pf1{display:flex;gap:12px;align-items:center}.pf2{min-width:0}.pf2 b{display:block;font:600 16px/1.25 var(--sf);letter-spacing:-.01em}.pf2 span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.ph{position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:#e5f2ff;color:var(--az);display:inline-flex;align-items:center;justify-content:center;font:600 18px var(--sf);overflow:hidden;box-shadow:0 0 0 2px #ff9f0a}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pf3{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.pf4,.pf5{margin-top:10px;font-size:13px}.pf4 small,.pf5 small{display:block;font:600 12px var(--sf);color:var(--mut);margin-bottom:2px}
+.pr{display:flex;gap:6px;flex-wrap:wrap}.pr button{border:0;background:#e8e8ed;color:var(--tinta);border-radius:999px;font:600 12px var(--sf);padding:6px 12px;cursor:pointer}.pr button.on{background:var(--az);color:#fff}
+.pf.c{width:290px}.pf.c .ph{width:44px;height:44px;font-size:15px}.fantasma{padding:12px 14px;white-space:normal;max-width:none}.fantasma .hint{font:500 12px var(--sf);color:var(--mut);margin-top:8px}
+#lst .it .ph.s{position:absolute;left:30px;top:9px;width:34px;height:34px;font-size:12px;box-shadow:0 0 0 1.5px #ff9f0a}
+#lst .it{padding-left:76px;min-height:52px}
+#elegido .pf{background:var(--fondo);border-radius:16px;padding:12px;margin-bottom:6px}
 </style></head><body>
 <div class="top"><img src="../alcaldia.png" alt=""><h1><span class="cb">[</span> Admin de asientos <span class="cb">]</span></h1><span class="mut" id="cab"></span></div>
 
@@ -58,10 +73,10 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 
 <div id="app" class="oculto">
  <div id="mapa">
-  <div class="tools"><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
+  <div class="tools"><button id="b-sel" title="Selector: haz clic en un asiento para ver quién es (V)">↖ Selector</button><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
   <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre (el color del área si tiene)</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff9f0a"></i>Asignado a mano (iniciales)</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
   <div class="pwr"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></div>
-  <div class="tip" id="tip"></div>
+  <div class="tip" id="tip"></div><div id="pop" class="oculto"></div>
  </div>
  <aside id="side">
   <div class="tabs"><button data-t="asignar" class="on">Asignar</button><button data-t="areas">Áreas y accesos</button><button data-t="resumen">Resumen</button></div>
@@ -89,7 +104,7 @@ function cargar(primera) {
     if (!r.ok) { if (primera) $('l-err').classList.remove('oculto'); return; }
     guardar('adK', K); INV = {}; INVL = r.inv; r.inv.forEach(function (x) { INV[x.id] = x; });
     AS = {}; r.as.forEach(function (x) { AS[x[0]] = { inv: x[1], per: x[2], est: x[3], nota: x[4] }; });
-    CFG = { areas: r.cfg.areas || [], secarea: r.cfg.secarea || {}, puertas: (r.cfg.puertas && r.cfg.puertas.length) ? r.cfg.puertas : [{ id: 'p1', nombre: 'Puerta 1' }], secnom: r.cfg.secnom || {} };
+    CFG = { areas: r.cfg.areas || [], secarea: r.cfg.secarea || {}, puertas: (r.cfg.puertas && r.cfg.puertas.length) ? r.cfg.puertas : [{ id: 'p1', nombre: 'Puerta 1' }], secnom: r.cfg.secnom || {}, fotos: r.cfg.fotos || {}, prio: r.cfg.prio || {} };
     var sn = {}; ARENA.secs.forEach(function (s) { sn[s.id] = s.n; });          // la puerta y el pase del invitado muestran el nombre, no la clave
     if (JSON.stringify(sn) !== JSON.stringify(CFG.secnom)) { CFG.secnom = sn; guardarCfg('secnom'); }
     if (!$('mapa').dataset.ok) { $('login').classList.add('oculto'); $('app').classList.remove('oculto'); dibujar(); $('mapa').dataset.ok = 1; }
@@ -129,6 +144,47 @@ function avatares() {
     if (!lejos) { var t = mk('text', { x: q.x, y: q.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-size': R * .92, 'font-weight': 700, 'font-family': 'var(--sf)' }, g); t.textContent = iniciales(nom); }
   });
 }
+
+/* ---------- perfil de persona (tarjeta) ---------- */
+var PRIO = { 1: ['Alta', '#ff3b30'], 2: ['Media', '#ff9f0a'], 3: ['Normal', '#8e8e93'] };
+function avatarHTML(x, per) {
+  var ac = per === 'acomp', n = ac ? (x.nacomp || 'Acompañante') : x.nombre, u = ac ? '' : ((CFG.fotos || {})[x.id] || '');
+  return '<span class="ph">' + esc(iniciales(n)) + (u ? '<img src="' + esc(u) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+}
+function lugarPersona(id, per) {
+  var ks = Object.keys(AS).filter(function (k) { var a = AS[k]; return a.inv === id && a.per === per && (a.est === 'asignado' || a.est === 'zona'); });
+  if (!ks.length) return ''; var k = ks[0], a = AS[k];
+  return a.est === 'zona' ? ((SECS[k.split('|')[0]] || {}).n || '') + ' (zona general)' : lugarTxt(k);
+}
+function prioPill(v) { var p = PRIO[v]; return p ? '<span class="pill pp" style="background:' + p[1] + '22;color:' + p[1] + '">● ' + p[0] + '</span>' : '<span class="pill">Sin prioridad</span>'; }
+function perfilHTML(x, o) {
+  o = o || {}; var ac = o.per === 'acomp', nom = ac ? (x.nacomp || 'Acompañante') : x.nombre, pr = (CFG.prio || {})[x.id], lug = lugarPersona(x.id, ac ? 'acomp' : 'inv');
+  var h = '<div class="pf' + (o.compacto ? ' c' : '') + '"><div class="pf1">' + avatarHTML(x, ac ? 'acomp' : 'inv') + '<div class="pf2"><b>' + esc(nom) + '</b><span>' + esc(ac ? 'Acompañante de ' + x.nombre : (x.cargo || x.cat)) + '</span></div></div>' +
+    '<div class="pf3"><span class="pill">' + esc(x.cat || 'Invitado') + '</span>' + prioPill(pr) + '</div>' +
+    '<div class="pf4"><small>Lugar</small>' + (lug ? esc(lug) : '<span class="mut">Sin lugar asignado</span>') + '</div>';
+  if (o.edit && !ac) h += '<div class="pf5"><small>Prioridad</small><div class="pr" data-id="' + esc(x.id) + '">' + [1, 2, 3].map(function (v) { return '<button data-pr="' + v + '"' + (String(pr) === String(v) ? ' class="on"' : '') + '>' + PRIO[v][0] + '</button>'; }).join('') + '<button data-pr="0">Ninguna</button></div></div>';
+  return h + '</div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.pr button'); if (!b) return; var id = b.parentElement.dataset.id, v = b.dataset.pr;
+  CFG.prio = CFG.prio || {}; if (v === '0') delete CFG.prio[id]; else CFG.prio[id] = v;
+  guardarCfg('prio'); var rf = function () { if ($('pop') && !$('pop').classList.contains('oculto') && POPK) abrePop(POPK); eleg(); if (ELEG_K) infoAsiento(ELEG_K); actualizaLista(); }; rf();
+});
+/* popover junto al asiento */
+var POPK = null, INSP = false;
+function abrePop(k) {
+  var q = SEATS[k], a = AS[k], el = ELSEAT[k], m = $('mapa'), pop = $('pop'); if (!q || !el) return;
+  var x = a && a.inv && INV[a.inv], h;
+  if (x) h = perfilHTML(x, { per: a.per, edit: true });
+  else h = '<div class="pf"><div class="pf2"><b>' + esc(lugarTxt(k)) + '</b><span>' + (a && a.est === 'bloqueado' ? 'Bloqueado' : 'Libre') + (areaDe(q.s.id) ? ' · ' + esc(areaDe(q.s.id).nombre) : '') + '</span></div></div>';
+  pop.innerHTML = '<button class="x" aria-label="Cerrar">×</button>' + h; POPK = k; pop.classList.remove('oculto');
+  var r = el.getBoundingClientRect(), mr = m.getBoundingClientRect(), pw = 300, ph = pop.offsetHeight || 220;
+  var left = r.right - mr.left + 14; if (left + pw > mr.width - 8) left = r.left - mr.left - pw - 14; left = Math.max(8, left);
+  var top = r.top - mr.top - 24; top = Math.max(8, Math.min(top, mr.height - ph - 8));
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  pop.querySelector('.x').onclick = cierraPop;
+}
+function cierraPop() { POPK = null; var p = $('pop'); if (p) p.classList.add('oculto'); }
 /* ---------- mapa ---------- */
 function dibujar() {
   var m = $('mapa'), svg = mk('svg', { viewBox: vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h, preserveAspectRatio: 'xMidYMid meet' });
@@ -182,6 +238,7 @@ function zoom(f, cx, cy) {
 }
 var PT = {}, DR = null;
 function pd(e) {
+  if (e.target.getAttribute && !e.target.getAttribute('data-k')) cierraPop();
   PT[e.pointerId] = { x: e.clientX, y: e.clientY }; SVG.setPointerCapture(e.pointerId);
   if (Object.keys(PT).length === 2) { DR = { tipo: 'pinch', d: dist() }; return; }
   var t = e.target, esLazo = lazo || e.shiftKey;
@@ -211,7 +268,7 @@ function pu(e) {
 }
 function clic(t, e) {
   var k = t.getAttribute && t.getAttribute('data-k'), s = t.getAttribute && t.getAttribute('data-s');
-  if (k) { if (SEL[k]) delete SEL[k]; else SEL[k] = 1; ELEG_K = k; pintar(); return; }
+  if (k) { if (!INSP) { if (SEL[k]) delete SEL[k]; else SEL[k] = 1; } ELEG_K = k; pintar(); if (INSP || (AS[k] && AS[k].inv)) abrePop(k); else cierraPop(); return; }
   if (s) { var S = SECS[s]; if (S.ga) { SELSEC = s; pintar(); return; }
     if (vb.w > 5200) { var b = S.el.getBBox(), r = $('mapa').getBoundingClientRect(); vb.w = Math.max(900, b.width * 1.5); vb.h = vb.w * r.height / r.width; vb.x = b.x + b.width / 2 - vb.w / 2; vb.y = b.y + b.height / 2 - vb.h / 2; setVB(); } }
 }
@@ -270,7 +327,7 @@ function vAsignar() {
 }
 function infoAsiento(k) { var a = AS[k], q = SEATS[k], d = $('info'); if (!d) return; var ar = areaDe(q.s.id);
   d.innerHTML = '<div class="card"><h2>' + esc(lugarTxt(k)) + '</h2><div class="mut">' + (ar ? 'Área: ' + esc(ar.nombre) : 'Sin área asignada') + '</div>' +
-    (a && a.inv && INV[a.inv] ? '<div style="margin-top:6px"><b>' + esc(INV[a.inv].nombre) + '</b> ' + (a.per === 'acomp' ? '<span class="pill">Acompañante</span>' : '<span class="pill">Invitado</span>') + '<br><span class="mut">' + esc(INV[a.inv].cargo) + '</span></div>' : a && a.est === 'bloqueado' ? '<div class="mal" style="margin-top:6px">Bloqueado</div>' : '<div class="ok2" style="margin-top:6px">Libre</div>') + '</div>'; }
+    (a && a.inv && INV[a.inv] ? '<div style="margin-top:8px">' + perfilHTML(INV[a.inv], { per: a.per, edit: true }) + '</div>' : a && a.est === 'bloqueado' ? '<div class="mal" style="margin-top:6px">Bloqueado</div>' : '<div class="ok2" style="margin-top:6px">Libre</div>') + '</div>'; }
 function gaCard() {
   var d = $('gacard'); if (!d) return; var S = SELSEC && SECS[SELSEC];
   if (!S || !S.ga) { d.innerHTML = ''; return; }
@@ -292,12 +349,12 @@ function sinLugar(i) { var t = { inv: 0, acomp: 0 }; Object.keys(AS).forEach(fun
 function actualizaLista() {
   var q = norm(BUSCA), L = INVL.filter(function (x) { return !q || norm(x.nombre + ' ' + x.cargo + ' ' + x.id).indexOf(q) >= 0; }).slice(0, 60);
   $('lst').innerHTML = L.map(function (x) { var t = sinLugar(x);
-    return '<div class="it' + (ELEG === x.id ? ' on' : '') + '" data-i="' + esc(x.id) + '"><span class="grip" title="Arrastra al mapa">⋮⋮</span><b>' + esc(x.nombre) + '</b> ' + (t.inv ? '<span class="pill v">Lugar</span>' : '<span class="pill a">Sin lugar</span>') + (x.acomp ? (t.acomp ? '<span class="pill v">Acomp.</span>' : '<span class="pill a">Acomp. sin lugar</span>') : '') + '<small>' + esc(x.cargo || x.cat) + ' · ' + esc(x.estado || 'pendiente') + '</small></div>'; }).join('') || '<div class="it mut">Sin resultados</div>';
+    return '<div class="it' + (ELEG === x.id ? ' on' : '') + '" data-i="' + esc(x.id) + '"><span class="grip" title="Arrastra al mapa">⋮⋮</span>' + avatarHTML(x, 'inv').replace('class="ph"', 'class="ph s"') + '<b>' + esc(x.nombre) + '</b> ' + (t.inv ? '<span class="pill v">Lugar</span>' : '<span class="pill a">Sin lugar</span>') + (x.acomp ? (t.acomp ? '<span class="pill v">Acomp.</span>' : '<span class="pill a">Acomp. sin lugar</span>') : '') + '<small>' + esc(x.cargo || x.cat) + ' · ' + esc(x.estado || 'pendiente') + '</small></div>'; }).join('') || '<div class="it mut">Sin resultados</div>';
   var its = $('lst').querySelectorAll('.it[data-i]'); for (var i = 0; i < its.length; i++) its[i].onclick = function () { ELEG = this.dataset.i; ELEG_P = 'inv'; actualizaLista(); eleg(); };
   eleg();
 }
 function eleg() { var d = $('elegido'); if (!d) return; var x = INV[ELEG]; if (!x) { d.innerHTML = '<span class="mut">Elige un invitado de la lista.</span>'; return; }
-  d.innerHTML = '<div><b>' + esc(x.nombre) + '</b></div><div class="fila2"><select id="per"><option value="inv">Asignar al invitado</option>' + (x.acomp ? '<option value="acomp">Asignar a su acompañante' + (x.nacomp ? ' (' + esc(x.nacomp) + ')' : '') + '</option><option value="ambos">Invitado + acompañante (2 asientos)</option>' : '') + '</select></div>';
+  d.innerHTML = perfilHTML(x, { edit: true }) + '<div class="fila2" style="margin-top:8px"><select id="per"><option value="inv">Asignar al invitado</option>' + (x.acomp ? '<option value="acomp">Asignar a su acompañante' + (x.nacomp ? ' (' + esc(x.nacomp) + ')' : '') + '</option><option value="ambos">Invitado + acompañante (2 asientos)</option>' : '') + '</select></div>';
   $('per').value = ELEG_P; $('per').onchange = function () { ELEG_P = this.value; }; }
 function asignar() {
   var x = INV[ELEG], ks = selArr(); if (!x) return aviso('Elige primero un invitado.', 2500);
@@ -400,7 +457,9 @@ function csv() {
 document.addEventListener('click', function (ev) { var b = ev.target.closest('.tabs button'); if (b) { tabAct = b.dataset.t; Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (x) { x.classList.toggle('on', x === b); }); var e = $('t-areas'); delete e.dataset.edit; delete $('t-resumen').dataset.imp; pintar(); } });
 $('b-mas').onclick = function () { zoom(.8); }; $('b-menos').onclick = function () { zoom(1.25); }; $('b-fit').onclick = ajustar;
 $('b-limpiar').onclick = function () { SEL = {}; SELSEC = null; pintar(); };
-$('b-lazo').onclick = function () { lazo = !lazo; this.classList.toggle('on', lazo); $('mapa').classList.toggle('sel', lazo); };
+$('b-lazo').onclick = function () { lazo = !lazo; this.classList.toggle('on', lazo); $('mapa').classList.toggle('sel', lazo); if (lazo && INSP) $('b-sel').onclick(); };
+$('b-sel').onclick = function () { INSP = !INSP; this.classList.toggle('on', INSP); $('mapa').classList.toggle('insp', INSP); if (INSP && lazo) $('b-lazo').onclick(); cierraPop(); aviso(INSP ? 'Selector: clic en un asiento para ver su perfil' : 'Modo selección de asientos', 2200); };
+window.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierraPop(); if ((e.key === 'v' || e.key === 'V') && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '') && !e.metaKey && !e.ctrlKey) $('b-sel').onclick(); });
 $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').value.replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toUpperCase(); $('l-err').classList.add('oculto'); cargar(true); };
 window.addEventListener('resize', function () { if (window.SVG) ajustar(); });
 if (K) cargar(false);
@@ -425,7 +484,7 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
   function inicio() {
     var x = INV[D.id]; if (!x) { D = null; return; }
     D.on = true; ELEG = D.id; ELEG_P = ELEG_P || 'inv'; actualizaLista();
-    G = document.createElement('div'); G.className = 'fantasma'; G.innerHTML = esc(x.nombre) + '<small>Suéltalo sobre un asiento libre</small>'; document.body.appendChild(G);
+    G = document.createElement('div'); G.className = 'fantasma'; G.innerHTML = perfilHTML(x, { compacto: true }) + '<div class="hint">Suéltalo sobre un asiento libre</div>'; document.body.appendChild(G);
     document.body.classList.add('arr');
   }
   function mueve(e) {
