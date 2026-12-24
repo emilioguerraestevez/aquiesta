@@ -78,3 +78,9 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--azul);backg
 /* pase de PRENSA */
 .pase.prensa .prgr{display:block;font:700 44px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:#fff;background:var(--rojo);margin:-26px -22px 18px;padding:30px 10px 22px}
 .pase.prensa small{display:none}
+/* acceso */
+#login{background:var(--sup);border-radius:26px;padding:30px 28px 26px;max-width:400px;margin:10vh auto 0;text-align:center}
+#login .mut{margin-bottom:18px}
+#login input[type=password]{text-align:center;letter-spacing:.14em;font-size:18px;background:var(--fondo);margin-top:0;color:var(--tinta)}
+#login input[type=password]:focus{background:#fff}
+#login .err{margin-top:14px}
