@@ -62,6 +62,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 #lst .it .ph.s{position:absolute;left:30px;top:9px;width:34px;height:34px;font-size:12px;box-shadow:0 0 0 1.5px #ff9f0a}
 #lst .it{padding-left:76px;min-height:52px}
 #elegido .pf{background:var(--fondo);border-radius:16px;padding:12px;margin-bottom:6px}
+.pf6{margin-top:8px;font-size:12.5px}.pf6 summary{cursor:pointer;color:var(--az);font-weight:600;list-style:none}.pf6 summary::-webkit-details-marker{display:none}.fo{display:flex;gap:6px;margin-top:6px}.fo input{margin:0;padding:8px 10px;font-size:12.5px;min-width:0}.fo button{border:0;background:var(--az);color:#fff;border-radius:12px;font:600 12px var(--sf);padding:0 12px;cursor:pointer}
 </style></head><body>
 <div class="top"><img src="../alcaldia.png" alt=""><h1><span class="cb">[</span> Admin de asientos <span class="cb">]</span></h1><span class="mut" id="cab"></span></div>
 
@@ -162,13 +163,23 @@ function perfilHTML(x, o) {
   var h = '<div class="pf' + (o.compacto ? ' c' : '') + '"><div class="pf1">' + avatarHTML(x, ac ? 'acomp' : 'inv') + '<div class="pf2"><b>' + esc(nom) + '</b><span>' + esc(ac ? 'Acompañante de ' + x.nombre : (x.cargo || x.cat)) + '</span></div></div>' +
     '<div class="pf3"><span class="pill">' + esc(x.cat || 'Invitado') + '</span>' + prioPill(pr) + '</div>' +
     '<div class="pf4"><small>Lugar</small>' + (lug ? esc(lug) : '<span class="mut">Sin lugar asignado</span>') + '</div>';
-  if (o.edit && !ac) h += '<div class="pf5"><small>Prioridad</small><div class="pr" data-id="' + esc(x.id) + '">' + [1, 2, 3].map(function (v) { return '<button data-pr="' + v + '"' + (String(pr) === String(v) ? ' class="on"' : '') + '>' + PRIO[v][0] + '</button>'; }).join('') + '<button data-pr="0">Ninguna</button></div></div>';
+  if (o.edit && !ac) h += '<div class="pf5"><small>Prioridad</small><div class="pr" data-id="' + esc(x.id) + '">' + [1, 2, 3].map(function (v) { return '<button data-pr="' + v + '"' + (String(pr) === String(v) ? ' class="on"' : '') + '>' + PRIO[v][0] + '</button>'; }).join('') + '<button data-pr="0">Ninguna</button></div></div>' +
+    '<details class="pf6"><summary>Cambiar foto</summary><div class="fo" data-id="' + esc(x.id) + '"><input type="text" placeholder="Enlace https de la foto (vacío para quitarla)" value="' + esc((CFG.fotos || {})[x.id] || '') + '"><button>Guardar</button></div></details>';
   return h + '</div>';
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.pr button'); if (!b) return; var id = b.parentElement.dataset.id, v = b.dataset.pr;
   CFG.prio = CFG.prio || {}; if (v === '0') delete CFG.prio[id]; else CFG.prio[id] = v;
   guardarCfg('prio'); var rf = function () { if ($('pop') && !$('pop').classList.contains('oculto') && POPK) abrePop(POPK); eleg(); if (ELEG_K) infoAsiento(ELEG_K); actualizaLista(); }; rf();
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.fo button'); if (!b) return; var f = b.parentElement, id = f.dataset.id, u = f.querySelector('input').value.trim();
+  if (u && !/^https:\/\/[^\s;~]{6,300}$/.test(u)) return aviso('El enlace debe empezar con https:// y no tener espacios.', 3500);
+  api({ a: 'as_fotos', k: K, i: id + '~' + u }).then(function (r) {
+    if (!r.ok) return aviso('No se pudo guardar la foto.', 3000);
+    CFG.fotos = CFG.fotos || {}; if (u) CFG.fotos[id] = u; else delete CFG.fotos[id]; aviso(u ? 'Foto guardada' : 'Foto quitada', 1800);
+    if (POPK) abrePop(POPK); eleg(); if (ELEG_K) infoAsiento(ELEG_K); actualizaLista();
+  });
 });
 /* popover junto al asiento */
 var POPK = null, INSP = false;
