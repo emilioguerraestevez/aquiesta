@@ -53,6 +53,7 @@ $('plantilla').addEventListener('input', function () { try { localStorage.setIte
 function entrar(k) {
   return api({ a: 'pr_lista', k: k }).then(function (r) {
     if (!r.ok) { $('l-err').classList.remove('oculto'); return; }
+    api({ a: 'gf_get', k: k }).then(function (g) { if (g.ok) gfCargar(g.cfg); }).catch(function () {});
     K = k; guardar('acK', k); $('login').classList.add('oculto'); $('panel').classList.remove('oculto'); aplicar(r);
   }).catch(function () { $('l-err').textContent = 'Sin conexión. Intenta de nuevo.'; $('l-err').classList.remove('oculto'); });
 }

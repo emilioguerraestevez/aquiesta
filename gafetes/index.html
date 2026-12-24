@@ -7,21 +7,40 @@
 <link rel="stylesheet" href="../vip/gafete.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef0f5;color:#101528;font:500 14px/1.5 Montserrat,Arial,sans-serif}
-.w{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
-h1{font:900 26px/1.1 Montserrat,sans-serif;margin:0 0 4px}h2{font:800 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4a5468;margin:34px 0 12px}
-.sub{color:#4a5468;margin:0 0 6px}
-table{border-collapse:collapse;width:100%;background:#fff;font:600 13px/1.4 Montserrat,sans-serif}th,td{border:1px solid #cfd4e1;padding:9px 11px;text-align:left}th{background:#e9ecf4;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
-td.m{text-align:center;font:700 14px ui-monospace,Menlo,monospace}td.m.on{color:#fff}
-.galeria{display:flex;flex-wrap:wrap;gap:24px}.galeria .it small{display:block;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#4a5468;margin:0 0 8px}
+.w{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+h1{font:900 26px/1.1 Montserrat,sans-serif;margin:0 0 4px}h2{font:800 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#4a5468;margin:30px 0 12px}
+.sub{color:#4a5468;margin:0 0 6px}.mut{color:#4a5468;font-size:13px}.oculto{display:none!important}
+.tabs{display:flex;gap:6px;margin:22px 0 4px;border-bottom:2px solid #cfd4e1;flex-wrap:wrap}.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:11px 16px;font:800 13px Montserrat,sans-serif;letter-spacing:.05em;color:#4a5468;cursor:pointer}.tabs button.on{color:#0017bf;border-color:#0017bf}
+table{border-collapse:collapse;width:100%;background:#fff;font:600 13px/1.4 Montserrat,sans-serif}th,td{border:1px solid #cfd4e1;padding:8px 10px;text-align:left;vertical-align:middle}th{background:#e9ecf4;font:800 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+td.m{text-align:center}td.m input{width:20px;height:20px;cursor:pointer}
+input[type=text],input[type=password],textarea,select{font:600 13px Montserrat,sans-serif;border:1px solid #b8bfd0;border-radius:6px;padding:8px 10px;background:#fff;color:#101528;width:100%}
+textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace}
+input[type=color]{width:44px;height:30px;border:1px solid #b8bfd0;border-radius:6px;padding:2px;background:#fff}
+.btn{font:800 12px Montserrat,sans-serif;letter-spacing:.06em;padding:11px 18px;border:0;border-radius:999px;background:#0017bf;color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn.sec{background:#fff;color:#0017bf;border:2px solid #0017bf}.btn.no{background:#fff;color:#b00020;border:2px solid #b00020}.btn.peq{padding:6px 12px;font-size:11px;margin:2px 4px 2px 0}.btn:disabled{opacity:.5;cursor:wait}
+.card{background:#fff;border:1px solid #cfd4e1;padding:16px 18px;margin:10px 0}
+.galeria{display:flex;flex-wrap:wrap;gap:18px}.galeria .it small{display:block;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#4a5468;margin:0 0 8px}
 .gf{box-shadow:0 8px 26px rgba(16,21,40,.18)}
-.spec{background:#fff;border:1px solid #cfd4e1;padding:16px 20px}.spec li{margin:5px 0}
-button{font:800 13px Montserrat,sans-serif;letter-spacing:.06em;padding:12px 20px;border:0;border-radius:999px;background:#0017bf;color:#fff;cursor:pointer;margin-top:14px}
-#hoja{display:none}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;color:#fff;font:800 11px Montserrat,sans-serif;letter-spacing:.05em}
+.ch{display:inline-block;margin:0 8px 6px 0;padding:6px 12px;border:1px solid #b8bfd0;border-radius:999px;background:#fff;font:800 12px Montserrat,sans-serif;cursor:pointer}.ch.on{background:#101528;color:#fff;border-color:#101528}
+.err{color:#b00020;font-weight:700;margin:8px 0}.ok{color:#0b7a55;font-weight:700;margin:8px 0}
+.rev{opacity:.5;text-decoration:line-through}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.dos{grid-template-columns:1fr}}
+#hoja,#letreros{display:none}
+.lt{width:21.59cm;height:27.94cm;background:#fff;color:#101528;font-family:Montserrat,Arial,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 8px 26px rgba(16,21,40,.18)}
+.lt .tp{background:#0017bf;color:#fff;display:flex;align-items:center;gap:.6cm;padding:.9cm 1.2cm}.lt .tp img{height:1.8cm}.lt .tp div{font:800 .62cm/1.3 Montserrat,sans-serif;letter-spacing:.06em}
+.lt .zl{font:700 .7cm/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;text-align:center;margin-top:1.4cm;color:#4a5468}
+.lt .zn{margin:.5cm auto 0;border:.14cm solid #101528;width:11cm;height:11cm;display:flex;align-items:center;justify-content:center;font:700 8.5cm/1 ui-monospace,Menlo,'Courier New',monospace}
+.lt .zt{text-align:center;font:900 1.15cm/1.15 Montserrat,sans-serif;margin:.9cm 1.2cm 0;text-transform:uppercase}
+.lt .au{margin:auto 1.2cm .5cm}.lt .au small{display:block;font:800 .5cm/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#4a5468;margin-bottom:.35cm;text-align:center}
+.lt .au div{display:flex;gap:.35cm;justify-content:center;flex-wrap:wrap}.lt .au span{color:#fff;font:900 .95cm/1 Montserrat,sans-serif;font-style:italic;padding:.35cm .7cm}
+.lt .pi{background:#060b5c;color:#fff;font:600 .42cm/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:.4cm 0;text-align:center}
 @media print{
- @page{size:Letter portrait;margin:.8cm}
  body{background:#fff}.w{display:none}
- #hoja{display:grid;grid-template-columns:repeat(2,9.9cm);grid-auto-rows:13.1cm;gap:.4cm;justify-content:center}
- #hoja .gf{outline:1px solid #9aa;box-shadow:none;break-inside:avoid}
+ body.pr-g #hoja{display:grid;grid-template-columns:repeat(2,9.9cm);grid-auto-rows:13.1cm;gap:.4cm;justify-content:center}
+ body.pr-g #hoja .gf{outline:1px solid #9aa;box-shadow:none;break-inside:avoid}
+ body.pr-l #letreros{display:block}body.pr-l #letreros .lt{box-shadow:none;page-break-after:always;break-after:page}
+ @page{size:Letter portrait;margin:0}
+ body.pr-g{margin:0}
 }
 </style>
 </head><body>
@@ -29,44 +48,205 @@ button{font:800 13px Montserrat,sans-serif;letter-spacing:.06em;padding:12px 20p
  <h1>Sistema de gafetes</h1>
  <p class="sub">2º Informe de Actividades · Arena México · sábado 16 de enero de 2027</p>
 
- <h2>Categorías y zonas</h2>
- <table id="mx"></table>
- <p class="sub" style="margin-top:8px">Cada gafete marca con un cuadro de color las zonas que autoriza; las demás quedan en gris. Las zonas son una propuesta de trabajo y se ajustan según la operación de la Arena.</p>
+ <section id="login">
+  <div class="card" style="max-width:420px"><p class="mut" style="margin-top:0">Escribe la clave del administrador.</p>
+  <form id="f-login"><input type="password" id="clave" placeholder="Clave del admin" autocomplete="off" autocapitalize="characters"><button class="btn" style="margin-top:12px">Entrar</button></form>
+  <div id="l-err" class="err oculto">Clave incorrecta.</div></div>
+ </section>
 
- <h2>Gafetes</h2>
- <div class="galeria" id="gal"></div>
+ <section id="app" class="oculto">
+  <div class="tabs" id="tabs"><button data-t="t-zon" class="on">1 · Zonas y accesos</button><button data-t="t-per">2 · Personas y gafetes</button><button data-t="t-let">3 · Letreros de puerta</button><button data-t="t-con">4 · Control en puerta</button></div>
 
- <h2>Especificaciones de impresión</h2>
- <ul class="spec">
-  <li><b>Tamaño del gafete:</b> 9.9 × 13.1 cm, vertical, sin orificio. Se imprime y se inserta en una funda (mica) transparente con ganchos a ambos lados.</li>
-  <li><b>Funda sugerida:</b> mica transparente vertical de unos 10.5 × 14 cm, con dos argollas o ganchos laterales para el cordón.</li>
-  <li><b>Papel:</b> cartulina o PVC blanco mate de 250 g o más. Impresión a color, por una sola cara.</li>
-  <li><b>Código QR:</b> único por persona y de un solo uso en el acceso. El código impreso debajo del QR sirve para captura manual si el escáner falla.</li>
-  <li><b>Color por categoría:</b> negro = All Access · verde = Staff · rojo = Prensa · guinda = Gabinete.</li>
- </ul>
- <button id="imp">Imprimir hoja de muestras</button>
+  <div id="t-zon" class="tpn">
+   <h2>Zonas y a qué zonas entra cada categoría</h2>
+   <p class="sub">Las zonas se numeran 1 al 12 y el gafete las acomoda de 4 en 4: 1-4 arriba, 5-8 abajo, 9-12 en una tercera fila. Cada gafete solo muestra los números que su categoría tiene autorizados.</p>
+   <div style="overflow-x:auto"><table id="mx"></table></div>
+   <button class="btn sec" id="add-z">+ Agregar zona</button><button class="btn sec" id="add-c">+ Agregar categoría</button>
+   <button class="btn" id="guardar-cfg">Guardar cambios</button><span id="cfg-msg"></span>
+   <h2>Vista previa de los gafetes</h2><div class="galeria" id="gal"></div>
+  </div>
+
+  <div id="t-per" class="tpn oculto">
+   <h2>Dar de alta personas</h2>
+   <div class="dos">
+    <div class="card"><label class="mut">Categoría</label><select id="a-cat"></select>
+     <label class="mut" style="display:block;margin-top:10px">Una persona por renglón: <b>Nombre completo; Cargo o área</b></label>
+     <textarea id="a-txt" placeholder="Ana López Ruiz; Dirección de Comunicación&#10;Carlos Pérez; Producción"></textarea>
+     <button class="btn" id="a-go">Generar gafetes</button><div id="a-msg"></div></div>
+    <div class="card"><b>Cómo funciona</b><ul class="mut"><li>Cada persona recibe su QR único al darla de alta.</li><li>Prensa llega desde el registro y la validación; aquí aparece cuando ya tiene su QR.</li><li>«Revocar» deja el QR sin efecto en las puertas. Se puede reactivar.</li></ul></div>
+   </div>
+   <h2>Gafetes</h2>
+   <div id="chips"></div>
+   <button class="btn" id="imp-vista">Imprimir los gafetes de esta vista</button> <span class="mut" id="cuenta"></span>
+   <div style="overflow-x:auto;margin-top:8px"><table id="lista"></table></div>
+  </div>
+
+  <div id="t-let" class="tpn oculto">
+   <h2>Letreros de puerta</h2>
+   <p class="sub">Un letrero por zona, tamaño carta, con el número de zona en grande y las categorías que pueden pasar. Se pega en cada puerta de esa zona.</p>
+   <button class="btn" id="imp-let">Imprimir todos los letreros</button>
+   <div class="galeria" id="gal-let" style="margin-top:12px;zoom:.34"></div>
+  </div>
+
+  <div id="t-con" class="tpn oculto">
+   <h2>Control en puerta</h2>
+   <div class="card">
+    <ol>
+     <li>Cada puerta abre <b>la pantalla de puerta</b> (<code>/puerta/</code>) con la clave de la puerta y elige <b>la zona</b> en que está.</li>
+     <li>Al escanear un gafete, el sistema compara la <b>categoría</b> de la persona con la <b>zona</b> de la puerta.</li>
+     <li>Si la zona está autorizada, la pantalla dice <b>Adelante</b> y registra la hora de la primera entrada. Se puede pasar más de una vez.</li>
+     <li>Si no, dice <b>Zona no autorizada</b> y muestra cuáles zonas sí tiene esa persona.</li>
+     <li>Un gafete revocado o con QR desconocido aparece en rojo (<b>Cancelado</b> o <b>Código inválido</b>).</li>
+    </ol>
+    <p class="mut">La clave de la puerta es la misma que ya se usa para el escaneo de invitados. Si una puerta no elige zona, solo valida que el gafete exista (no revisa zona).</p>
+   </div>
+   <h2>Puertas por zona</h2><div style="overflow-x:auto"><table id="tz"></table></div>
+  </div>
+ </section>
 </div>
-<div id="hoja"></div>
+<div id="hoja"></div><div id="letreros"></div>
 <script src="../vip/qr.js"></script><script src="../vip/vip.js?v=3"></script><script src="../vip/gafete.js"></script>
 <script>
-var EJ = {
-  allaccess: { id: 'AA-0001', nombre: 'Nombre Apellidos', medio: 'Cargo o área', mail: '', qr: 'AQ-A1B2C3D4E5' },
-  staff:     { id: 'ST-0001', nombre: 'Nombre Apellidos', medio: 'Área', mail: '', qr: 'AQ-F6G7H8J9K0' },
-  prensa:    { id: 'PR-0001', nombre: 'Nombre Apellidos', medio: 'Medio de comunicación', fun: 'Fotógrafo/a', mail: 'correo@medio.com', qr: 'AQ-L1M2N3P4Q5' },
-  gabinete:  { id: 'GA-0001', nombre: 'Nombre Apellidos', medio: 'Cargo', mail: '', qr: 'AQ-R6S7T8U9V0' }
-};
-var mx = '<tr><th>Zona</th><th>Descripción</th>' + Object.keys(GF_CATS).map(function (k) { return '<th style="text-align:center">' + GF_CATS[k].nombre + '</th>'; }).join('') + '</tr>';
-GF_ZONAS.forEach(function (z, i) {
-  mx += '<tr><td><b style="font-family:ui-monospace,Menlo,monospace">' + z[0] + '</b></td><td>' + z[1] + '</td>' + Object.keys(GF_CATS).map(function (k) {
-    var on = GF_CATS[k].zonas.indexOf(i + 1) >= 0; return '<td class="m' + (on ? ' on' : '') + '"' + (on ? ' style="background:' + GF_CATS[k].color + '"' : ' style="color:#b3b9c9"') + '>' + (on ? '■' : '–') + '</td>';
-  }).join('') + '</tr>';
+var K = leer('acK'), CFG = null, GENTE = [], FILTRO = '', PMAIL = {};
+var COLORES = ['#101528', '#0b7a55', '#fe0000', '#7a1230', '#0017bf', '#b45309', '#6d28d9', '#0e7490'];
+
+function tab(id) { document.querySelectorAll('.tpn').forEach(function (e) { e.classList.toggle('oculto', e.id !== id); }); document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === id); }); }
+document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) tab(b.dataset.t); });
+
+function cargar() {
+  return Promise.all([api({ a: 'gf_get', k: K }), api({ a: 'pr_lista', k: K })]).then(function (r) {
+    if (!r[0].ok) throw 0;
+    CFG = r[0].cfg; GENTE = r[0].gente; PMAIL = {};
+    if (r[1] && r[1].ok) r[1].lista.forEach(function (x) { if (x.qr) PMAIL[x.qr] = x; });
+    gfCargar(CFG); dibujar();
+  });
+}
+document.getElementById('f-login').addEventListener('submit', function (e) {
+  e.preventDefault(); K = document.getElementById('clave').value.trim();
+  cargar().then(function () { guardar('acK', K); document.getElementById('login').classList.add('oculto'); document.getElementById('app').classList.remove('oculto'); })
+    .catch(function () { document.getElementById('l-err').classList.remove('oculto'); });
 });
-document.getElementById('mx').innerHTML = mx;
-Object.keys(GF_CATS).forEach(function (k) {
-  var it = document.createElement('div'); it.className = 'it'; it.innerHTML = '<small>' + GF_CATS[k].nombre + '</small>'; it.appendChild(gafete(EJ[k], k)); document.getElementById('gal').appendChild(it);
+
+// ---------- 1 · Zonas y accesos ----------
+function leerTabla() {
+  var zonas = [], cats = [];
+  CFG.zonas.forEach(function (z, i) { z.nombre = (document.getElementById('zn' + i) || {}).value || z.nombre; });
+  CFG.cats.forEach(function (c, j) {
+    var g = function (id) { var e = document.getElementById(id); return e ? e.value : ''; };
+    c.nombre = g('cn' + j) || c.nombre; c.color = g('cc' + j) || c.color; c.pref = (g('cp' + j) || c.pref).toUpperCase();
+    c.zonas = CFG.zonas.filter(function (z, i) { var e = document.getElementById('ck' + i + '_' + j); return e && e.checked; }).map(function (z) { return z.n; });
+  });
+}
+function tabla() {
+  var h = '<tr><th style="width:60px">Zona</th><th style="min-width:300px">Nombre de la zona</th>';
+  CFG.cats.forEach(function (c, j) {
+    h += '<th style="min-width:130px"><input type="text" id="cn' + j + '" value="' + esc(c.nombre) + '" maxlength="20" style="margin-bottom:5px"><div style="display:flex;gap:6px;align-items:center"><input type="color" id="cc' + j + '" value="' + esc(c.color) + '"><input type="text" id="cp' + j + '" value="' + esc(c.pref) + '" maxlength="3" style="width:56px" title="Prefijo del número de serie"><button class="btn peq no" data-dc="' + j + '" title="Quitar categoría">×</button></div></th>';
+  });
+  h += '</tr>';
+  CFG.zonas.forEach(function (z, i) {
+    h += '<tr><td><b style="font-family:ui-monospace,Menlo,monospace;font-size:16px">' + z.n + '</b></td><td><div style="display:flex;gap:8px"><input type="text" id="zn' + i + '" value="' + esc(z.nombre) + '" maxlength="60"><button class="btn peq no" data-dz="' + i + '" title="Quitar zona">×</button></div></td>';
+    CFG.cats.forEach(function (c, j) { h += '<td class="m"><input type="checkbox" id="ck' + i + '_' + j + '"' + (c.zonas.indexOf(z.n) >= 0 ? ' checked' : '') + '></td>'; });
+    h += '</tr>';
+  });
+  document.getElementById('mx').innerHTML = h;
+}
+function previa() {
+  leerTabla(); gfCargar(CFG);
+  var g = document.getElementById('gal'); g.innerHTML = '';
+  CFG.cats.forEach(function (c) { var it = document.createElement('div'); it.className = 'it'; it.innerHTML = '<small>' + esc(c.nombre.toUpperCase()) + '</small>'; it.appendChild(gafete({ id: c.pref + '-0001', nombre: 'Nombre Apellidos', medio: 'Cargo o área', mail: '', qr: 'AQ-7K2M9X4P1D' }, c.k)); g.appendChild(it); });
+}
+document.getElementById('mx').addEventListener('input', previa);
+document.getElementById('mx').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return; leerTabla();
+  if (b.dataset.dz !== undefined) { if (CFG.zonas.length <= 1) return; var n = CFG.zonas[+b.dataset.dz].n; CFG.zonas.splice(+b.dataset.dz, 1); CFG.cats.forEach(function (c) { c.zonas = c.zonas.filter(function (x) { return x !== n; }); }); }
+  if (b.dataset.dc !== undefined) { if (CFG.cats.length <= 1) return; CFG.cats.splice(+b.dataset.dc, 1); }
+  tabla(); previa(); letreros();
 });
-document.getElementById('imp').onclick = function () {
-  var h = document.getElementById('hoja'); h.innerHTML = ''; Object.keys(GF_CATS).forEach(function (k) { h.appendChild(gafete(EJ[k], k)); });
-  setTimeout(function () { window.print(); }, 200);
+document.getElementById('add-z').onclick = function () {
+  leerTabla(); var usados = CFG.zonas.map(function (z) { return z.n; }), n = 1; while (usados.indexOf(n) >= 0) n++;
+  if (n > 12) { alert('El máximo es de 12 zonas.'); return; }
+  CFG.zonas.push({ n: n, nombre: 'Zona ' + n }); CFG.zonas.sort(function (a, b) { return a.n - b.n; }); tabla(); previa(); letreros();
 };
+document.getElementById('add-c').onclick = function () {
+  leerTabla(); if (CFG.cats.length >= 8) { alert('El máximo es de 8 categorías.'); return; }
+  var i = CFG.cats.length + 1, pref = ('C' + String.fromCharCode(64 + i)).slice(0, 2);
+  CFG.cats.push({ k: 'cat' + Date.now().toString(36).slice(-5), nombre: 'Categoría ' + i, color: COLORES[i % COLORES.length], pref: pref, zonas: [1] }); tabla(); previa(); letreros();
+};
+document.getElementById('guardar-cfg').onclick = function () {
+  leerTabla(); var m = document.getElementById('cfg-msg'), b = this; b.disabled = true; m.className = 'mut'; m.textContent = 'Guardando…';
+  api({ a: 'gf_cfg', k: K, v: JSON.stringify(CFG) }).then(function (r) {
+    if (!r.ok) { m.className = 'err'; m.textContent = r.e === 'datos' ? 'Revisa que cada categoría tenga nombre, color y un prefijo de 2 o 3 letras distinto.' : 'No se pudo guardar.'; return; }
+    CFG = r.cfg; gfCargar(CFG); tabla(); previa(); letreros(); dibujar(); m.className = 'ok'; m.textContent = 'Guardado.';
+  }).catch(function () { m.className = 'err'; m.textContent = 'Sin conexión. Intenta de nuevo.'; }).then(function () { b.disabled = false; });
+};
+
+// ---------- 2 · Personas y gafetes ----------
+function cat(k) { var r = null; CFG.cats.forEach(function (c) { if (c.k === k) r = c; }); return r; }
+function persona(x) {
+  var c = cat(x.k) || { pref: 'XX' }, o = { id: c.pref + '-' + x.id, nombre: x.nombre, medio: x.cargo, qr: x.qr, mail: '' };
+  if (x.k === 'prensa') { var pm = PMAIL[x.qr] || {}, p = String(x.cargo).split(' · '); o.medio = p[0]; o.fun = pm.fun || p[1] || ''; o.mail = pm.mail || ''; }
+  return o;
+}
+function vista() { return GENTE.filter(function (x) { return (!FILTRO || x.k === FILTRO); }); }
+function listaDibujar() {
+  var ch = '<button class="ch' + (FILTRO ? '' : ' on') + '" data-f="">Todos (' + GENTE.length + ')</button>';
+  CFG.cats.forEach(function (c) { ch += '<button class="ch' + (FILTRO === c.k ? ' on' : '') + '" data-f="' + esc(c.k) + '">' + esc(c.nombre) + ' (' + GENTE.filter(function (x) { return x.k === c.k; }).length + ')</button>'; });
+  document.getElementById('chips').innerHTML = ch;
+  var v = vista(), h = '<tr><th>Serie</th><th>Nombre</th><th>Cargo o área</th><th>Categoría</th><th>Código</th><th>Estado</th><th></th></tr>';
+  v.forEach(function (x) {
+    var c = cat(x.k), rv = x.estado !== 'confirmó';
+    h += '<tr' + (rv ? ' class="rev"' : '') + '><td style="font-family:ui-monospace,Menlo,monospace">' + esc((c ? c.pref : 'XX') + '-' + x.id) + '</td><td><b>' + esc(x.nombre) + '</b></td><td>' + esc(x.cargo) + '</td><td><span class="chip" style="background:' + esc(c ? c.color : '#666') + '">' + esc(c ? c.nombre : x.k) + '</span></td><td style="font-family:ui-monospace,Menlo,monospace">' + esc(x.qr) + '</td><td>' + (rv ? 'revocado' : (x.entro ? 'entró ' + esc(x.entro) : 'activo')) + '</td><td>' +
+      '<button class="btn peq sec" data-pg="' + esc(x.id) + '">Imprimir</button><button class="btn peq ' + (rv ? 'sec' : 'no') + '" data-bj="' + esc(x.id) + '" data-on="' + (rv ? 0 : 1) + '">' + (rv ? 'Reactivar' : 'Revocar') + '</button></td></tr>';
+  });
+  document.getElementById('lista').innerHTML = h + (v.length ? '' : '<tr><td colspan="7" class="mut">Aún no hay gafetes en esta vista.</td></tr>');
+  document.getElementById('cuenta').textContent = v.filter(function (x) { return x.estado === 'confirmó'; }).length + ' activos';
+}
+function llenarCats() { var s = document.getElementById('a-cat'), v = s.value; s.innerHTML = CFG.cats.map(function (c) { return '<option value="' + esc(c.k) + '">' + esc(c.nombre) + '</option>'; }).join(''); if (v) s.value = v; }
+document.getElementById('chips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { FILTRO = b.dataset.f; listaDibujar(); } });
+function imprimirGafetes(items) {
+  items = items.filter(function (x) { return x.estado === 'confirmó' && x.qr; });
+  if (!items.length) { alert('No hay gafetes activos para imprimir.'); return; }
+  var h = document.getElementById('hoja'); h.innerHTML = ''; items.forEach(function (x) { h.appendChild(gafete(persona(x), x.k)); });
+  document.body.className = 'pr-g'; window.onafterprint = function () { document.body.className = ''; h.innerHTML = ''; window.onafterprint = null; };
+  setTimeout(function () { window.print(); }, 250);
+}
+document.getElementById('imp-vista').onclick = function () { imprimirGafetes(vista()); };
+document.getElementById('lista').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pg) imprimirGafetes(GENTE.filter(function (x) { return x.id === b.dataset.pg; }));
+  if (b.dataset.bj) { b.disabled = true; api({ a: 'gf_baja', k: K, id: b.dataset.bj, on: b.dataset.on }).then(cargar).catch(function () { alert('Sin conexión.'); b.disabled = false; }); }
+});
+document.getElementById('a-go').onclick = function () {
+  var m = document.getElementById('a-msg'), b = this, ct = document.getElementById('a-cat').value;
+  var filas = document.getElementById('a-txt').value.split('\n').map(function (l) { var p = l.split(';'); return [(p[0] || '').trim(), (p.slice(1).join(';') || '').trim()]; }).filter(function (f) { return f[0].length >= 2; });
+  if (!filas.length) { m.className = 'err'; m.textContent = 'Escribe al menos una persona.'; return; }
+  b.disabled = true; m.className = 'mut'; m.textContent = 'Generando 0 de ' + filas.length + '…';
+  var hechos = 0, cad = Promise.resolve();
+  for (var i = 0; i < filas.length; i += 10) (function (lote) {
+    cad = cad.then(function () { return api({ a: 'gf_alta', k: K, ct: ct, v: JSON.stringify(lote) }).then(function (r) { if (!r.ok) throw 0; hechos += r.creados.length; m.textContent = 'Generando ' + hechos + ' de ' + filas.length + '…'; }); });
+  })(filas.slice(i, i + 10));
+  cad.then(cargar).then(function () { m.className = 'ok'; m.textContent = hechos + ' gafete(s) creados' + (hechos < filas.length ? ' (' + (filas.length - hechos) + ' ya existían)' : '') + '.'; document.getElementById('a-txt').value = ''; FILTRO = ct; listaDibujar(); })
+    .catch(function () { m.className = 'err'; m.textContent = 'No se pudo completar (revisa tu conexión). Lo ya creado quedó guardado.'; }).then(function () { b.disabled = false; });
+};
+
+// ---------- 3 · Letreros ----------
+function letreros() {
+  var out = '', gal = '';
+  CFG.zonas.forEach(function (z) {
+    var perm = CFG.cats.filter(function (c) { return c.zonas.indexOf(z.n) >= 0; });
+    out += '<div class="lt"><div class="tp"><img src="../alcaldia.png" alt=""><div>2º INFORME DE ACTIVIDADES<br>16 ENERO 2027 · ARENA MÉXICO</div></div><div class="zl">ZONA</div><div class="zn">' + z.n + '</div><div class="zt">' + esc(z.nombre) + '</div>' +
+      '<div class="au"><small>ACCESO AUTORIZADO</small><div>' + (perm.length ? perm.map(function (c) { return '<span style="background:' + esc(c.color) + '">' + esc(c.nombre.toUpperCase()) + '</span>'; }).join('') : '<span style="background:#4a5468">SIN CATEGORÍAS</span>') + '</div></div><div class="pi">MUESTRA TU GAFETE · EL NÚMERO ' + z.n + ' DEBE APARECER EN TU GAFETE</div></div>';
+  });
+  document.getElementById('letreros').innerHTML = out; document.getElementById('gal-let').innerHTML = out;
+  var t = '<tr><th>Zona</th><th>Nombre</th><th>Categorías que pasan</th><th>Puertas físicas</th></tr>';
+  CFG.zonas.forEach(function (z) { t += '<tr><td><b style="font-family:ui-monospace,Menlo,monospace">' + z.n + '</b></td><td>' + esc(z.nombre) + '</td><td>' + CFG.cats.filter(function (c) { return c.zonas.indexOf(z.n) >= 0; }).map(function (c) { return '<span class="chip" style="background:' + esc(c.color) + '">' + esc(c.nombre) + '</span>'; }).join(' ') + '</td><td class="mut">Se asigna en la pantalla de puerta</td></tr>'; });
+  document.getElementById('tz').innerHTML = t;
+}
+document.getElementById('imp-let').onclick = function () {
+  document.body.className = 'pr-l'; window.onafterprint = function () { document.body.className = ''; window.onafterprint = null; };
+  setTimeout(function () { window.print(); }, 250);
+};
+
+function dibujar() { tabla(); previa(); llenarCats(); listaDibujar(); letreros(); }
+if (K) cargar().then(function () { document.getElementById('login').classList.add('oculto'); document.getElementById('app').classList.remove('oculto'); }).catch(function () {});
 </script></body></html>
