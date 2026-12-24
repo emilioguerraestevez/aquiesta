@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0017bf">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Registros · 2º Informe de Actividades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vip/vip.css?v=5">
+<style>
+.wrap.ancho{max-width:1180px}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:6px;background:#e8e8ed;border-radius:999px;padding:4px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:transparent;font:500 13px Montserrat,sans-serif;color:var(--mut);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--tinta);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 10px}
+.barra input{flex:1;min-width:200px;margin:0;padding:11px 16px;font-size:14px}
+.barra .n{font:500 13px Montserrat,sans-serif;color:var(--mut)}
+.caja2{background:#fff;border-radius:22px;padding:6px 8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:600 12px Montserrat,sans-serif;color:var(--mut);text-align:left;padding:12px 10px;white-space:nowrap;position:sticky;top:0;background:#fff}
+td{padding:11px 10px;border-top:1px solid var(--linea);vertical-align:top}
+td.num,th.num{color:var(--mut);width:40px}
+.vacio{padding:34px;text-align:center;color:var(--mut)}
+.top2{display:flex;align-items:center;gap:14px;margin-bottom:22px}.top2 img{height:34px;filter:brightness(0) opacity(.34)}
+</style></head><body>
+<section id="login" class="oculto"><p class="mut">Necesitas entrar desde el <a href="../hub/">Hub</a>.</p></section>
+<main class="wrap ancho oculto" id="app">
+<div class="top2"><img src="../alcaldia.png" alt="Alcaldía Cuauhtémoc"></div>
+<div class="cab"><div><span class="k">Registros</span><h1><span class="cb">[</span> Quién se ha registrado <span class="cb">]</span></h1></div>
+<div class="tabs" id="tabs"><button data-t="reg" class="on">Registro público</button><button data-t="pr">Prensa</button><button data-t="inv">Invitados especiales</button></div></div>
+<div class="barra"><input type="search" id="q" placeholder="Buscar por nombre, correo, medio…"><span class="n" id="n"></span><button class="btn peq" id="xl">Descargar Excel</button></div>
+<div class="caja2"><table><thead id="th"></thead><tbody id="tb"></tbody></table><div class="vacio oculto" id="vac">Sin resultados.</div></div>
+<p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
+</main>
+<script src="../vip/vip.js?v=3"></script>
+<script>
+var K = leer('adK') || leer('hubK') || '', T = 'reg', DATA = {};
+var DEF = {
+  reg: { a: 'rg_lista', nom: 'registro_publico', col: [['Fecha', 'fecha'], ['Nombre', 'nombre'], ['Correo', 'correo'], ['Teléfono', 'tel'], ['Colonia / institución', 'colonia'], ['Origen', 'origen'], ['Correo enviado', 'estado']] },
+  pr: { a: 'pr_lista', nom: 'prensa', col: [['Fecha', 'fecha'], ['Nombre', 'nombre'], ['Medio', 'medio'], ['Función', 'fun'], ['Correo', 'mail'], ['WhatsApp', 'cel'], ['Enlace', 'link'], ['Origen', 'ori'], ['Estado', 'est']] },
+  inv: { a: 'panel', nom: 'invitados', col: [['Nombre', 'nombre'], ['Categoría', 'cat'], ['Cargo', 'cargo'], ['Celular', 'cel'], ['Estado', 'estado'], ['Acompañante', 'nacomp'], ['Visto', 'visto'], ['Confirmó', 'conf'], ['Entrada 1', 'ent1'], ['Entrada 2', 'ent2']] }
+};
+function filas() { var q = $('q').value.trim().toLowerCase(), L = DATA[T] || []; if (!q) return L; return L.filter(function (r) { return Object.keys(r).some(function (k) { return String(r[k]).toLowerCase().indexOf(q) >= 0; }); }); }
+function pintar() {
+  var d = DEF[T], L = filas();
+  $('th').innerHTML = '<tr><th class="num">#</th>' + d.col.map(function (c) { return '<th>' + esc(c[0]) + '</th>'; }).join('') + '</tr>';
+  $('tb').innerHTML = L.map(function (r, i) { return '<tr><td class="num">' + (i + 1) + '</td>' + d.col.map(function (c) { return '<td>' + esc(r[c[1]] == null ? '' : r[c[1]]) + '</td>'; }).join('') + '</tr>'; }).join('');
+  $('vac').classList.toggle('oculto', L.length > 0);
+  $('n').textContent = L.length + (L.length === (DATA[T] || []).length ? ' registros' : ' de ' + DATA[T].length);
+}
+function cargar() {
+  var d = DEF[T]; $('n').textContent = 'Cargando…';
+  return api({ a: d.a, k: K }).then(function (r) {
+    if (!r || !r.ok) { if (r && r.e === 'clave') { location.href = '../hub/'; return; } $('n').textContent = 'No se pudo cargar.'; return; }
+    DATA[T] = r.lista || []; pintar();
+  }).catch(function () { $('n').textContent = 'Sin conexión.'; });
+}
+$('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; T = b.dataset.t; [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); }); $('q').value = ''; DATA[T] ? pintar() : cargar(); });
+$('q').addEventListener('input', pintar);
+$('xl').addEventListener('click', function () {
+  var d = DEF[T], L = filas(), c = function (v) { v = String(v == null ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; };
+  var csv = '﻿' + [d.col.map(function (x) { return c(x[0]); }).join(',')].concat(L.map(function (r) { return d.col.map(function (x) { return c(r[x[1]]); }).join(','); })).join('\r\n');
+  var a = document.createElement('a'), f = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = d.nom + '_' + f + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+if (!K) location.href = '../hub/'; else { $('app').classList.remove('oculto'); cargar(); setInterval(function () { if (document.activeElement.id !== 'q') cargar(); }, 60000); }
+</script>
+<script src="../vip/dock.js?v=1"></script></body></html>
