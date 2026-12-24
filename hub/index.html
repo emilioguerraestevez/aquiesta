@@ -6,33 +6,60 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-:root{--az:#0017bf;--tinta:#1d1d1f;--mut:#6e6e73;--fondo:#f5f5f7;--linea:rgba(0,0,0,.09);--ok:#1f9d55;--aviso:#c77700;--rojo:#d70015}
-body{margin:0;min-height:100vh;color:var(--tinta);font:500 15px/1.5 Montserrat,-apple-system,system-ui,sans-serif;background:var(--fondo);-webkit-font-smoothing:antialiased}
-.w{max-width:1040px;margin:0 auto;padding:30px 24px 60px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--az:#0017bf;--tinta:#1d1d1f;--mut:#6e6e73;--fondo:#f5f5f7;--linea:rgba(0,0,0,.09);--ok:#1f9d55;--rojo:#d70015}
+html,body{height:100%}
+body{margin:0;color:var(--tinta);font:500 15px/1.4 Montserrat,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background:radial-gradient(900px 600px at 15% 0%,#dfe6ff 0,transparent 60%),radial-gradient(800px 600px at 100% 100%,#ffe9e3 0,transparent 55%),radial-gradient(700px 500px at 100% 0%,#e6f3ff 0,transparent 55%),#f2f3f8;background-attachment:fixed}
 .oculto{display:none!important}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{height:54px;filter:brightness(0)}
-.salir{background:#e8e8ed;border:0;color:var(--tinta);font:600 13px Montserrat,sans-serif;padding:9px 16px;cursor:pointer;border-radius:999px}.salir:hover{background:#dcdce1}
-.hero{margin:54px 0 8px}
-.eb{display:inline-block;font:600 12px Montserrat,sans-serif;color:var(--az);background:#e8ebff;padding:5px 12px;border-radius:999px}
-h1{font:700 clamp(40px,7vw,68px)/1.03 Montserrat,sans-serif;letter-spacing:-.035em;margin:18px 0 14px}
-h1 em{font-style:normal;color:var(--az)}
-.sub{color:var(--mut);max-width:560px;margin:0;font-size:17px}
-.cuenta{display:flex;gap:44px;flex-wrap:wrap;margin-top:32px}.cuenta div{font:500 12px Montserrat,sans-serif;color:var(--mut)}.cuenta b{display:block;font:700 32px/1.1 Montserrat,sans-serif;color:var(--tinta);letter-spacing:-.03em;margin-bottom:3px}
-h2{font:700 21px Montserrat,sans-serif;letter-spacing:-.02em;margin:46px 0 14px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-a.c{position:relative;display:block;text-decoration:none;color:var(--tinta);padding:24px;background:#fff;border-radius:24px;transition:transform .2s,box-shadow .2s}
-a.c:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.09)}
-a.c .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--bg,#e8ebff);margin-bottom:16px}
-a.c svg{width:24px;height:24px;stroke:var(--cl,var(--az));fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-a.c b{display:block;font:700 18px/1.25 Montserrat,sans-serif;letter-spacing:-.015em}
-a.c span{display:block;color:var(--mut);font-size:14px;margin-top:5px;min-height:42px}
-a.c i{display:inline-block;font:600 11px Montserrat,sans-serif;font-style:normal;padding:4px 11px;margin-top:14px;border-radius:999px;background:var(--fondo);color:var(--mut)}
-a.c .fl{position:absolute;right:22px;top:24px;font:500 20px Montserrat;color:#c7c7cc;font-style:normal;transition:.2s}a.c:hover .fl{color:var(--az);transform:translateX(3px)}
-.p{--cl:#1f9d55;--bg:#e6f5ec}.o{--cl:#0017bf;--bg:#e8ebff}.r{--cl:#d70015;--bg:#fde9e8}
-.pie{margin-top:40px;color:var(--mut);font-size:12px}
-.imp{margin:50px 0 0;text-align:center}.imp span{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:7px}.imp img{height:14px;filter:brightness(0);opacity:.42}
+button{font-family:inherit}
+#hub{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 20px calc(150px + env(safe-area-inset-bottom))}
+.pant{width:100%;max-width:560px}
+/* reloj */
+.reloj{text-align:center;margin:10px 0 24px}
+.reloj .f{font:600 14px Montserrat,sans-serif;color:var(--mut)}
+.reloj .h{font:700 64px/1.05 Montserrat,sans-serif;letter-spacing:-.04em;margin-top:2px}
+.reloj .t{font:500 13px Montserrat,sans-serif;color:var(--mut);margin-top:6px}
+/* widgets */
+.wd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
+.w1{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-radius:26px;padding:16px 18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 30px rgba(20,30,90,.07)}
+.w1 small{font:600 12px Montserrat,sans-serif;color:var(--mut)}
+.w1 .n{font:700 54px/1 Montserrat,sans-serif;letter-spacing:-.05em;color:var(--az)}
+.w1 .n2{font:700 22px/1.15 Montserrat,sans-serif;letter-spacing:-.02em}
+.w1 .p{font:500 12.5px/1.3 Montserrat,sans-serif;color:var(--mut)}
+/* iconos */
+.rej{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 10px;justify-items:center}
+.ap{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--tinta);background:none;border:0;padding:0;cursor:pointer;width:100%;max-width:112px;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:none}}
+.ic{position:relative;width:min(20vw,84px);height:min(20vw,84px);border-radius:23%;display:grid;place-items:center;background:var(--g);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 20px var(--sh,rgba(0,0,0,.18));transition:transform .18s cubic-bezier(.3,.9,.3,1),box-shadow .18s}
+.ap:hover .ic{transform:scale(1.07)}.ap:active .ic{transform:scale(.9);filter:brightness(.92)}
+.ic svg{width:46%;height:46%;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nm{margin-top:9px;font:600 12.5px/1.2 Montserrat,sans-serif;text-align:center}
+.cp{margin-top:2px;font:500 10.5px/1.3 Montserrat,sans-serif;color:var(--mut);text-align:center;max-width:96px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sh{position:absolute;top:-6px;right:-6px;background:var(--tinta);color:#fff;font:700 9px Montserrat;border-radius:999px;padding:3px 7px;letter-spacing:.04em}
+.g-az{--g:linear-gradient(160deg,#3b57ff,#0017bf);--sh:rgba(0,23,191,.35)}
+.g-vd{--g:linear-gradient(160deg,#4cd387,#1f9d55);--sh:rgba(31,157,85,.35)}
+.g-mo{--g:linear-gradient(160deg,#9b7bff,#5b3fd1);--sh:rgba(91,63,209,.35)}
+.g-na{--g:linear-gradient(160deg,#ffb066,#f07a1a);--sh:rgba(240,122,26,.35)}
+.g-rj{--g:linear-gradient(160deg,#ff6b6b,#d70015);--sh:rgba(215,0,21,.35)}
+.g-ci{--g:linear-gradient(160deg,#5ac8fa,#1a8fd6);--sh:rgba(26,143,214,.35)}
+.g-gr{--g:linear-gradient(160deg,#8e8e93,#48484a);--sh:rgba(72,72,74,.35)}
+.g-ro{--g:linear-gradient(160deg,#ff7aa8,#d6336c);--sh:rgba(214,51,108,.35)}
+/* dock */
+.dk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:18px;padding:12px 16px;border-radius:32px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 10px 40px rgba(20,30,90,.16);z-index:20}
+.dk .ap{width:auto}.dk .ic{width:min(16vw,64px);height:min(16vw,64px)}.dk .nm,.dk .cp{display:none}
+.dk .ap:hover:after{content:attr(data-t);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 12px Montserrat,sans-serif;color:#fff;background:rgba(29,29,31,.88);padding:6px 12px;border-radius:999px}
+.dk .ap{position:relative}
+.imp{margin:14px 0 0;text-align:center}.imp span{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:7px}.imp img{height:14px;filter:brightness(0);opacity:.42}
+@media(min-width:700px){.reloj .h{font-size:78px}.ic{width:84px;height:84px}.dk .ic{width:64px;height:64px}.rej{gap:34px 14px}}
+/* hoja (usuarios) */
+#hojaU{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fa .2s}
+@keyframes fa{from{opacity:0}to{opacity:1}}@keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#hojaU .hj{width:100%;max-width:760px;max-height:88vh;overflow:auto;background:#f5f5f7;border-radius:28px 28px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));animation:su .28s cubic-bezier(.2,.9,.3,1)}
+.hj .gr{width:40px;height:5px;border-radius:3px;background:#c7c7cc;margin:0 auto 14px}
+.hj .cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.hj h2{font:700 24px Montserrat,sans-serif;letter-spacing:-.025em;margin:0}
+.hj .ok{background:var(--az);color:#fff;border:0;border-radius:999px;padding:8px 18px;font:600 13px Montserrat,sans-serif;cursor:pointer}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
 /* acceso */
 #login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
 .caja{width:100%;max-width:400px;background:#fff;border-radius:28px;padding:38px 32px 32px;text-align:center}
@@ -43,7 +70,7 @@ a.c .fl{position:absolute;right:22px;top:24px;font:500 20px Montserrat;color:#c7
 @keyframes sac{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.sac{animation:sac .35s}
 #login .imp{margin-top:26px}
 /* usuarios */
-.caja2{background:#fff;border-radius:24px;padding:18px 22px;overflow-x:auto}
+.caja2{margin-top:8px;background:#fff;border-radius:24px;padding:18px 22px;overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}th{font:600 12px Montserrat,sans-serif;color:var(--mut);text-align:left;padding:6px 8px}td{padding:12px 8px;border-top:1px solid var(--linea);vertical-align:middle}
 td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;background:var(--fondo);padding:4px 10px;border-radius:8px}
 .rl{display:inline-block;font:600 11px Montserrat,sans-serif;padding:3px 10px;border-radius:999px;background:#e8ebff;color:var(--az);margin-right:4px}
@@ -66,39 +93,36 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
  <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
 </section>
 
-<main id="hub" class="w oculto">
- <div class="top"><img class="logo" src="../alcaldia.png" alt="Alcaldía Cuauhtémoc"><button class="salir" id="salir">Cerrar sesión</button></div>
- <div class="hero">
-  <div class="eb">2º Informe de Actividades · Arena México</div>
-  <h1>Centro de <em>control</em></h1>
-  <p class="sub">Todo el evento en un solo lugar: registro, invitados, prensa, asientos, gafetes y puertas.</p>
-  <div class="cuenta"><div><b id="dias">–</b>días para el 16 de enero</div><div><b id="npan">7</b>pantallas para ti</div><div><b id="quien" style="font-size:20px;padding-top:8px">–</b>sesión</div></div>
+<main id="hub" class="oculto">
+ <div class="pant">
+  <div class="reloj"><div class="f" id="fecha"></div><div class="h" id="hora"></div><div class="t">2º Informe de Actividades · Arena México</div></div>
+  <div class="wd">
+   <div class="w1"><small>Faltan</small><div><div class="n" id="dias">–</div></div><div class="p">días para el 16 de enero</div></div>
+   <div class="w1"><small>Sesión</small><div class="n2" id="quien">–</div><div class="p"><span id="npan">7</span> apps disponibles para ti</div></div>
+  </div>
+  <div class="rej" id="rej">
+   <a class="ap" style="--i:0" data-rol="admin" href="../admin/"><div class="ic g-az"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg></div><div class="nm">Seater</div><div class="cp">Asientos, áreas y puertas</div></a>
+   <a class="ap" style="--i:1" data-rol="rp" href="../rp/"><div class="ic g-mo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></div><div class="nm">Invitados</div><div class="cp">Panel de RP y confirmaciones</div></a>
+   <a class="ap" style="--i:2" data-rol="admin" href="../acreditacion/"><div class="ic g-na"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div class="nm">Prensa</div><div class="cp">Validar y acreditar a la prensa</div></a>
+   <a class="ap" style="--i:3" data-rol="admin" href="../gafetes/"><div class="ic g-ro"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.8"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg></div><div class="nm">Gafetes</div><div class="cp">Zonas, categorías y letreros</div></a>
+   <a class="ap" style="--i:4" data-rol="puerta" href="../puerta/"><div class="ic g-rj"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg></div><div class="nm">Puerta</div><div class="cp">Escaneo de QR en accesos</div></a>
+   <button class="ap" style="--i:5" id="abrirU" data-rol="admin"><div class="ic g-gr"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h9M18 12v3M15.5 12v2.2"/></svg></div><div class="nm">Usuarios</div><div class="cp">Claves y roles de acceso</div></button>
+  </div>
+  <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
  </div>
-
- <h2>Público</h2>
- <div class="g">
-  <a class="c p" href="../"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10h8M8 14h5"/></svg></div><b>Registro de invitados</b><span>Formulario público de registro al informe.</span><i>SIN CLAVE</i><em class="fl">→</em></a>
-  <a class="c p" href="../prensa/?o=comsoc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11v16H5zM16 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg></div><b>Registro de prensa</b><span>Solicitud de acreditación. Es el enlace de Comunicación Social.</span><i>SIN CLAVE</i><em class="fl">→</em></a>
- </div>
-
- <h2>Operación</h2>
- <div class="g">
-  <a data-rol="admin" class="c o" href="../admin/"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg></div><b>Admin · Seater</b><span>Asientos, áreas, puertas y accesos del recinto.</span><i>ADMIN</i><em class="fl">→</em></a>
-  <a data-rol="rp" class="c o" href="../rp/"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></div><b>Relaciones Públicas</b><span>Panel de invitados, confirmaciones y envíos.</span><i>RELACIONES PÚBLICAS</i><em class="fl">→</em></a>
-  <a data-rol="admin" class="c o" href="../acreditacion/"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/><path d="M15 2v4"/></svg></div><b>Acreditación de prensa</b><span>Validar solicitudes, avisar a cada medio e imprimir gafetes.</span><i>ADMIN</i><em class="fl">→</em></a>
-  <a data-rol="admin" class="c o" href="../gafetes/"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg></div><b>Sistema de gafetes</b><span>Zonas, categorías, personas, gafetes y letreros de puerta.</span><i>ADMIN</i><em class="fl">→</em></a>
-  <a data-rol="puerta" class="c r" href="../puerta/"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg></div><b>Puerta · Escaneo</b><span>Lectura de QR en cada acceso, con la zona de la puerta.</span><i>PUERTA</i><em class="fl">→</em></a>
- </div>
- <section id="usr" class="oculto">
-  <h2>Usuarios y claves</h2>
-  <p class="sub" style="margin-bottom:14px">Una clave por persona, que abre todo lo que le asignes. Las tres claves antiguas siguen funcionando.</p>
+ <nav class="dk">
+  <a class="ap" data-t="Registro de invitados" href="../"><div class="ic g-vd"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10h8M8 14h5"/></svg></div></a>
+  <a class="ap" data-t="Registro de prensa" href="../prensa/?o=comsoc"><div class="ic g-ci"><svg viewBox="0 0 24 24"><path d="M5 4h11v16H5zM16 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg></div></a>
+  <button class="ap" id="salir" data-t="Cerrar sesión"><div class="ic g-gr" style="--g:linear-gradient(160deg,#c7c7cc,#8e8e93);--sh:rgba(0,0,0,.2)"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></svg></div></button>
+ </nav>
+ <div id="hojaU" class="oculto"><div class="hj"><div class="gr"></div>
+  <div class="cab"><h2>Usuarios y claves</h2><button class="ok" id="cerrarU">Listo</button></div>
+  <p class="sub">Una clave por persona, que abre todo lo que le asignes. Las claves anteriores siguen funcionando.</p>
   <div class="caja2"><table id="ut"></table>
    <div class="nuevo"><input type="text" id="un" placeholder="Nombre de la persona" maxlength="40">
    <label><input type="checkbox" id="r-admin"> Admin</label><label><input type="checkbox" id="r-rp" checked> RP</label><label><input type="checkbox" id="r-puerta"> Puerta</label>
    <button class="bt" id="uadd">Crear usuario</button></div><div id="umsg" class="mu"></div></div>
- </section>
- <p class="pie">Tu clave abre todas las pantallas que tengas asignadas, sin volver a pedirla en esta sesión.</p>
- <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
+ </div></div>
 </main>
 
 <script src="../vip/qr.js"></script><script src="../vip/vip.js?v=3"></script>
@@ -109,9 +133,8 @@ var RN = { admin: 'ADMIN', rp: 'RP', puerta: 'PUERTA' };
 function entrar(r, k) {
   ME = r; var adm = r.roles.indexOf('admin') >= 0;
   guardar('acK', adm ? k : ''); guardar('adK', adm ? k : ''); guardar('rpK', r.roles.indexOf('rp') >= 0 ? k : ''); guardar('puK', r.roles.indexOf('puerta') >= 0 ? k : '');
-  document.querySelectorAll('a.c[data-rol]').forEach(function (e) { e.classList.toggle('oculto', r.roles.indexOf(e.dataset.rol) < 0); });
-  $('usr').classList.toggle('oculto', !adm);
-  $('npan').textContent = 2 + document.querySelectorAll('a.c[data-rol]:not(.oculto)').length; $('quien').textContent = r.nombre;
+  document.querySelectorAll('[data-rol]').forEach(function (e) { e.classList.toggle('oculto', r.roles.indexOf(e.dataset.rol) < 0); });
+  $('npan').textContent = document.querySelectorAll('#rej .ap:not(.oculto)').length + 2; $('quien').textContent = r.nombre;
   $('login').classList.add('oculto'); $('hub').classList.remove('oculto');
   var d = Math.ceil((new Date(2027, 0, 16) - new Date()) / 864e5); $('dias').textContent = d > 0 ? d : (d === 0 ? 'HOY' : '0');
   if (adm) cargarUsr();
@@ -134,7 +157,10 @@ $('f').addEventListener('submit', function (e) {
   }).catch(function () { $('e').textContent = 'Sin conexión. Intenta de nuevo.'; $('e').classList.remove('oculto'); })
     .then(function () { b.disabled = false; b.textContent = 'Entrar'; });
 });
-$('salir').onclick = function () { ['hubK', 'acK', 'adK', 'rpK', 'puK'].forEach(function (n) { guardar(n, ''); }); pedir(); };
+$('abrirU').onclick = function () { $('hojaU').classList.remove('oculto'); };
+$('cerrarU').onclick = function () { $('hojaU').classList.add('oculto'); };
+$('hojaU').addEventListener('click', function (e) { if (e.target === this) this.classList.add('oculto'); });
+$('salir').onclick = function () { $('hojaU').classList.add('oculto'); ['hubK', 'acK', 'adK', 'rpK', 'puK'].forEach(function (n) { guardar(n, ''); }); pedir(); };
 if (leer('hubK')) quien(leer('hubK')).then(function (r) { if (r.ok) entrar(r, leer('hubK')); else guardar('hubK', ''); }).catch(function () {});
 
 // ---- usuarios (solo admin) ----
@@ -164,4 +190,8 @@ $('ut').addEventListener('click', function (e) {
   if (d.o !== undefined) { USR[+d.o].off = USR[+d.o].off ? 0 : 1; guardarUsr(); }
   if (d.d !== undefined) { if (confirm('¿Borrar a ' + USR[+d.d].n + '? Su clave deja de funcionar.')) { USR.splice(+d.d, 1); guardarUsr('Usuario borrado.'); } }
 });
+
+// reloj
+function reloj() { var d = new Date(); $('hora').textContent = d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false }); var f = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }); $('fecha').textContent = f.charAt(0).toUpperCase() + f.slice(1); }
+reloj(); setInterval(reloj, 15000);
 </script></body></html>
