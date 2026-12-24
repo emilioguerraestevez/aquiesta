@@ -12,6 +12,7 @@ body{overflow-x:hidden}
 .top img{height:34px;filter:brightness(0)}.top h1{font-size:20px;margin:0}.top .mut{margin-left:auto;font-size:12px}
 #app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
 #mapa{position:relative;background:#0a1070;overflow:hidden;touch-action:none;cursor:grab}
+#mapa,#mapa *,.tools,.leyenda{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #mapa.sel{cursor:crosshair}#mapa svg{width:100%;height:100%;display:block}
 #side{overflow-y:auto;border-left:1px solid var(--linea);padding:14px 16px 40px;background:var(--fondo)}
 .tools{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
@@ -125,7 +126,7 @@ function dibujar() {
     var r = mk('rect', { x: -w / 2 - 5, y: -8, width: w + 10, height: 16, rx: 8, fill: 'rgba(8,14,96,.9)', stroke: 'rgba(255,255,255,.35)', 'stroke-width': .6 }, g); g.insertBefore(r, t);
     s.tx = g;
   });
-  SVG.addEventListener('pointerdown', pd); SVG.addEventListener('pointermove', pm); SVG.addEventListener('pointerup', pu); SVG.addEventListener('pointercancel', pu);
+  m.addEventListener('selectstart', function (e) { e.preventDefault(); }); SVG.addEventListener('pointerdown', pd); SVG.addEventListener('pointermove', pm); SVG.addEventListener('pointerup', pu); SVG.addEventListener('pointercancel', pu);
   SVG.addEventListener('wheel', function (e) { e.preventDefault(); var d = Math.max(-60, Math.min(60, e.deltaY)); zoom(Math.exp(d * 0.0012), e.clientX, e.clientY); }, { passive: false });
   m.addEventListener('pointerleave', function () { $('tip').style.display = 'none'; });
   ajustar();
