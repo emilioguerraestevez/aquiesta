@@ -50,7 +50,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 
 #mapa.insp{cursor:default}#mapa.insp circle{cursor:pointer}
 .tools button.on{background:var(--az);color:#fff}
-#pop{position:absolute;z-index:6;width:300px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.32);color:var(--tinta)}
+#pop{position:absolute;z-index:6;width:300px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:22px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.5);color:var(--tinta);transform-origin:var(--ox,0) var(--oy,0);animation:popin .3s cubic-bezier(.34,1.3,.64,1)}
 #pop .x{position:absolute;right:10px;top:8px;border:0;background:#f0f0f3;border-radius:50%;width:26px;height:26px;font:500 16px/1 var(--sf);color:var(--mut);cursor:pointer}
 .pf1{display:flex;gap:12px;align-items:center}.pf2{min-width:0}.pf2 b{display:block;font:600 16px/1.25 var(--sf);letter-spacing:-.01em}.pf2 span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
 .ph{position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:#e5f2ff;color:var(--az);display:inline-flex;align-items:center;justify-content:center;font:600 18px var(--sf);overflow:hidden;box-shadow:0 0 0 2px #ff9f0a}
@@ -143,6 +143,14 @@ function avatares() {
     var nom = a.per === 'acomp' ? (x.nacomp || 'Acompañante') : x.nombre;
     var c = mk('circle', { cx: q.x, cy: q.y, r: R, fill: colorSeat(k), stroke: '#ff9f0a', 'stroke-width': Math.max(3, SR * .2) }, g);
     if (!lejos) { var t = mk('text', { x: q.x, y: q.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-size': R * .92, 'font-weight': 700, 'font-family': 'var(--sf)' }, g); t.textContent = iniciales(nom); }
+    var url = a.per === 'acomp' ? '' : ((CFG.fotos || {})[x.id] || '');
+    if (url && !lejos) {                                   // foto recortada en círculo; si no carga, se queda la inicial
+      var cid = 'cf' + k.replace(/[^\w]/g, '_'), cp = mk('clipPath', { id: cid }, g); mk('circle', { cx: q.x, cy: q.y, r: R - 1 }, cp);
+      var im = mk('image', { href: url, x: q.x - R, y: q.y - R, width: R * 2, height: R * 2, 'clip-path': 'url(#' + cid + ')', preserveAspectRatio: 'xMidYMin slice', referrerpolicy: 'no-referrer' }, g);
+      im.addEventListener('error', function () { im.remove(); });
+    }
+    var pr = (CFG.prio || {})[x.id];                       // punto de prioridad en la esquina
+    if (pr && PRIO[pr] && !lejos) mk('circle', { cx: q.x + R * .74, cy: q.y - R * .74, r: R * .3, fill: PRIO[pr][1], stroke: '#fff', 'stroke-width': Math.max(2, SR * .14) }, g);
   });
 }
 
@@ -192,7 +200,7 @@ function abrePop(k) {
   var r = el.getBoundingClientRect(), mr = m.getBoundingClientRect(), pw = 300, ph = pop.offsetHeight || 220;
   var left = r.right - mr.left + 14; if (left + pw > mr.width - 8) left = r.left - mr.left - pw - 14; left = Math.max(8, left);
   var top = r.top - mr.top - 24; top = Math.max(8, Math.min(top, mr.height - ph - 8));
-  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  pop.style.left = left + 'px'; pop.style.top = top + 'px'; pop.style.setProperty('--ox', (left > r.left - mr.left ? '0' : '100%')); pop.style.setProperty('--oy', Math.max(0, Math.min(100, (r.top - mr.top - top) / ph * 100)) + '%'); pop.style.animation = 'none'; pop.offsetWidth; pop.style.animation = '';
   pop.querySelector('.x').onclick = cierraPop;
 }
 function cierraPop() { POPK = null; var p = $('pop'); if (p) p.classList.add('oculto'); }
