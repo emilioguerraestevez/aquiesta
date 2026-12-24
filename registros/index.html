@@ -21,13 +21,14 @@ th{font:600 12px Montserrat,sans-serif;color:var(--mut);text-align:left;padding:
 td{padding:11px 10px;border-top:1px solid var(--linea);vertical-align:top}
 td.num,th.num{color:var(--mut);width:40px}
 .vacio{padding:34px;text-align:center;color:var(--mut)}
-.top2{display:flex;align-items:center;gap:14px;margin-bottom:22px}.top2 img{height:34px;filter:brightness(0) opacity(.34)}
+.tt{font-size:clamp(26px,7vw,38px);white-space:nowrap;margin-bottom:6px}
+.top2{display:flex;align-items:center;gap:14px;margin-bottom:22px}.top2 img{height:44px;filter:brightness(0) opacity(.34)}
 </style></head><body>
 <section id="login" class="oculto"><p class="mut">Necesitas entrar desde el <a href="../hub/">Hub</a>.</p></section>
 <main class="wrap ancho oculto" id="app">
 <div class="top2"><img src="../alcaldia.png" alt="Alcaldía Cuauhtémoc"></div>
-<div class="cab"><div><span class="k">Registros</span><h1><span class="cb">[</span> Quién se ha registrado <span class="cb">]</span></h1></div>
-<div class="tabs" id="tabs"><button data-t="reg" class="on">Registro público</button><button data-t="pr">Prensa</button><button data-t="inv">Invitados especiales</button></div></div>
+<div class="cab"><div><span class="k">Registros</span><h1 class="tt"><span class="cb">[</span> Registros <span class="cb">]</span></h1></div>
+<div class="tabs" id="tabs"><button data-t="reg" class="on">Público</button><button data-t="pr">Prensa</button><button data-t="inv">Invitados</button></div></div>
 <div class="barra"><input type="search" id="q" placeholder="Buscar por nombre, correo, medio…"><span class="n" id="n"></span><button class="btn peq" id="xl">Descargar Excel</button></div>
 <div class="caja2"><table><thead id="th"></thead><tbody id="tb"></tbody></table><div class="vacio oculto" id="vac">Sin resultados.</div></div>
 <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
@@ -46,7 +47,7 @@ function pintar() {
   $('th').innerHTML = '<tr><th class="num">#</th>' + d.col.map(function (c) { return '<th>' + esc(c[0]) + '</th>'; }).join('') + '</tr>';
   $('tb').innerHTML = L.map(function (r, i) { return '<tr><td class="num">' + (i + 1) + '</td>' + d.col.map(function (c) { return '<td>' + esc(r[c[1]] == null ? '' : r[c[1]]) + '</td>'; }).join('') + '</tr>'; }).join('');
   $('vac').classList.toggle('oculto', L.length > 0);
-  $('n').textContent = L.length + (L.length === (DATA[T] || []).length ? ' registros' : ' de ' + DATA[T].length);
+  $('n').textContent = L.length + (L.length === (DATA[T] || []).length ? (L.length === 1 ? ' registro' : ' registros') : ' de ' + DATA[T].length);
 }
 function cargar() {
   var d = DEF[T]; $('n').textContent = 'Cargando…';

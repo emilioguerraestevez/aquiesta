@@ -73,16 +73,16 @@ button{font-family:inherit}
 @media(min-width:960px){.w1.ses{min-height:0;padding:16px 20px;border-radius:24px}.w1.ses .n2{font-size:18px}.w1.ses small,.w1.ses .p{font-size:12.5px}}
 .reloj .t2{font:500 13px Montserrat,sans-serif;color:var(--mut);margin-top:4px}.reloj .t2 b{font-weight:600;color:var(--tinta)}
 .wd{grid-template-columns:1fr}
-@media(min-width:960px){.reloj .t2{font-size:15px;margin-top:6px}.wd{grid-template-columns:minmax(0,420px);justify-content:end}}
+@media(min-width:960px){.reloj .t2{font-size:15px;margin-top:6px}.wd{grid-template-columns:minmax(0,500px);justify-content:end}}
 .pant,.mb,.dk{position:relative;z-index:1}.mb,.dk{position:fixed}
 .reloj .h{font-weight:200}.w1 .n{font-weight:200}
-.w1.cd{text-align:right;align-items:flex-end}
-.cdn{display:flex;gap:18px;justify-content:flex-end;margin:6px 0}
-.cdn div{display:flex;flex-direction:column;align-items:flex-end}
-.cdn b{font:200 44px/1 Montserrat,sans-serif;letter-spacing:-.04em;color:var(--az);font-variant-numeric:tabular-nums}
-.cdn i{font:500 11px Montserrat,sans-serif;font-style:normal;color:var(--mut);margin-top:4px}
-.w1.cd small{align-self:flex-end}
-@media(min-width:960px){.w1.cd{min-height:176px}.cdn{gap:28px}.cdn b{font-size:64px}.cdn i{font-size:12.5px}}
+.w1.cd{align-items:stretch;min-width:0;overflow:hidden}
+.w1.cd small,.w1.cd .p{text-align:right}
+.cdn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0}
+.cdn div{display:flex;flex-direction:column;align-items:center;min-width:0}
+.cdn b{font:200 clamp(30px,10vw,44px)/1 Montserrat,sans-serif;letter-spacing:-.04em;color:var(--az);font-variant-numeric:tabular-nums}
+.cdn i{font:500 11px Montserrat,sans-serif;font-style:normal;color:var(--mut);margin-top:6px}
+@media(min-width:960px){.w1.cd{min-height:176px}.cdn b{font-size:clamp(40px,3.6vw,56px)}.cdn i{font-size:12.5px}}
 /* hoja (usuarios) */
 #hojaU{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fa .2s}
 @keyframes fa{from{opacity:0}to{opacity:1}}@keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -132,13 +132,13 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
    <div class="w1 cd"><small>Faltan</small><div class="cdn"><div><b id="dias">–</b><i>días</i></div><div><b id="hrs">–</b><i>horas</i></div><div><b id="mins">–</b><i>min</i></div><div><b id="segs">–</b><i>seg</i></div></div><div class="p">para el sábado 16 de enero · 11:00 h</div></div>
   </div>
   <div class="rej" id="rej">
-   <a class="ap" style="--i:0" data-rol="admin" href="../admin/"><div class="ic g-az"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg></div><div class="nm">Seater</div><div class="cp">Asientos, áreas y puertas</div></a>
-   <a class="ap" style="--i:1" data-rol="rp" href="../rp/"><div class="ic g-mo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></div><div class="nm">Invitados</div><div class="cp">Panel de RP y confirmaciones</div></a>
-   <a class="ap" style="--i:2" data-rol="admin" href="../acreditacion/"><div class="ic g-na"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div class="nm">Prensa</div><div class="cp">Validar y acreditar a la prensa</div></a>
-   <a class="ap" style="--i:3" data-rol="admin" href="../gafetes/"><div class="ic g-ro"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.8"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg></div><div class="nm">Gafetes</div><div class="cp">Zonas, categorías y letreros</div></a>
-   <a class="ap" style="--i:4" data-rol="admin" href="../registros/"><div class="ic g-vd"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></svg></div><div class="nm">Registros</div><div class="cp">Listas y descarga en Excel</div></a>
-   <a class="ap" style="--i:4" data-rol="puerta" href="../puerta/"><div class="ic g-rj"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg></div><div class="nm">Puerta</div><div class="cp">Escaneo de QR en accesos</div></a>
-   <button class="ap" style="--i:5" id="abrirU" data-rol="admin"><div class="ic g-gr"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h9M18 12v3M15.5 12v2.2"/></svg></div><div class="nm">Usuarios</div><div class="cp">Claves y roles de acceso</div></button>
+   <a class="ap" style="--i:0" data-rol="admin" href="../admin/"><div class="ic g-az"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg></div><div class="nm">Seater</div><div class="cp">Asientos y áreas</div></a>
+   <a class="ap" style="--i:1" data-rol="rp" href="../rp/"><div class="ic g-mo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></div><div class="nm">Invitados</div><div class="cp">Panel de RP</div></a>
+   <a class="ap" style="--i:2" data-rol="admin" href="../acreditacion/"><div class="ic g-na"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div class="nm">Prensa</div><div class="cp">Acreditar prensa</div></a>
+   <a class="ap" style="--i:3" data-rol="admin" href="../gafetes/"><div class="ic g-ro"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.8"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg></div><div class="nm">Gafetes</div><div class="cp">Zonas y letreros</div></a>
+   <a class="ap" style="--i:4" data-rol="admin" href="../registros/"><div class="ic g-vd"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></svg></div><div class="nm">Registros</div><div class="cp">Listas y Excel</div></a>
+   <a class="ap" style="--i:4" data-rol="puerta" href="../puerta/"><div class="ic g-rj"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg></div><div class="nm">Puerta</div><div class="cp">Escaneo de QR</div></a>
+   <button class="ap" style="--i:5" id="abrirU" data-rol="admin"><div class="ic g-gr"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h9M18 12v3M15.5 12v2.2"/></svg></div><div class="nm">Usuarios</div><div class="cp">Claves y roles</div></button>
   </div>
   <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
  </div>
