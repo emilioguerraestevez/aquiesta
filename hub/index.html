@@ -71,6 +71,9 @@ button{font-family:inherit}
 .w1.ses{min-height:0;padding:14px 18px;border-radius:22px;align-self:end;gap:4px}
 .w1.ses .n2{font-size:17px;line-height:1.2}.w1.ses small,.w1.ses .p{font-size:12px}
 @media(min-width:960px){.w1.ses{min-height:0;padding:16px 20px;border-radius:24px}.w1.ses .n2{font-size:18px}.w1.ses small,.w1.ses .p{font-size:12.5px}}
+.reloj .t2{font:500 13px Montserrat,sans-serif;color:var(--mut);margin-top:4px}.reloj .t2 b{font-weight:600;color:var(--tinta)}
+.wd{grid-template-columns:1fr}
+@media(min-width:960px){.reloj .t2{font-size:15px;margin-top:6px}.wd{grid-template-columns:minmax(0,420px);justify-content:end}}
 /* hoja (usuarios) */
 #hojaU{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fa .2s}
 @keyframes fa{from{opacity:0}to{opacity:1}}@keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -115,10 +118,9 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
 <main id="hub" class="oculto">
  <header class="mb"><div class="mb1"><img src="../alcaldia.png" alt=""><b>2º Informe de Actividades</b><span>Arena México · 16 enero 2027</span></div><div class="mb2"><span id="mbq"></span><span id="mbh"></span></div></header>
  <div class="pant">
-  <div class="reloj"><div class="f" id="fecha"></div><div class="h" id="hora"></div><div class="t">2º Informe de Actividades · Arena México</div></div>
+  <div class="reloj"><div class="f" id="fecha"></div><div class="h" id="hora"></div><div class="t">2º Informe de Actividades · Arena México</div><div class="t2"><b id="quien">–</b> · <span id="npan">7</span> apps para ti</div></div>
   <div class="wd">
    <div class="w1"><small>Faltan</small><div><div class="n" id="dias">–</div></div><div class="p">días para el 16 de enero</div></div>
-   <div class="w1 ses"><small>Sesión</small><div class="n2" id="quien">–</div><div class="p"><span id="npan">7</span> apps disponibles para ti</div></div>
   </div>
   <div class="rej" id="rej">
    <a class="ap" style="--i:0" data-rol="admin" href="../admin/"><div class="ic g-az"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg></div><div class="nm">Seater</div><div class="cp">Asientos, áreas y puertas</div></a>
