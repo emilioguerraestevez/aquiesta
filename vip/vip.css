@@ -84,9 +84,3 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--azul);backg
 #login input[type=password]{text-align:center;letter-spacing:.14em;font-size:18px;background:var(--fondo);margin-top:0;color:var(--tinta)}
 #login input[type=password]:focus{background:#fff}
 #login .err{margin-top:14px}
-
-/* recursos gráficos del informe, en sordina (oficina) */
-body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:contain;opacity:.11;width:min(34vw,340px);aspect-ratio:1}
-body::before{right:-60px;top:-20px;background-image:url(../img/hojas-a.svg)}
-body::after{left:-70px;bottom:-60px;background-image:url(../img/hojas-b.svg);transform:scaleX(-1)}
-@media print{body::before,body::after{display:none}}
