@@ -12,7 +12,7 @@ var GF_CATS = {
 function gafete(x, cat) {
   var c = GF_CATS[cat || x.cat || 'prensa'], d = document.createElement('div'), z = '';
   d.className = 'gf'; d.style.setProperty('--c', c.color);
-  var q = c.zonas.map(function (n) { return '<i><b>' + n + '</b><u>' + GF_ZONAS[n - 1][2] + '</u></i>'; }), m = Math.ceil(q.length / 2);
+  var q = c.zonas.map(function (n) { return '<i><b>' + n + '</b></i>'; }), m = Math.ceil(q.length / 2);
   z = '<small>ZONAS DE ACCESO</small><div class="r1">' + q.slice(0, m).join('') + '</div>' + (q.length > m ? '<div class="r2">' + q.slice(m).join('') + '</div>' : '');
   d.innerHTML = '<div class="top"><img src="../alcaldia.png" alt=""><div class="tt">2º INFORME DE ACTIVIDADES<br>16 ENERO 2027 · ARENA MÉXICO</div><div class="no"></div></div><div class="pr"></div>' +
     '<div class="id"><div class="nm"></div><div class="md"></div><div class="fn"></div><div class="em"></div></div><div class="qw"><canvas></canvas><div class="cd"></div></div>' +
