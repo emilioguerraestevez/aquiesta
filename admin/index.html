@@ -59,7 +59,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 <div id="app" class="oculto">
  <div id="mapa">
   <div class="tools"><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
-  <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre (el color del área si tiene)</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
+  <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre (el color del área si tiene)</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff9f0a"></i>Asignado a mano (iniciales)</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
   <div class="pwr"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></div>
   <div class="tip" id="tip"></div>
  </div>
@@ -113,12 +113,28 @@ function guardarAsientos(items, forzar) {   // items: [{k,inv,per,est,nota}]
 }
 function guardarCfg(c) { return api({ a: 'as_cfg', k: K, cf: c, v: JSON.stringify(CFG[c]) }).then(function (r) { aviso(r.ok ? 'Guardado' : 'No se pudo guardar', 1600); }).catch(function () { aviso('Sin conexión', 2500); }); }
 
+
+/* ---------- avatares: asiento con alguien asignado a mano (iniciales + anillo naranja) ---------- */
+function iniciales(n) {
+  var w = String(n || '').split(/\s+/).filter(function (x) { return x && !/\.$/.test(x) && ['de', 'del', 'la', 'las', 'los', 'y', 'e'].indexOf(x.toLowerCase()) < 0; });
+  return ((w[0] || '').charAt(0) + (w[1] || '').charAt(0)).toUpperCase();
+}
+function avatares() {
+  if (!window.GV || !window.SVG) return; var g = window.GV; while (g.firstChild) g.removeChild(g.firstChild);
+  var R = SR * 1.3, lejos = vb.w > 3500;
+  Object.keys(AS).forEach(function (k) {
+    var a = AS[k], q = SEATS[k]; if (!q || !a || !a.inv || a.est !== 'asignado') return; var x = INV[a.inv]; if (!x) return;
+    var nom = a.per === 'acomp' ? (x.nacomp || 'Acompañante') : x.nombre;
+    var c = mk('circle', { cx: q.x, cy: q.y, r: R, fill: colorSeat(k), stroke: '#ff9f0a', 'stroke-width': Math.max(3, SR * .2) }, g);
+    if (!lejos) { var t = mk('text', { x: q.x, y: q.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-size': R * .92, 'font-weight': 700, 'font-family': 'var(--sf)' }, g); t.textContent = iniciales(nom); }
+  });
+}
 /* ---------- mapa ---------- */
 function dibujar() {
   var m = $('mapa'), svg = mk('svg', { viewBox: vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h, preserveAspectRatio: 'xMidYMid meet' });
   m.insertBefore(svg, m.firstChild); window.SVG = svg;
   mk('image', { href: 'plano.svg', x: 0, y: 0, width: ARENA.w, height: ARENA.h, opacity: .06 }, svg);
-  var gs = mk('g', {}, svg), gp = mk('g', {}, svg), gl = mk('g', { 'pointer-events': 'none' }, svg); window.GP = gp; window.GL = gl;
+  var gs = mk('g', {}, svg), gp = mk('g', {}, svg), gv = mk('g', { 'pointer-events': 'none' }, svg), gl = mk('g', { 'pointer-events': 'none' }, svg); window.GP = gp; window.GL = gl; window.GV = gv;
   ARENA.secs.forEach(function (s) {
     SECS[s.id] = s;
     var p = mk('path', { d: s.d, 'data-s': s.id, fill: 'rgba(255,255,255,.006)', stroke: s.ga ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.2)', 'stroke-width': 5 }, gs); s.el = p; s.nse = s.r ? s.r.reduce(function (a, r) { return a + r.s.length; }, 0) : 0;
@@ -139,7 +155,7 @@ function dibujar() {
   m.addEventListener('pointerleave', function () { $('tip').style.display = 'none'; });
   ajustar();
 }
-function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); var nsr = vb.w > 6000 ? 26 : vb.w > 3500 ? 20 : 15; if (nsr !== SR) { SR = nsr; for (var k in ELSEAT) if (!SEL[k]) ELSEAT[k].setAttribute('r', SR); } labels(); }
+function setVB() { SVG.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h); SVG.classList.toggle('lejos', vb.w > 4200); var nsr = vb.w > 6000 ? 26 : vb.w > 3500 ? 20 : 15; if (nsr !== SR) { SR = nsr; for (var k in ELSEAT) if (!SEL[k]) ELSEAT[k].setAttribute('r', SR); avatares(); } labels(); }
 function labels() {
   var px = $('mapa').getBoundingClientRect().width || 1200, k = vb.w / px * 1.25, far = vb.w > 6000, near = vb.w < 2600;
   ARENA.secs.forEach(function (s) {
@@ -223,6 +239,7 @@ function pintar() {
   ARENA.secs.forEach(function (s) { var ar = areaDe(s.id); s.el.setAttribute('fill', ar ? ar.color + '1f' : 'rgba(255,255,255,.04)'); var asg = s.ga ? gaCuenta(s.id) : 0; });
   var cab = $('cab'); if (cab) cab.textContent = Object.keys(AS).filter(function (k) { return AS[k].inv; }).length + ' lugares asignados · ' + Object.keys(SEL).length + ' seleccionados';
   ['asignar', 'areas', 'resumen'].forEach(function (t) { $('t-' + t).classList.toggle('oculto', t !== tabAct); });
+  avatares();
   if (tabAct === 'asignar') vAsignar(); else if (tabAct === 'areas') vAreas(); else vResumen();
 }
 function gaCuenta(sid) { return Object.keys(AS).filter(function (k) { return k.indexOf(sid + '|') === 0 && AS[k].est === 'zona'; }).length; }
