@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css?v=4">
+<link rel="stylesheet" href="../vip/office.css?v=1">
 <style>
 body{overflow-x:hidden}
 .top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--linea)}
@@ -16,26 +17,26 @@ body{overflow-x:hidden}
 #mapa.sel{cursor:crosshair}#mapa svg{width:100%;height:100%;display:block}
 #side{overflow-y:auto;border-left:1px solid var(--linea);padding:14px 16px 40px;background:var(--fondo)}
 .tools{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
-.tools button{border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--tinta);font:600 12px Montserrat,sans-serif;padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tools button{border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--tinta);font:600 12px var(--sf);padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .tools button.on{background:var(--azul);color:#fff}
-.leyenda{position:absolute;left:72px;bottom:16px;background:rgba(255,255,255,.94);color:var(--tinta);border-radius:14px;padding:8px 10px;font-size:11px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
-.pwr{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:6px;opacity:.4;pointer-events:none}.pwr span{font:600 8px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase}.pwr img{height:10px;width:auto}
+.leyenda{position:absolute;left:72px;bottom:16px;background:rgba(255,255,255,.94);color:var(--tinta);border-radius:14px;padding:8px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
+.pwr{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:6px;opacity:.4;pointer-events:none}.pwr span{font:600 8px var(--sf);letter-spacing:.2em;text-transform:uppercase}.pwr img{height:10px;width:auto}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .tip{position:absolute;pointer-events:none;background:#fff;color:#101528;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;z-index:3;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;border:0;background:#e8e8ed;color:var(--tinta);border-radius:999px;padding:9px 6px;font:600 12px Montserrat,sans-serif;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;border:0;background:#e8e8ed;color:var(--tinta);border-radius:999px;padding:9px 6px;font:600 12px var(--sf);cursor:pointer}
 .tabs button.on{background:var(--tinta);color:#fff}
 .card{padding:14px;margin:10px 0}.card h2{font-size:14px;margin-bottom:6px}
-#side input,#side select,#side textarea{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid transparent;background:var(--fondo);color:var(--tinta);font:500 14px Montserrat,sans-serif;margin:4px 0}
+#side input,#side select,#side textarea{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid transparent;background:var(--fondo);color:var(--tinta);font:500 14px var(--sf);margin:4px 0}
 #side select option{color:#101528}
 .btn.peq{margin:4px 4px 4px 0}
 .fila2{display:flex;gap:8px;align-items:center}.fila2>*{flex:1}
 .lst{max-height:210px;overflow-y:auto;border:1px solid var(--linea);border-radius:12px}
 .it{padding:8px 12px;border-bottom:1px solid var(--linea);font-size:13px;cursor:pointer}.it:hover,.it.on{background:var(--azbg)}
 .it small{display:block;color:var(--mut);font-size:11.5px}
-.pill{display:inline-block;font:600 11px Montserrat,sans-serif;padding:3px 9px;border-radius:999px;background:#e8e8ed;color:var(--tinta);margin-right:4px}
+.pill{display:inline-block;font:600 12px var(--sf);padding:3px 9px;border-radius:999px;background:#e8e8ed;color:var(--tinta);margin-right:4px}
 .pill.v{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--avbg);color:var(--aviso)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.2)}
-table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 4px;border-bottom:1px solid var(--linea);text-align:left}th{font-size:11px;font-weight:600;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 4px;border-bottom:1px solid var(--linea);text-align:left}th{font-size:12px;font-weight:600;color:var(--mut)}
 .ok2{color:var(--ok);font-weight:600}.mal{color:var(--rojo);font-weight:600}
 #estado{position:fixed;right:14px;bottom:14px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;z-index:9;display:none}
 @media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#side{border-left:0}}
@@ -121,7 +122,7 @@ function dibujar() {
   });
   ARENA.secs.forEach(function (s) {
     if (!s.lbl) return;
-    var g = mk('g', {}, gl), t = mk('text', { x: 0, y: 0, 'font-size': 10, fill: '#fff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-weight': 800, 'font-family': 'Montserrat,sans-serif', 'letter-spacing': .4 }, g);
+    var g = mk('g', {}, gl), t = mk('text', { x: 0, y: 0, 'font-size': 10, fill: '#fff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-weight': 800, 'font-family': 'var(--sf)', 'letter-spacing': .4 }, g);
     t.textContent = s.lbl; var w = t.getComputedTextLength() || s.lbl.length * 6.4;
     var r = mk('rect', { x: -w / 2 - 5, y: -8, width: w + 10, height: 16, rx: 8, fill: 'rgba(8,14,96,.9)', stroke: 'rgba(255,255,255,.35)', 'stroke-width': .6 }, g); g.insertBefore(r, t);
     s.tx = g;

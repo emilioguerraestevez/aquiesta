@@ -1,0 +1,20 @@
+/* Oficina del informe · taste elegido (Apple primero). Solo lo cargan las páginas internas. */
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif;
+--azul:#0088ff;--az:#0088ff;--azbg:#e5f2ff;--r1:28px;--r2:12px;--g1:12px;--g2:24px}
+body{font-family:var(--sf);font-weight:400}
+h1{font-weight:600;letter-spacing:-.02em}h2{font-weight:600}
+/* formas concéntricas: contenedor 28, relleno 16, interior 12 */
+.card,.pase,#login,.caja,.res,.hj{border-radius:var(--r1)}
+.card{padding:16px}
+.fila{border-radius:20px}
+input[type=text],input[type=password],input[type=search],input[type=email],input[type=tel],input[type=url],select,textarea{border-radius:var(--r2);font-family:var(--sf)}
+.btn,.bt,.bs,.btn.peq{border-radius:var(--r2);font-family:var(--sf);font-weight:600}
+.btn{min-height:44px}
+.btn.sec{box-shadow:inset 0 0 0 1.5px rgba(0,136,255,.4)}
+.k{background:var(--azbg)}
+/* estados con texto e ícono, no solo color */
+.est.pendiente::before{content:"● "}.est.visto::before{content:"◐ "}.est.confirmo::before,.est.aprobado::before{content:"✓ "}.est.declino::before,.est.rechazado::before{content:"✕ "}
+/* densidad: holgada en celular, compacta en escritorio */
+@media(min-width:1024px){.btn.peq{min-height:32px;padding:6px 14px}.fila{padding:10px 18px}td{padding-top:8px;padding-bottom:8px}.btn{min-height:40px}}
+@media(max-width:1023px){.btn.peq,.chip{min-height:44px}.chip{display:inline-flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

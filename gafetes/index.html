@@ -6,37 +6,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/gafete.css?v=4">
 <style>
-*{box-sizing:border-box}:root{--az:#0017bf;--tinta:#48484a;--mut:#6e6e73;--fondo:#f5f5f7;--linea:rgba(0,0,0,.09);--ok:#1f9d55;--rojo:#d70015}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:500 14px/1.5 Montserrat,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}:root{--az:#0088ff;--tinta:#48484a;--mut:#6e6e73;--fondo:#f5f5f7;--linea:rgba(0,0,0,.09);--ok:#1f9d55;--rojo:#d70015}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:500 14px/1.5 var(--sf);-webkit-font-smoothing:antialiased}
 .w{max-width:1180px;margin:0 auto;padding:30px 24px 60px}
-h1{font:600 34px/1.08 Montserrat,sans-serif;letter-spacing:-.03em;margin:0 0 6px}h2{font:600 20px Montserrat,sans-serif;letter-spacing:-.02em;color:var(--tinta);margin:34px 0 12px}
+h1{font:600 34px/1.08 var(--sf);letter-spacing:-.03em;margin:0 0 6px}h2{font:600 20px var(--sf);letter-spacing:-.02em;color:var(--tinta);margin:34px 0 12px}
 .sub{color:var(--mut);margin:0 0 6px}.mut{color:var(--mut);font-size:13px}.oculto{display:none!important}
-.tabs{display:flex;gap:8px;margin:24px 0 6px;flex-wrap:wrap}.tabs button{background:#e8e8ed;border:0;padding:10px 18px;font:600 13px Montserrat,sans-serif;color:var(--tinta);cursor:pointer;border-radius:999px}.tabs button.on{background:var(--tinta);color:#fff}
-table{border-collapse:collapse;width:100%;background:#fff;font:500 13px/1.4 Montserrat,sans-serif;border-radius:18px;overflow:hidden}th,td{border:0;border-bottom:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:middle}th{background:#fff;font:600 12px Montserrat,sans-serif;color:var(--mut)}tr:last-child td{border-bottom:0}
+.tabs{display:flex;gap:8px;margin:24px 0 6px;flex-wrap:wrap}.tabs button{background:#e8e8ed;border:0;padding:10px 18px;font:600 13px var(--sf);color:var(--tinta);cursor:pointer;border-radius:999px}.tabs button.on{background:var(--tinta);color:#fff}
+table{border-collapse:collapse;width:100%;background:#fff;font:500 13px/1.4 var(--sf);border-radius:18px;overflow:hidden}th,td{border:0;border-bottom:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:middle}th{background:#fff;font:600 12px var(--sf);color:var(--mut)}tr:last-child td{border-bottom:0}
 td.m{text-align:center}td.m input{width:20px;height:20px;cursor:pointer;accent-color:var(--az)}
-input[type=text],input[type=password],textarea,select{font:500 14px Montserrat,sans-serif;border:1.5px solid transparent;border-radius:12px;padding:10px 12px;background:var(--fondo);color:var(--tinta);width:100%;outline:0}
+input[type=text],input[type=password],textarea,select{font:500 14px var(--sf);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;background:var(--fondo);color:var(--tinta);width:100%;outline:0}
 input[type=text]:focus,input[type=password]:focus,textarea:focus,select:focus{border-color:var(--az);background:#fff}
 table input[type=text]{background:var(--fondo)}
 textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace}
 input[type=color]{width:44px;height:32px;border:0;border-radius:8px;padding:2px;background:var(--fondo)}
-.btn{font:600 13px Montserrat,sans-serif;padding:11px 20px;border:0;border-radius:999px;background:var(--az);color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn.sec{background:#e8ebff;color:var(--az)}.btn.no{background:#fde9e8;color:var(--rojo)}.btn.peq{padding:6px 13px;font-size:12px;margin:2px 4px 2px 0}.btn:disabled{opacity:.5;cursor:wait}
+.btn{font:600 13px var(--sf);padding:11px 20px;border:0;border-radius:999px;background:var(--az);color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn.sec{background:#e8ebff;color:var(--az)}.btn.no{background:#fde9e8;color:var(--rojo)}.btn.peq{padding:6px 13px;font-size:12px;margin:2px 4px 2px 0}.btn:disabled{opacity:.5;cursor:wait}
 .card{background:#fff;border-radius:22px;padding:20px 22px;margin:12px 0}
-.galeria{display:flex;flex-wrap:wrap;gap:18px}.galeria .it small{display:block;font:600 12px/1 Montserrat,sans-serif;color:var(--mut);margin:0 0 8px}
+.galeria{display:flex;flex-wrap:wrap;gap:18px}.galeria .it small{display:block;font:600 12px/1 var(--sf);color:var(--mut);margin:0 0 8px}
 .gf{box-shadow:0 8px 26px rgba(16,21,40,.18)}
-.chip{display:inline-block;padding:3px 10px;border-radius:999px;color:#fff;font:600 12px Montserrat,sans-serif}
-.ch{display:inline-block;margin:0 8px 6px 0;padding:7px 14px;border:0;border-radius:999px;background:#e8e8ed;font:600 13px Montserrat,sans-serif;cursor:pointer}.ch.on{background:var(--tinta);color:#fff}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;color:#fff;font:600 12px var(--sf)}
+.ch{display:inline-block;margin:0 8px 6px 0;padding:7px 14px;border:0;border-radius:999px;background:#e8e8ed;font:600 13px var(--sf);cursor:pointer}.ch.on{background:var(--tinta);color:#fff}
 .err{color:var(--rojo);font-weight:600;margin:8px 0}.ok{color:var(--ok);font-weight:600;margin:8px 0}
 .rev{opacity:.5;text-decoration:line-through}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.dos{grid-template-columns:1fr}}
 #hoja,#letreros{display:none}
 .lt{width:21.59cm;height:27.94cm;background:#fff;color:#101528;font-family:Montserrat,Arial,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 8px 26px rgba(16,21,40,.18)}
-.imp{margin:10px 0 0;text-align:center}.imp span{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:7px}.imp img{height:14px;filter:brightness(0);opacity:.42}
-.lt .tp{background:#0017bf;color:#fff;display:flex;align-items:center;gap:.6cm;padding:.9cm 1.2cm}.lt .tp img{height:1.8cm}.lt .tp div{font:800 .62cm/1.3 Montserrat,sans-serif;letter-spacing:.06em}
+.imp{margin:10px 0 0;text-align:center}.imp span{display:block;font:500 12px Montserrat,Arial,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:7px}.imp img{height:14px;filter:brightness(0);opacity:.42}
+.lt .tp{background:#0017bf;color:#fff;display:flex;align-items:center;gap:.6cm;padding:.9cm 1.2cm}.lt .tp img{height:1.8cm}.lt .tp div{font:800 .62cm/1.3 Montserrat,Arial,sans-serif;letter-spacing:.06em}
 .lt .zl{font:600 .7cm/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;text-align:center;margin-top:1.4cm;color:#4a5468}
 .lt .zn{margin:.5cm auto 0;border:.14cm solid #101528;width:11cm;height:11cm;display:flex;align-items:center;justify-content:center;font:600 8.5cm/1 ui-monospace,Menlo,'Courier New',monospace}
-.lt .zt{text-align:center;font:900 1.15cm/1.15 Montserrat,sans-serif;margin:.9cm 1.2cm 0;text-transform:uppercase}
+.lt .zt{text-align:center;font:900 1.15cm/1.15 Montserrat,Arial,sans-serif;margin:.9cm 1.2cm 0;text-transform:uppercase}
 .lt .au{margin:auto 1.2cm .5cm}.lt .au small{display:block;font:800 .5cm/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#4a5468;margin-bottom:.35cm;text-align:center}
-.lt .au div{display:flex;gap:.35cm;justify-content:center;flex-wrap:wrap}.lt .au span{color:#fff;font:900 .95cm/1 Montserrat,sans-serif;font-style:italic;padding:.35cm .7cm}
+.lt .au div{display:flex;gap:.35cm;justify-content:center;flex-wrap:wrap}.lt .au span{color:#fff;font:900 .95cm/1 Montserrat,Arial,sans-serif;font-style:italic;padding:.35cm .7cm}
 .lt .pi{background:#060b5c;color:#fff;font:600 .42cm/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:.4cm 0;text-align:center}
 @media print{
  body{background:#fff}.w{display:none}
@@ -49,6 +49,7 @@ input[type=color]{width:44px;height:32px;border:0;border-radius:8px;padding:2px;
 #tabs{overflow-x:auto;max-width:100%;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}#tabs button{white-space:nowrap;flex:0 0 auto}#app,.tpn{min-width:0;max-width:100%}
 #gal{max-width:100%;overflow-x:auto}#gal .it{max-width:none}@media(max-width:480px){#gal{zoom:.88}}
 </style>
+<link rel="stylesheet" href="../vip/office.css?v=1">
 </head><body>
 <div class="w">
  <img src="../alcaldia.png" alt="Alcaldía Cuauhtémoc" style="height:54px;filter:brightness(0) opacity(.34);display:block;margin-bottom:20px">
