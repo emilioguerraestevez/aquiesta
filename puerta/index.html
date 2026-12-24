@@ -7,6 +7,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css?v=4">
 <link rel="stylesheet" href="../vip/office.css?v=2">
+<style>
+#res:not(.oculto){position:fixed;inset:0;z-index:2147483640;margin:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;background:#ff3b30;color:#fff;animation:fundido .12s ease-out;cursor:pointer}
+#res.valido:not(.oculto){background:#34c759}#res.usado:not(.oculto),#res.desvio:not(.oculto),#res.invalido:not(.oculto),#res.cancelado:not(.oculto),#res.zona:not(.oculto),#res.error:not(.oculto){background:#ff3b30;color:#fff}
+#res b.t{font-size:clamp(34px,9vw,56px)}#res .nm{font-size:clamp(30px,8vw,48px);margin:18px 0 8px}#res .cg{font-size:clamp(15px,4vw,20px);opacity:.95;max-width:520px}
+#res:not(.oculto):after{content:"Toca para continuar";position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));font:500 13px var(--sf);opacity:.8}
+</style>
 </head><body>
 <main class="wrap">
 <h1><span class="cb">[</span> Puerta <span class="cb">]</span></h1>
@@ -41,7 +47,9 @@ function mostrar(r) {
     (r.cuando ? '<br>Entró: ' + esc(r.cuando) : '') + lg + '</div>' : '<div class="cg">Este código no corresponde a ningún acceso.</div>');
   if (navigator.vibrate) navigator.vibrate(r.r === 'valido' ? 80 : [120, 80, 120]);
   window.scrollTo(0, 0);
+  clearTimeout(mostrar.t); mostrar.t = setTimeout(function () { d.classList.add('oculto'); }, 4500);
 }
+$('res').onclick = function () { this.classList.add('oculto'); };
 function verificar(c) {
   OCUPADO = true; $('estado').textContent = 'Verificando…';
   return api({ a: 'scan', k: K, cod: c, pta: PTA, zon: ZON }).then(function (r) {
@@ -79,4 +87,4 @@ $('f-login').onsubmit = function (ev) {
 };
 $('f-man').onsubmit = function (ev) { ev.preventDefault(); var c = $('man').value.trim().toUpperCase(); if (!c) return; $('res').classList.remove('oculto'); verificar(c); $('man').value = ''; };
 if (K) entrar();
-</script><script src="../vip/dock.js?v=1"></script></body></html>
+</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=1"></script></body></html>

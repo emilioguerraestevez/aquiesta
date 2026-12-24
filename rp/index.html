@@ -92,4 +92,4 @@ $('buscar').oninput = $('cat').onchange = pintar; $('plantilla').addEventListene
 $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').value.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '').toUpperCase(); $('l-err').classList.add('oculto'); cargar(true); };
 if (K) cargar(false);
 setInterval(function () { if (K && !$('panel').classList.contains('oculto') && document.activeElement.id !== 'plantilla') cargar(false); }, 60000);
-</script><script src="../vip/dock.js?v=1"></script></body></html>
+</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=1"></script></body></html>

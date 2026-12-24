@@ -12,7 +12,7 @@ body{overflow-x:hidden}
 .top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--linea)}
 .top img{height:34px;filter:brightness(0) opacity(.34)}.top h1{font-size:20px;margin:0}.top .mut{margin-left:auto;font-size:12px}
 #app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
-#mapa{position:relative;background:#0a1070;overflow:hidden;touch-action:none;cursor:grab}
+#mapa{position:relative;background:#0a1070;overflow:hidden;touch-action:none;cursor:crosshair}
 #mapa,#mapa *,.tools,.leyenda{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #mapa.sel{cursor:crosshair}#mapa svg{width:100%;height:100%;display:block}
 #side{overflow-y:auto;border-left:1px solid var(--linea);padding:14px 16px 40px;background:var(--fondo)}
@@ -38,7 +38,7 @@ body{overflow-x:hidden}
 .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.2)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 4px;border-bottom:1px solid var(--linea);text-align:left}th{font-size:12px;font-weight:600;color:var(--mut)}
 .ok2{color:var(--ok);font-weight:600}.mal{color:var(--rojo);font-weight:600}
-#estado{position:fixed;right:14px;bottom:14px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;z-index:9;display:none}
+#estado{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100% - 24px);background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--tinta);padding:10px 16px;border-radius:16px;font-weight:600;font-size:13px;z-index:9;display:none;box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.55);align-items:center;gap:14px}#estado b{color:var(--az);font-weight:600;cursor:pointer;background:none;border:0;font:600 13px var(--sf);padding:0}
 @media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#side{border-left:0}}
 #lst .it{position:relative;padding-left:32px;user-select:none;-webkit-user-select:none}
 .grip{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#b0b0b5;font:600 14px/1 var(--sf);letter-spacing:-2px;cursor:grab;touch-action:none;padding:8px 4px}
@@ -48,7 +48,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 .fantasma small{display:block;font-weight:500;color:var(--mut);font-size:12px}
 .fantasma.ok{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 2px #34c759}.fantasma.no{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 2px #ff3b30}
 
-#mapa.insp{cursor:default}#mapa.insp circle{cursor:pointer}
+#mapa.insp{cursor:crosshair}#mapa.insp circle{cursor:pointer}
 .tools button.on{background:var(--az);color:#fff}
 #pop{position:absolute;z-index:6;width:300px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:22px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.5);color:var(--tinta);transform-origin:var(--ox,0) var(--oy,0);animation:popin .3s cubic-bezier(.34,1.3,.64,1)}
 #pop .x{position:absolute;right:10px;top:8px;border:0;background:#f0f0f3;border-radius:50%;width:26px;height:26px;font:500 16px/1 var(--sf);color:var(--mut);cursor:pointer}
@@ -75,7 +75,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 
 <div id="app" class="oculto">
  <div id="mapa">
-  <div class="tools"><button id="b-sel" title="Selector: haz clic en un asiento para ver quién es (V)">↖ Selector</button><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
+  <div class="tools"><button id="b-sel" title="Selector: haz clic en un asiento para ver quién es">↖ Selector</button><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
   <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre (el color del área si tiene)</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff9f0a"></i>Asignado a mano (iniciales)</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
   <div class="pwr"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></div>
   <div id="sil"><svg width="180" height="76" viewBox="0 0 120 50" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1"><ellipse cx="60" cy="25" rx="56" ry="22"/><ellipse cx="60" cy="25" rx="34" ry="13"/><ellipse cx="60" cy="25" rx="12" ry="5" fill="#0088ff" stroke="none" class="rsp"/></svg><small>Dibujando asientos…</small></div><div class="tip" id="tip"></div><div id="pop" class="oculto"></div>
@@ -86,7 +86,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
  </aside>
 </div>
 <div id="estado"></div>
-<script src="../vip/vip.js?v=4"></script>
+<script src="../vip/vip.js?v=4"></script><script src="../vip/ui.js?v=1"></script>
 <script src="arena_data.js"></script><script src="bloqueos_venue.js"></script>
 <script>
 var K = leer('adK'), INV = {}, INVL = [], AS = {}, CFG = { areas: [], secarea: {}, puertas: [] }, SEL = {}, SECS = {}, SEATS = {}, ELSEAT = {};
@@ -94,7 +94,12 @@ var NS = 'http://www.w3.org/2000/svg', PALETA = ['#4db6f5', '#ff4174', '#ffa368'
 var SR = 26, ELEG = null, ELEG_P = 'inv', lazo = false, vb = { x: 0, y: 0, w: ARENA.w, h: ARENA.h }, tabAct = 'asignar';
 
 function skey(sid, f, n) { return sid + '|' + f + '|' + n; }
-function aviso(t, ms) { var e = $('estado'); e.textContent = t; e.style.display = 'block'; clearTimeout(aviso.t); aviso.t = setTimeout(function () { e.style.display = 'none'; }, ms || 2200); }
+function aviso(t, ms) {
+  var e = $('estado'), u = UNDO && Date.now() - UNDO.t < 800 ? UNDO : null; e.textContent = t; e.style.display = 'flex';
+  if (u) { ms = 6000; var b = document.createElement('button'); b.textContent = 'Deshacer'; b.onclick = function () { var p = UNDO.prev; UNDO = null; e.style.display = 'none'; guardarAsientos(p, true, true).then(function (r) { if (r.ok) { aviso('Deshecho', 1800); pintar(); } }); }; e.appendChild(b); }
+  clearTimeout(aviso.t); aviso.t = setTimeout(function () { e.style.display = 'none'; UNDO = null; }, ms || 2200);
+}
+var UNDO = null;
 function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function mk(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
 function areaDe(sid) { var id = CFG.secarea[sid]; return CFG.areas.filter(function (a) { return a.id === id; })[0] || null; }
@@ -113,7 +118,10 @@ function cargar(primera) {
     pintar();
   }).catch(function () { if (primera) { $('l-err').textContent = 'No se pudo conectar.'; $('l-err').classList.remove('oculto'); } });
 }
-function guardarAsientos(items, forzar) {   // items: [{k,inv,per,est,nota}]
+function guardarAsientos(items, forzar, sinDeshacer) {   // items: [{k,inv,per,est,nota}]
+  var prev = [], vistos = {};
+  function antes(k) { if (vistos[k]) return; vistos[k] = 1; var a = AS[k] || {}; prev.push({ k: k, inv: a.inv || '', per: a.per || '', est: a.est || '', nota: a.nota || '' }); }
+  items.forEach(function (x) { antes(x.k); if (x.inv && x.est) Object.keys(AS).forEach(function (k) { var a = AS[k]; if (a.inv === x.inv && a.per === x.per && (a.est === 'asignado' || a.est === 'zona')) antes(k); }); });
   var trozos = [], i; for (i = 0; i < items.length; i += 60) trozos.push(items.slice(i, i + 60));
   var seq = Promise.resolve({ ok: true });
   trozos.forEach(function (t) {
@@ -124,7 +132,7 @@ function guardarAsientos(items, forzar) {   // items: [{k,inv,per,est,nota}]
   });
   return seq.then(function (r) {
     if (!r.ok && r.e === 'ocupado') { aviso('Hay asientos ya ocupados por otra persona. Libéralos primero.', 4000); }
-    else if (!r.ok) aviso('No se pudo guardar. Reintenta.', 3500); else aviso('Guardado');
+    else if (!r.ok) aviso('No se pudo guardar. Reintenta.', 3500); else { if (!sinDeshacer) UNDO = { prev: prev, t: Date.now() }; aviso('Guardado'); }
     return cargar(false).then(function () { return r; });
   }).catch(function () { aviso('Sin conexión. No se guardó.', 3500); return { ok: false }; });
 }
@@ -184,11 +192,12 @@ document.addEventListener('click', function (e) {
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.fo button'); if (!b) return; var f = b.parentElement, id = f.dataset.id, u = f.querySelector('input').value.trim();
   if (u && !/^https:\/\/[^\s;~]{6,300}$/.test(u)) return aviso('El enlace debe empezar con https:// y no tener espacios.', 3500);
-  ocupado(b, api({ a: 'as_fotos', k: K, i: id + '~' + u })).then(function (r) {
+  var seguir = function () { ocupado(b, api({ a: 'as_fotos', k: K, i: id + '~' + u })).then(function (r) {
     if (!r.ok) return aviso('No se pudo guardar la foto.', 3000);
     CFG.fotos = CFG.fotos || {}; if (u) CFG.fotos[id] = u; else delete CFG.fotos[id]; aviso(u ? 'Foto guardada' : 'Foto quitada', 1800);
     if (POPK) abrePop(POPK); eleg(); if (ELEG_K) infoAsiento(ELEG_K); actualizaLista();
-  });
+  }); };
+  if (!u && (CFG.fotos || {})[id]) confirmar({ titulo: '¿Quitar la foto?', texto: 'Se mostrarán las iniciales.', ok: 'Quitar' }).then(function (v) { if (v) seguir(); }); else seguir();
 });
 /* popover junto al asiento */
 var POPK = null, INSP = false;
@@ -314,7 +323,7 @@ function pintar() {
   if (!window.SVG) return;
   Object.keys(ELSEAT).forEach(function (k) { var c = ELSEAT[k], sel = SEL[k] ? 1 : 0; c.setAttribute('fill', colorSeat(k)); c.setAttribute('r', sel ? SR + 6 : SR); c.setAttribute('stroke', sel ? '#fff' : 'none'); c.setAttribute('stroke-width', sel ? 6 : 0); });
   ARENA.secs.forEach(function (s) { var ar = areaDe(s.id); s.el.setAttribute('fill', ar ? ar.color + '1f' : 'rgba(255,255,255,.04)'); var asg = s.ga ? gaCuenta(s.id) : 0; });
-  var cab = $('cab'); if (cab) cab.textContent = Object.keys(AS).filter(function (k) { return AS[k].inv; }).length + ' lugares asignados · ' + Object.keys(SEL).length + ' seleccionados';
+  var cab = $('cab'); if (cab) { if (!cab.dataset.ok) { cab.innerHTML = '<span id="c1"></span> lugares asignados · <span id="c2"></span> seleccionados'; cab.dataset.ok = 1; } contar($('c1'), Object.keys(AS).filter(function (k) { return AS[k].inv; }).length); contar($('c2'), Object.keys(SEL).length); }
   ['asignar', 'areas', 'resumen'].forEach(function (t) { $('t-' + t).classList.toggle('oculto', t !== tabAct); });
   avatares();
   if (tabAct === 'asignar') vAsignar(); else if (tabAct === 'areas') vAreas(); else vResumen();
@@ -342,7 +351,7 @@ function vAsignar() {
   h += '<div id="gacard"></div><div id="info"></div>';
   el.innerHTML = h; el.dataset.f = 1; actualizaSel(); actualizaLista();
   $('q').oninput = function () { BUSCA = this.value; actualizaLista(); };
-  $('b-asig').onclick = function () { ocupado(this, asignar()); }; $('b-bloq').onclick = function () { ocupado(this, masivo('bloqueado')); }; $('b-lib').onclick = function () { ocupado(this, masivo('')); };
+  $('b-asig').onclick = function () { ocupado(this, asignar()); }; $('b-bloq').onclick = function () { ocupado(this, masivo('bloqueado')); }; $('b-lib').onclick = function () { var b = this, n = selArr().length; if (!n) return aviso('Elige asientos primero.', 2200); confirmar({ titulo: n === 1 ? '¿Liberar el asiento?' : '¿Liberar ' + n + ' asientos?', texto: 'Quien esté asignado quedará sin lugar.', ok: 'Liberar' }).then(function (v) { if (v) ocupado(b, masivo('')); }); };
   if (foco) infoAsiento(foco);
 }
 function infoAsiento(k) { var a = AS[k], q = SEATS[k], d = $('info'); if (!d) return; var ar = areaDe(q.s.id);
@@ -479,7 +488,7 @@ $('b-mas').onclick = function () { zoom(.8); }; $('b-menos').onclick = function 
 $('b-limpiar').onclick = function () { SEL = {}; SELSEC = null; pintar(); };
 $('b-lazo').onclick = function () { lazo = !lazo; this.classList.toggle('on', lazo); $('mapa').classList.toggle('sel', lazo); if (lazo && INSP) $('b-sel').onclick(); };
 $('b-sel').onclick = function () { INSP = !INSP; this.classList.toggle('on', INSP); $('mapa').classList.toggle('insp', INSP); if (INSP && lazo) $('b-lazo').onclick(); cierraPop(); aviso(INSP ? 'Selector: clic en un asiento para ver su perfil' : 'Modo selección de asientos', 2200); };
-window.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierraPop(); if ((e.key === 'v' || e.key === 'V') && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '') && !e.metaKey && !e.ctrlKey) $('b-sel').onclick(); });
+window.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierraPop(); });
 $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').value.replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toUpperCase(); $('l-err').classList.add('oculto'); cargar(true); };
 window.addEventListener('resize', function () { if (window.SVG) ajustar(); });
 if (K) cargar(false);
@@ -494,6 +503,10 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     for (i = 0; i < o.length; i++) { el = document.elementFromPoint(e.clientX + o[i][0], e.clientY + o[i][1]); if (el && el.dataset && el.dataset.k && ELSEAT[el.dataset.k]) return { k: el.dataset.k }; }
     el = document.elementFromPoint(e.clientX, e.clientY);
     if (el && el.dataset && el.dataset.s && SECS[el.dataset.s] && SECS[el.dataset.s].ga) return { sec: el.dataset.s };
+    for (var rr = 14; rr <= 34; rr += 10) for (i = 0; i < 8; i++) {                       // imán: el libre más cercano en 34 px
+      el = document.elementFromPoint(e.clientX + Math.cos(i * Math.PI / 4) * rr, e.clientY + Math.sin(i * Math.PI / 4) * rr);
+      if (el && el.dataset && el.dataset.k && ELSEAT[el.dataset.k] && libre(el.dataset.k)) return { k: el.dataset.k };
+    }
     return null;
   }
   function quitaHover() { if (HK && ELSEAT[HK]) { var c = ELSEAT[HK], sel = SEL[HK] ? 1 : 0; c.setAttribute('r', sel ? SR + 6 : SR); c.setAttribute('stroke', sel ? '#fff' : 'none'); c.setAttribute('stroke-width', sel ? 6 : 0); } HK = null; }
