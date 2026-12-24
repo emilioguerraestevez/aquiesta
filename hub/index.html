@@ -32,6 +32,14 @@ a.c span{display:block;color:var(--mu);font-size:13px;margin-top:5px;min-height:
 a.c i{display:inline-block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;font-style:normal;padding:3px 9px;margin-top:12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:var(--mu)}
 a.c .fl{position:absolute;right:16px;top:18px;font:700 20px Montserrat;color:rgba(255,255,255,.35);transition:.18s}a.c:hover .fl{color:var(--cl,var(--am));transform:translateX(3px)}
 .p{--cl:#6ee7b7}.o{--cl:#ffd400}.r{--cl:#ff5a5a}
+.caja2{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--am);text-align:left;padding:6px 8px}td{padding:9px 8px;border-top:1px solid rgba(255,255,255,.12);vertical-align:middle}
+td code{font:700 14px ui-monospace,Menlo,monospace;letter-spacing:.08em;background:rgba(255,255,255,.1);padding:3px 8px;border-radius:6px}
+.rl{display:inline-block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.4);margin-right:4px}
+.bt,.bs{font:800 11px Montserrat,sans-serif;letter-spacing:.06em;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;margin:2px 4px 2px 0}.bt{background:var(--am);color:#101528}.bs{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}.bs.x{border-color:#ff8a8a;color:#ff8a8a}
+.nuevo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}.nuevo input[type=text]{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 14px Montserrat}.nuevo label{font-size:13px;font-weight:700}
+.mu{margin-top:10px;font-size:13px;color:var(--am);font-weight:700}
+.off{opacity:.45}
 .pie{margin-top:40px;color:#7f89d0;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.04em}
 /* acceso */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
@@ -48,7 +56,7 @@ a.c .fl{position:absolute;right:16px;top:18px;font:700 20px Montserrat;color:rgb
   <img src="../alcaldia.png" alt="Alcaldía Cuauhtémoc">
   <div class="eb">ACCESO RESTRINGIDO</div>
   <h3>Hub del Informe</h3>
-  <p>Escribe la clave del administrador para entrar.</p>
+  <p>Escribe tu clave personal para entrar.</p>
   <input type="password" id="clave" placeholder="••••••••" autocomplete="off" autocapitalize="characters" autofocus>
   <button id="b">Entrar</button>
   <div id="e" class="err oculto">Clave incorrecta.</div>
@@ -61,7 +69,7 @@ a.c .fl{position:absolute;right:16px;top:18px;font:700 20px Montserrat;color:rgb
   <div class="eb">2º INFORME DE ACTIVIDADES · ARENA MÉXICO</div>
   <h1>Centro de <em>control</em></h1>
   <p class="sub">Todo el evento en un solo lugar: registro, invitados, prensa, asientos, gafetes y puertas.</p>
-  <div class="cuenta"><div><b id="dias">–</b>DÍAS PARA EL 16 DE ENERO</div><div><b>7</b>PANTALLAS</div></div>
+  <div class="cuenta"><div><b id="dias">–</b>DÍAS PARA EL 16 DE ENERO</div><div><b id="npan">7</b>PANTALLAS PARA TI</div><div><b id="quien" style="font-size:18px;padding-top:9px">–</b>SESIÓN</div></div>
  </div>
 
  <h2>Público</h2>
@@ -72,33 +80,84 @@ a.c .fl{position:absolute;right:16px;top:18px;font:700 20px Montserrat;color:rgb
 
  <h2>Operación</h2>
  <div class="g">
-  <a class="c o" href="../admin/"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg><b>Admin · Seater</b><span>Asientos, áreas, puertas y accesos del recinto.</span><i>CLAVE ADMIN</i><em class="fl">→</em></a>
-  <a class="c o" href="../rp/"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg><b>Relaciones Públicas</b><span>Panel de invitados, confirmaciones y envíos.</span><i>CLAVE RP</i><em class="fl">→</em></a>
-  <a class="c o" href="../acreditacion/"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/><path d="M15 2v4"/></svg><b>Acreditación de prensa</b><span>Validar solicitudes, avisar a cada medio e imprimir gafetes.</span><i>CLAVE ADMIN</i><em class="fl">→</em></a>
-  <a class="c o" href="../gafetes/"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg><b>Sistema de gafetes</b><span>Zonas, categorías, personas, gafetes y letreros de puerta.</span><i>CLAVE ADMIN</i><em class="fl">→</em></a>
-  <a class="c r" href="../puerta/"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg><b>Puerta · Escaneo</b><span>Lectura de QR en cada acceso, con la zona de la puerta.</span><i>CLAVE PUERTA</i><em class="fl">→</em></a>
+  <a data-rol="admin" class="c o" href="../admin/"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg><b>Admin · Seater</b><span>Asientos, áreas, puertas y accesos del recinto.</span><i>ADMIN</i><em class="fl">→</em></a>
+  <a data-rol="rp" class="c o" href="../rp/"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg><b>Relaciones Públicas</b><span>Panel de invitados, confirmaciones y envíos.</span><i>RELACIONES PÚBLICAS</i><em class="fl">→</em></a>
+  <a data-rol="admin" class="c o" href="../acreditacion/"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/><path d="M15 2v4"/></svg><b>Acreditación de prensa</b><span>Validar solicitudes, avisar a cada medio e imprimir gafetes.</span><i>ADMIN</i><em class="fl">→</em></a>
+  <a data-rol="admin" class="c o" href="../gafetes/"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg><b>Sistema de gafetes</b><span>Zonas, categorías, personas, gafetes y letreros de puerta.</span><i>ADMIN</i><em class="fl">→</em></a>
+  <a data-rol="puerta" class="c r" href="../puerta/"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg><b>Puerta · Escaneo</b><span>Lectura de QR en cada acceso, con la zona de la puerta.</span><i>PUERTA</i><em class="fl">→</em></a>
  </div>
- <p class="pie">Cada pantalla pide su propia clave, salvo las que ya abriste con la del administrador en esta sesión.</p>
+ <section id="usr" class="oculto">
+  <h2>Usuarios y claves</h2>
+  <p class="sub" style="margin-bottom:14px">Una clave por persona, que abre todo lo que le asignes. Las tres claves antiguas siguen funcionando.</p>
+  <div class="caja2"><table id="ut"></table>
+   <div class="nuevo"><input type="text" id="un" placeholder="Nombre de la persona" maxlength="40">
+   <label><input type="checkbox" id="r-admin"> Admin</label><label><input type="checkbox" id="r-rp" checked> RP</label><label><input type="checkbox" id="r-puerta"> Puerta</label>
+   <button class="bt" id="uadd">Crear usuario</button></div><div id="umsg" class="mu"></div></div>
+ </section>
+ <p class="pie">Tu clave abre todas las pantallas que tengas asignadas, sin volver a pedirla en esta sesión.</p>
 </main>
 
 <script src="../vip/qr.js"></script><script src="../vip/vip.js?v=3"></script>
 <script>
 var $ = function (i) { return document.getElementById(i); };
-function entrar() {
+var ME = null, USR = [];
+var RN = { admin: 'ADMIN', rp: 'RP', puerta: 'PUERTA' };
+function entrar(r, k) {
+  ME = r; var adm = r.roles.indexOf('admin') >= 0;
+  guardar('acK', adm ? k : ''); guardar('adK', adm ? k : ''); guardar('rpK', r.roles.indexOf('rp') >= 0 ? k : ''); guardar('puK', r.roles.indexOf('puerta') >= 0 ? k : '');
+  document.querySelectorAll('a.c[data-rol]').forEach(function (e) { e.classList.toggle('oculto', r.roles.indexOf(e.dataset.rol) < 0); });
+  $('usr').classList.toggle('oculto', !adm);
+  $('npan').textContent = 2 + document.querySelectorAll('a.c[data-rol]:not(.oculto)').length; $('quien').textContent = r.nombre;
   $('login').classList.add('oculto'); $('hub').classList.remove('oculto');
   var d = Math.ceil((new Date(2027, 0, 16) - new Date()) / 864e5); $('dias').textContent = d > 0 ? d : (d === 0 ? 'HOY' : '0');
+  if (adm) cargarUsr();
 }
 function pedir() { $('login').classList.remove('oculto'); $('hub').classList.add('oculto'); $('clave').value = ''; $('clave').focus(); }
+function quien(k) {
+  return api({ a: 'us_yo', k: k }).then(function (r) {
+    if (r && r.ok) return r;
+    if (r && r.e === 'no') return api({ a: 'pr_lista', k: k }).then(function (q) { return q && q.ok ? { ok: true, nombre: 'Administrador', roles: ['admin', 'rp', 'puerta'] } : { ok: false }; });
+    return { ok: false };
+  });
+}
 $('f').addEventListener('submit', function (e) {
   e.preventDefault(); var k = $('clave').value.trim(), b = $('b'); if (!k) return;
   b.disabled = true; b.textContent = 'Verificando…'; $('e').classList.add('oculto');
-  api({ a: 'pr_lista', k: k }).then(function (r) {
-    if (r && r.ok) { guardar('acK', k); entrar(); return; }
+  quien(k).then(function (r) {
+    if (r.ok) { guardar('hubK', k); entrar(r, k); return; }
     $('e').textContent = 'Clave incorrecta.'; $('e').classList.remove('oculto');
     $('f').classList.remove('sac'); void $('f').offsetWidth; $('f').classList.add('sac'); $('clave').select();
   }).catch(function () { $('e').textContent = 'Sin conexión. Intenta de nuevo.'; $('e').classList.remove('oculto'); })
     .then(function () { b.disabled = false; b.textContent = 'Entrar'; });
 });
-$('salir').onclick = function () { guardar('acK', ''); pedir(); };
-if (leer('acK')) api({ a: 'pr_lista', k: leer('acK') }).then(function (r) { if (r && r.ok) entrar(); else guardar('acK', ''); }).catch(function () {});
+$('salir').onclick = function () { ['hubK', 'acK', 'adK', 'rpK', 'puK'].forEach(function (n) { guardar(n, ''); }); pedir(); };
+if (leer('hubK')) quien(leer('hubK')).then(function (r) { if (r.ok) entrar(r, leer('hubK')); else guardar('hubK', ''); }).catch(function () {});
+
+// ---- usuarios (solo admin) ----
+function cargarUsr() { api({ a: 'us_get', k: leer('hubK') }).then(function (r) { if (r.ok) { USR = r.usuarios; pintarUsr(); } }); }
+function pintarUsr() {
+  var h = '<tr><th>PERSONA</th><th>ROLES</th><th>CLAVE</th><th></th></tr>';
+  USR.forEach(function (u, i) {
+    h += '<tr class="' + (u.off ? 'off' : '') + '"><td><b>' + esc(u.n) + '</b></td><td>' + u.r.map(function (x) { return '<span class="rl">' + RN[x] + '</span>'; }).join('') + '</td><td><code>' + esc(u.k) + '</code></td><td><button class="bs" data-c="' + i + '">Copiar</button><button class="bs" data-n="' + i + '">Nueva clave</button><button class="bs" data-o="' + i + '">' + (u.off ? 'Reactivar' : 'Desactivar') + '</button><button class="bs x" data-d="' + i + '">Borrar</button></td></tr>';
+  });
+  $('ut').innerHTML = h + (USR.length ? '' : '<tr><td colspan="4" style="color:var(--mu)">Aún no hay usuarios. Crea el primero abajo.</td></tr>');
+}
+function guardarUsr(msg) {
+  return api({ a: 'us_set', k: leer('hubK'), v: JSON.stringify(USR) }).then(function (r) {
+    if (!r.ok) { $('umsg').textContent = 'No se pudo guardar (' + (r.e || 'error') + ').'; cargarUsr(); return; }
+    USR = r.usuarios; pintarUsr(); $('umsg').textContent = msg || 'Guardado.';
+  }).catch(function () { $('umsg').textContent = 'Sin conexión.'; });
+}
+$('uadd').onclick = function () {
+  var n = $('un').value.trim(), r = ['admin', 'rp', 'puerta'].filter(function (x) { return $('r-' + x).checked; });
+  if (!n || !r.length) { $('umsg').textContent = 'Escribe el nombre y marca al menos un rol.'; return; }
+  USR.push({ n: n, r: r }); $('un').value = ''; guardarUsr('Usuario creado. Copia su clave y mándasela.');
+};
+$('ut').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.c !== undefined) { var t = USR[+d.c].k; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('umsg').textContent = 'Clave copiada.'; }).catch(function () { $('umsg').textContent = 'Clave: ' + t; }); }
+  if (d.n !== undefined) { if (confirm('¿Generar una clave nueva? La anterior deja de funcionar.')) { USR[+d.n].k = ''; guardarUsr('Clave nueva generada.'); } }
+  if (d.o !== undefined) { USR[+d.o].off = USR[+d.o].off ? 0 : 1; guardarUsr(); }
+  if (d.d !== undefined) { if (confirm('¿Borrar a ' + USR[+d.d].n + '? Su clave deja de funcionar.')) { USR.splice(+d.d, 1); guardarUsr('Usuario borrado.'); } }
+});
 </script></body></html>
