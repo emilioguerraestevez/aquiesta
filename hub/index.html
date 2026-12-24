@@ -111,7 +111,7 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
 .nuevo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:16px;border-top:1px solid var(--linea)}.nuevo input[type=text]{flex:1;min-width:200px;padding:11px 14px;border-radius:12px;border:1.5px solid transparent;background:var(--fondo);color:var(--tinta);font:500 14px var(--sf);outline:0}.nuevo input[type=text]:focus{border-color:var(--az);background:#fff}.nuevo label{font-size:13px;font-weight:600}
 .mu{margin-top:10px;font-size:13px;color:var(--ok);font-weight:600}
 .off{opacity:.45}
-</style><link rel="stylesheet" href="../vip/office.css?v=2">
+</style><link rel="stylesheet" href="../vip/office.css?v=3">
 </head><body>
 
 <section id="login">
@@ -160,7 +160,7 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
  </div></div>
 </main>
 
-<script src="../vip/qr.js"></script><script src="../vip/vip.js?v=4"></script>
+<script src="../vip/qr.js"></script><script src="../vip/vip.js?v=5"></script>
 <script>
 var $ = function (i) { return document.getElementById(i); };
 var ME = null, USR = [];
@@ -234,4 +234,4 @@ $('ut').addEventListener('click', function (e) {
 // reloj
 function reloj() { var d = new Date(); $('mbh').textContent = d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '') + '  ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false }); $('hora').textContent = d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false }); var f = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }); $('fecha').textContent = f.charAt(0).toUpperCase() + f.slice(1); }
 reloj(); setInterval(reloj, 15000);
-</script><script src="../vip/ui.js?v=1"></script></body></html>
+</script><script src="../vip/ui.js?v=2"></script></body></html>

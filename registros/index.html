@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css?v=5">
-<link rel="stylesheet" href="../vip/office.css?v=2">
+<link rel="stylesheet" href="../vip/office.css?v=3">
 <style>
 .wrap.ancho{max-width:1180px}
 .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
@@ -34,7 +34,7 @@ td.num,th.num{color:var(--mut);width:40px}
 <div class="caja2"><table><thead id="th"></thead><tbody id="tb"></tbody></table><div class="vacio oculto" id="vac">Sin resultados.</div></div>
 <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
 </main>
-<script src="../vip/vip.js?v=4"></script>
+<script src="../vip/vip.js?v=5"></script>
 <script>
 var K = leer('adK') || leer('hubK') || '', T = 'reg', DATA = {};
 var DEF = {
@@ -42,11 +42,18 @@ var DEF = {
   pr: { a: 'pr_lista', nom: 'prensa', col: [['Fecha', 'fecha'], ['Nombre', 'nombre'], ['Medio', 'medio'], ['Función', 'fun'], ['Correo', 'mail'], ['WhatsApp', 'cel'], ['Enlace', 'link'], ['Origen', 'ori'], ['Estado', 'est']] },
   inv: { a: 'panel', nom: 'invitados', col: [['Nombre', 'nombre'], ['Categoría', 'cat'], ['Cargo', 'cargo'], ['Celular', 'cel'], ['Estado', 'estado'], ['Acompañante', 'nacomp'], ['Visto', 'visto'], ['Confirmó', 'conf'], ['Entrada 1', 'ent1'], ['Entrada 2', 'ent2']] }
 };
+var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], KF = { fecha: 1, visto: 1, conf: 1, ent1: 1, ent2: 1 };
+function fecha(v) {                      // 16 ene 2027 · 11:00
+  v = String(v == null ? '' : v); var m = v.match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d:\d\d)/), n = v.match(/^(\d\d)\/(\d\d) (\d\d:\d\d)/);
+  if (m) return +m[3] + ' ' + MES[+m[2] - 1] + ' ' + m[1] + ' · ' + m[4];
+  if (n) return +n[1] + ' ' + MES[+n[2] - 1] + ' · ' + n[3];
+  return v;
+}
 function filas() { var q = $('q').value.trim().toLowerCase(), L = DATA[T] || []; if (!q) return L; return L.filter(function (r) { return Object.keys(r).some(function (k) { return String(r[k]).toLowerCase().indexOf(q) >= 0; }); }); }
 function pintar() {
   var d = DEF[T], L = filas();
   $('th').innerHTML = '<tr><th class="num">#</th>' + d.col.map(function (c) { return '<th>' + esc(c[0]) + '</th>'; }).join('') + '</tr>';
-  $('tb').innerHTML = L.map(function (r, i) { return '<tr><td class="num">' + (i + 1) + '</td>' + d.col.map(function (c) { return '<td>' + esc(r[c[1]] == null ? '' : r[c[1]]) + '</td>'; }).join('') + '</tr>'; }).join('');
+  $('tb').innerHTML = L.map(function (r, i) { return '<tr><td class="num">' + (i + 1) + '</td>' + d.col.map(function (c) { return '<td>' + esc(KF[c[1]] ? fecha(r[c[1]]) : (r[c[1]] == null ? '' : r[c[1]])) + '</td>'; }).join('') + '</tr>'; }).join('');
   $('vac').classList.toggle('oculto', L.length > 0);
   $('n').textContent = L.length + (L.length === (DATA[T] || []).length ? (L.length === 1 ? ' registro' : ' registros') : ' de ' + DATA[T].length);
 }
@@ -69,4 +76,4 @@ $('xl').addEventListener('click', function () {
 });
 if (!K) location.href = '../hub/'; else { $('app').classList.remove('oculto'); cargar(); setInterval(function () { if (document.activeElement.id !== 'q') cargar(); }, 60000); }
 </script>
-<script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=1"></script></body></html>
+<script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=2"></script></body></html>

@@ -6,13 +6,19 @@ function barra(on) {
   if (!b) { b = document.createElement('div'); b.id = 'bfina'; b.innerHTML = '<i></i>'; (document.body || document.documentElement).appendChild(b); }
   barra.n = Math.max(0, (barra.n || 0) + (on ? 1 : -1)); b.className = barra.n ? 'on' : '';
 }
+function sinRed(on) {
+  var b = document.getElementById('sinred');
+  if (!on) { if (b) b.className = ''; return; }
+  if (!b) { b = document.createElement('div'); b.id = 'sinred'; b.innerHTML = 'No se pudo conectar. <button>Reintentar</button>'; b.querySelector('button').onclick = function () { location.reload(); }; (document.body || document.documentElement).appendChild(b); }
+  b.className = 'on';
+}
 function api(p, intento) {
   var q = Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
   var escribe = OFICINA && !LEE.test(p.a || ''), n = intento || 0;
   if (escribe && !n) barra(true);
-  return fetch(EXEC + '?' + q, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) { if (escribe && !n) barra(false); return r; }, function (e) {
-    if (OFICINA && n < 2) return new Promise(function (ok) { setTimeout(ok, 500 * (n + 1)); }).then(function () { return api(p, n + 1).then(function (r) { if (escribe && !n) barra(false); return r; }); });
-    if (escribe && !n) barra(false); throw e;
+  return fetch(EXEC + '?' + q, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) { if (escribe && !n) barra(false); if (OFICINA) sinRed(false); return r; }, function (e) {
+    if (OFICINA && n < 2) return new Promise(function (ok) { setTimeout(ok, 500 * (n + 1)); }).then(function () { return api(p, n + 1).then(function (r) { if (escribe && !n) barra(false); return r; }, function (e2) { if (escribe && !n) barra(false); throw e2; }); });
+    if (OFICINA && n >= 2) sinRed(true); throw e;
   });
 }
 // Botón ocupado: tres puntos que saltan en lugar del texto; el botón no cambia de ancho.

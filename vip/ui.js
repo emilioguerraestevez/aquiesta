@@ -16,6 +16,15 @@
       document.addEventListener('keydown', tecla, true); document.body.appendChild(f); f.querySelector('[data-r="0"]').focus();
     });
   };
+  /* Progreso de acción larga con Cancelar: p = progreso('Generando gafetes', total, alCancelar); p.set(n); p.cierra() */
+  window.progreso = function (titulo, total, alCancelar) {
+    var f = document.createElement('div'); f.className = 'dlg-f';
+    f.innerHTML = '<div class="dlg" role="alertdialog" aria-modal="true"><b></b><div class="pgb"><i></i></div><span class="pgt"></span><div style="margin-top:14px"><button class="btn peq sec">Cancelar</button></div></div>';
+    f.querySelector('b').textContent = titulo; var barra = f.querySelector('.pgb i'), tx = f.querySelector('.pgt');
+    f.querySelector('button').onclick = function () { if (alCancelar) alCancelar(); };
+    document.body.appendChild(f); f.querySelector('button').focus();
+    return { set: function (n) { barra.style.width = Math.round(n / total * 100) + '%'; tx.textContent = n + ' de ' + total + ' · ' + Math.round(n / total * 100) + ' %'; }, cierra: function () { f.classList.add('sale'); setTimeout(function () { f.remove(); }, 160); } };
+  };
   /* Tooltips de vidrio: cualquier [title] pasa a verse como etiqueta de vidrio (solo texto, sin atajos). */
   var tt = document.createElement('div'); tt.id = 'tt'; document.body.appendChild(tt); var tm = 0, cur = null;
   function oculta() { clearTimeout(tm); tt.classList.remove('on'); cur = null; }

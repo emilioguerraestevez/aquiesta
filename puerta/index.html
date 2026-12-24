@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css?v=4">
-<link rel="stylesheet" href="../vip/office.css?v=2">
+<link rel="stylesheet" href="../vip/office.css?v=3">
 <style>
 #res:not(.oculto){position:fixed;inset:0;z-index:2147483640;margin:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;background:#ff3b30;color:#fff;animation:fundido .12s ease-out;cursor:pointer}
 #res.valido:not(.oculto){background:#34c759}#res.usado:not(.oculto),#res.desvio:not(.oculto),#res.invalido:not(.oculto),#res.cancelado:not(.oculto),#res.zona:not(.oculto),#res.error:not(.oculto){background:#ff3b30;color:#fff}
@@ -34,7 +34,7 @@
 <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
 </main>
 <canvas id="cv" class="oculto"></canvas>
-<script src="../vip/jsqr.js"></script><script src="../vip/vip.js?v=4"></script>
+<script src="../vip/jsqr.js"></script><script src="../vip/vip.js?v=5"></script>
 <script>
 var K = leer('puK'), PTA = leer('puPta'), ZON = leer('puZon'), ULT = '', ULT_T = 0, STREAM = null, OCUPADO = false;
 function mostrar(r) {
@@ -87,4 +87,4 @@ $('f-login').onsubmit = function (ev) {
 };
 $('f-man').onsubmit = function (ev) { ev.preventDefault(); var c = $('man').value.trim().toUpperCase(); if (!c) return; $('res').classList.remove('oculto'); verificar(c); $('man').value = ''; };
 if (K) entrar();
-</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=1"></script></body></html>
+</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=2"></script></body></html>

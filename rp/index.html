@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css?v=4">
-<link rel="stylesheet" href="../vip/office.css?v=2">
+<link rel="stylesheet" href="../vip/office.css?v=3">
 </head><body>
 <main class="wrap ancho">
 <img class="logo" src="../alcaldia.png" alt="Alcaldía Cuauhtémoc">
@@ -33,7 +33,7 @@
 </section>
 <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
 </main>
-<script src="../vip/vip.js?v=4"></script>
+<script src="../vip/vip.js?v=5"></script>
 <script>
 var K = leer('rpK'), D = [], FILTRO = 'todos', SEDE = '';
 var PLANT = 'Estimado(a) {nombre}:\n\nLa alcaldesa Alessandra Rojo de la Vega tiene el honor de invitarle a su 2º Informe de Actividades, el sábado 16 de enero de 2027{sede}.\n\nPara confirmar su asistencia y recibir su acceso personal (incluye un acompañante), ingrese a su enlace:\n{enlace}\n\nAgradecemos de antemano su respuesta.\nComisión de Relaciones Públicas · Alcaldía Cuauhtémoc';
@@ -92,4 +92,4 @@ $('buscar').oninput = $('cat').onchange = pintar; $('plantilla').addEventListene
 $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').value.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '').toUpperCase(); $('l-err').classList.add('oculto'); cargar(true); };
 if (K) cargar(false);
 setInterval(function () { if (K && !$('panel').classList.contains('oculto') && document.activeElement.id !== 'plantilla') cargar(false); }, 60000);
-</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=1"></script></body></html>
+</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=2"></script></body></html>

@@ -49,7 +49,7 @@ input[type=color]{width:44px;height:32px;border:0;border-radius:8px;padding:2px;
 #tabs{overflow-x:auto;max-width:100%;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}#tabs button{white-space:nowrap;flex:0 0 auto}#app,.tpn{min-width:0;max-width:100%}
 #gal{max-width:100%;overflow-x:auto}#gal .it{max-width:none}@media(max-width:480px){#gal{zoom:.88}}
 </style>
-<link rel="stylesheet" href="../vip/office.css?v=2">
+<link rel="stylesheet" href="../vip/office.css?v=3">
 </head><body>
 <div class="w">
  <img src="../alcaldia.png" alt="Alcaldía Cuauhtémoc" style="height:54px;filter:brightness(0) opacity(.34);display:block;margin-bottom:20px">
@@ -114,7 +114,7 @@ input[type=color]{width:44px;height:32px;border:0;border-radius:8px;padding:2px;
 </div>
 <div class="w" style="padding-top:0"><p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p></div>
 <div id="hoja"></div><div id="letreros"></div>
-<script src="../vip/qr.js"></script><script src="../vip/vip.js?v=4"></script><script src="../vip/gafete.js"></script>
+<script src="../vip/qr.js"></script><script src="../vip/vip.js?v=5"></script><script src="../vip/gafete.js"></script>
 <script>
 var K = leer('acK'), CFG = null, GENTE = [], FILTRO = '', PMAIL = {};
 var COLORES = ['#101528', '#0b7a55', '#fe0000', '#7a1230', '#0017bf', '#b45309', '#6d28d9', '#0e7490'];
@@ -215,9 +215,16 @@ document.getElementById('chips').addEventListener('click', function (e) { var b 
 function imprimirGafetes(items) {
   items = items.filter(function (x) { return x.estado === 'confirmó' && x.qr; });
   if (!items.length) { alert('No hay gafetes activos para imprimir.'); return; }
-  var h = document.getElementById('hoja'); h.innerHTML = ''; items.forEach(function (x) { h.appendChild(gafete(persona(x), x.k)); });
-  document.body.className = 'pr-g'; window.onafterprint = function () { document.body.className = ''; h.innerHTML = ''; window.onafterprint = null; };
-  setTimeout(function () { window.print(); }, 250);
+  var h = document.getElementById('hoja'); h.innerHTML = ''; var i = 0, cancelado = false, p = items.length > 20 ? progreso('Generando gafetes', items.length, function () { cancelado = true; }) : null;
+  (function lote() {
+    if (cancelado) { h.innerHTML = ''; if (p) p.cierra(); return; }
+    for (var fin = Math.min(i + 20, items.length); i < fin; i++) h.appendChild(gafete(persona(items[i]), items[i].k));
+    if (p) p.set(i);
+    if (i < items.length) return setTimeout(lote, 0);
+    if (p) p.cierra();
+    document.body.className = 'pr-g'; window.onafterprint = function () { document.body.className = ''; h.innerHTML = ''; window.onafterprint = null; };
+    setTimeout(function () { window.print(); }, 250);
+  })();
 }
 document.getElementById('imp-vista').onclick = function () { imprimirGafetes(vista()); };
 document.getElementById('lista').addEventListener('click', function (e) {
@@ -258,4 +265,4 @@ document.getElementById('imp-let').onclick = function () {
 
 function dibujar() { tabla(); previa(); llenarCats(); listaDibujar(); letreros(); }
 if (K) cargar().then(function () { document.getElementById('login').classList.add('oculto'); document.getElementById('app').classList.remove('oculto'); }).catch(function () {});
-</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=1"></script></body></html>
+</script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=2"></script></body></html>
