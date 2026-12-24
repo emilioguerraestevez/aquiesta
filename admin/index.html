@@ -18,7 +18,7 @@ body{overflow-x:hidden}
 .tools{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
 .tools button{border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--tinta);font:600 12px Montserrat,sans-serif;padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .tools button.on{background:var(--azul);color:#fff}
-.leyenda{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--tinta);border-radius:14px;padding:8px 10px;font-size:11px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
+.leyenda{position:absolute;left:72px;bottom:16px;background:rgba(255,255,255,.94);color:var(--tinta);border-radius:14px;padding:8px 10px;font-size:11px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
 .pwr{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:6px;opacity:.4;pointer-events:none}.pwr span{font:600 8px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase}.pwr img{height:10px;width:auto}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .tip{position:absolute;pointer-events:none;background:#fff;color:#101528;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;z-index:3;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
@@ -380,4 +380,4 @@ $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').valu
 window.addEventListener('resize', function () { if (window.SVG) ajustar(); });
 if (K) cargar(false);
 setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) cargar(false); }, 45000);
-</script></body></html>
+</script><script src="../vip/dock.js?v=1"></script></body></html>
