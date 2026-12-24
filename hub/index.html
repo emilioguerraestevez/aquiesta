@@ -3,39 +3,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Hub · 2º Informe de Actividades</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#060b5c;color:#fff;font:500 15px/1.5 Montserrat,Arial,sans-serif;min-height:100vh}
-.w{max-width:1020px;margin:0 auto;padding:36px 20px 60px}
-.logo{height:54px}h1{font:900 34px/1.1 Montserrat,sans-serif;margin:18px 0 4px;font-style:italic}
-.sub{color:#b9c0ee;margin:0 0 8px}
-h2{font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#ffd400;margin:34px 0 12px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-a.c{display:block;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.28);padding:16px 18px;background:rgba(255,255,255,.05);transition:.15s}
-a.c:hover{background:rgba(255,255,255,.14);border-color:#ffd400;transform:translateY(-2px)}
-a.c b{display:block;font:800 17px Montserrat,sans-serif}a.c span{display:block;color:#b9c0ee;font-size:13px;margin-top:3px}
-a.c i{display:inline-block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;font-style:normal;padding:2px 8px;margin-top:9px;border:1px solid currentColor}
-.pub i{color:#6ee7b7}.cl i{color:#ffd400}
-.pie{margin-top:34px;color:#8c95d6;font-size:12px}
-</style></head><body><div class="w">
-<img class="logo" src="../alcaldia.png" alt="Alcaldía Cuauhtémoc">
-<h1>Hub del Informe</h1>
-<p class="sub">2º Informe de Actividades · Arena México · sábado 16 de enero de 2027 · aquiesta.online</p>
+*{box-sizing:border-box}
+:root{--az:#0017bf;--nv:#060b5c;--am:#ffd400;--mu:#aab3ec}
+body{margin:0;min-height:100vh;color:#fff;font:500 15px/1.5 Montserrat,Arial,sans-serif;background:radial-gradient(1200px 600px at 85% -10%,#1b2fe0 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0a1a9a 0,transparent 55%),#060b5c;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;mask-image:linear-gradient(#000,transparent 85%)}
+.w{position:relative;max-width:1080px;margin:0 auto;padding:40px 22px 70px}
+.oculto{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{height:52px}
+.salir{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;padding:8px 14px;cursor:pointer;border-radius:999px}.salir:hover{border-color:var(--am);color:var(--am)}
+.hero{margin:44px 0 6px}
+.eb{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.22em;color:var(--am)}
+h1{font:900 clamp(38px,7vw,68px)/.98 Montserrat,sans-serif;font-style:italic;margin:12px 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--am)}
+.sub{color:var(--mu);max-width:560px;margin:0}
+.cuenta{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.cuenta div{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mu)}.cuenta b{display:block;font:900 30px Montserrat,sans-serif;color:#fff;letter-spacing:0;margin-bottom:2px}
+h2{display:flex;align-items:center;gap:12px;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--am);margin:42px 0 14px}h2:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.18)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+a.c{position:relative;display:block;text-decoration:none;color:#fff;padding:20px 20px 18px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.2);border-radius:14px;transition:.18s;overflow:hidden}
+a.c:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cl,var(--am))}
+a.c:hover{transform:translateY(-3px);border-color:var(--cl,var(--am));background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));box-shadow:0 14px 34px rgba(0,0,0,.35)}
+a.c svg{width:30px;height:30px;stroke:var(--cl,var(--am));fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+a.c b{display:block;font:800 18px/1.2 Montserrat,sans-serif}
+a.c span{display:block;color:var(--mu);font-size:13px;margin-top:5px;min-height:38px}
+a.c i{display:inline-block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;font-style:normal;padding:3px 9px;margin-top:12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:var(--mu)}
+a.c .fl{position:absolute;right:16px;top:18px;font:700 20px Montserrat;color:rgba(255,255,255,.35);transition:.18s}a.c:hover .fl{color:var(--cl,var(--am));transform:translateX(3px)}
+.p{--cl:#6ee7b7}.o{--cl:#ffd400}.r{--cl:#ff5a5a}
+.pie{margin-top:40px;color:#7f89d0;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+/* acceso */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.caja{width:100%;max-width:420px;background:rgba(6,11,92,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:34px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.caja img{height:58px}.caja .eb{margin-top:22px}.caja h3{font:900 28px/1.1 Montserrat,sans-serif;font-style:italic;margin:8px 0 6px}.caja p{color:var(--mu);margin:0 0 20px;font-size:13px}
+.caja input{width:100%;font:700 20px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-align:center;text-transform:uppercase;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;outline:0}.caja input:focus{border-color:var(--am)}
+.caja button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:999px;background:var(--am);color:#101528;font:900 14px Montserrat,sans-serif;letter-spacing:.08em;cursor:pointer}.caja button:disabled{opacity:.6;cursor:wait}
+.err{color:#ff8a8a;font-weight:700;margin-top:12px;font-size:13px}
+@keyframes sac{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.sac{animation:sac .35s}
+</style></head><body>
 
-<h2>Público</h2>
-<div class="g">
-<a class="c pub" href="../"><b>Registro de invitados</b><span>Formulario público de registro al informe.</span><i>SIN CLAVE</i></a>
-<a class="c pub" href="../prensa/?o=comsoc"><b>Registro de prensa</b><span>Solicitud de acreditación (enlace de Comunicación Social).</span><i>SIN CLAVE</i></a>
-</div>
+<section id="login">
+ <form class="caja" id="f">
+  <img src="../alcaldia.png" alt="Alcaldía Cuauhtémoc">
+  <div class="eb">ACCESO RESTRINGIDO</div>
+  <h3>Hub del Informe</h3>
+  <p>Escribe la clave del administrador para entrar.</p>
+  <input type="password" id="clave" placeholder="••••••••" autocomplete="off" autocapitalize="characters" autofocus>
+  <button id="b">Entrar</button>
+  <div id="e" class="err oculto">Clave incorrecta.</div>
+ </form>
+</section>
 
-<h2>Operación</h2>
-<div class="g">
-<a class="c cl" href="../admin/"><b>Admin · Seater</b><span>Asientos, áreas, puertas y accesos del recinto.</span><i>CLAVE ADMIN</i></a>
-<a class="c cl" href="../rp/"><b>Relaciones Públicas</b><span>Panel de invitados, confirmaciones y envíos.</span><i>CLAVE RP</i></a>
-<a class="c cl" href="../acreditacion/"><b>Acreditación de prensa</b><span>Validar solicitudes, avisar e imprimir gafetes de prensa.</span><i>CLAVE ADMIN</i></a>
-<a class="c cl" href="../gafetes/"><b>Sistema de gafetes</b><span>Zonas, categorías, personas, gafetes y letreros de puerta.</span><i>CLAVE ADMIN</i></a>
-<a class="c cl" href="../puerta/"><b>Puerta · Escaneo</b><span>Lectura de QR en cada acceso, con la zona de la puerta.</span><i>CLAVE PUERTA</i></a>
-</div>
+<main id="hub" class="w oculto">
+ <div class="top"><img class="logo" src="../alcaldia.png" alt="Alcaldía Cuauhtémoc"><button class="salir" id="salir">CERRAR SESIÓN</button></div>
+ <div class="hero">
+  <div class="eb">2º INFORME DE ACTIVIDADES · ARENA MÉXICO</div>
+  <h1>Centro de <em>control</em></h1>
+  <p class="sub">Todo el evento en un solo lugar: registro, invitados, prensa, asientos, gafetes y puertas.</p>
+  <div class="cuenta"><div><b id="dias">–</b>DÍAS PARA EL 16 DE ENERO</div><div><b>7</b>PANTALLAS</div></div>
+ </div>
 
-<p class="pie">Las claves no se guardan en esta página. La invitación personal (<code>/invitado/</code>) llega a cada invitado con su propio enlace.</p>
-</div></body></html>
+ <h2>Público</h2>
+ <div class="g">
+  <a class="c p" href="../"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10h8M8 14h5"/></svg><b>Registro de invitados</b><span>Formulario público de registro al informe.</span><i>SIN CLAVE</i><em class="fl">→</em></a>
+  <a class="c p" href="../prensa/?o=comsoc"><svg viewBox="0 0 24 24"><path d="M5 4h11v16H5zM16 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg><b>Registro de prensa</b><span>Solicitud de acreditación. Es el enlace de Comunicación Social.</span><i>SIN CLAVE</i><em class="fl">→</em></a>
+ </div>
+
+ <h2>Operación</h2>
+ <div class="g">
+  <a class="c o" href="../admin/"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg><b>Admin · Seater</b><span>Asientos, áreas, puertas y accesos del recinto.</span><i>CLAVE ADMIN</i><em class="fl">→</em></a>
+  <a class="c o" href="../rp/"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg><b>Relaciones Públicas</b><span>Panel de invitados, confirmaciones y envíos.</span><i>CLAVE RP</i><em class="fl">→</em></a>
+  <a class="c o" href="../acreditacion/"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/><path d="M15 2v4"/></svg><b>Acreditación de prensa</b><span>Validar solicitudes, avisar a cada medio e imprimir gafetes.</span><i>CLAVE ADMIN</i><em class="fl">→</em></a>
+  <a class="c o" href="../gafetes/"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg><b>Sistema de gafetes</b><span>Zonas, categorías, personas, gafetes y letreros de puerta.</span><i>CLAVE ADMIN</i><em class="fl">→</em></a>
+  <a class="c r" href="../puerta/"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg><b>Puerta · Escaneo</b><span>Lectura de QR en cada acceso, con la zona de la puerta.</span><i>CLAVE PUERTA</i><em class="fl">→</em></a>
+ </div>
+ <p class="pie">Cada pantalla pide su propia clave, salvo las que ya abriste con la del administrador en esta sesión.</p>
+</main>
+
+<script src="../vip/qr.js"></script><script src="../vip/vip.js?v=3"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); };
+function entrar() {
+  $('login').classList.add('oculto'); $('hub').classList.remove('oculto');
+  var d = Math.ceil((new Date(2027, 0, 16) - new Date()) / 864e5); $('dias').textContent = d > 0 ? d : (d === 0 ? 'HOY' : '0');
+}
+function pedir() { $('login').classList.remove('oculto'); $('hub').classList.add('oculto'); $('clave').value = ''; $('clave').focus(); }
+$('f').addEventListener('submit', function (e) {
+  e.preventDefault(); var k = $('clave').value.trim(), b = $('b'); if (!k) return;
+  b.disabled = true; b.textContent = 'Verificando…'; $('e').classList.add('oculto');
+  api({ a: 'pr_lista', k: k }).then(function (r) {
+    if (r && r.ok) { guardar('acK', k); entrar(); return; }
+    $('e').textContent = 'Clave incorrecta.'; $('e').classList.remove('oculto');
+    $('f').classList.remove('sac'); void $('f').offsetWidth; $('f').classList.add('sac'); $('clave').select();
+  }).catch(function () { $('e').textContent = 'Sin conexión. Intenta de nuevo.'; $('e').classList.remove('oculto'); })
+    .then(function () { b.disabled = false; b.textContent = 'Entrar'; });
+});
+$('salir').onclick = function () { guardar('acK', ''); pedir(); };
+if (leer('acK')) api({ a: 'pr_lista', k: leer('acK') }).then(function (r) { if (r && r.ok) entrar(); else guardar('acK', ''); }).catch(function () {});
+</script></body></html>
