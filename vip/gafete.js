@@ -14,9 +14,9 @@ function gafete(x, cat) {
   d.className = 'gf'; d.style.setProperty('--c', c.color);
   for (var i = 1; i <= 8; i++) z += '<i' + (c.zonas.indexOf(i) >= 0 ? ' class="on"' : '') + '>' + i + '</i>';
   d.innerHTML = '<div class="top"><img src="../alcaldia.png" alt=""><div class="tt">2º INFORME DE ACTIVIDADES<br>16 ENERO 2027 · ARENA MÉXICO</div><div class="no"></div></div><div class="pr"></div><div class="rj"></div>' +
-    '<div class="id"><div class="nm"></div><div class="md"></div><div class="em"></div></div><div class="qw"><canvas></canvas><div class="cd"></div></div>' +
+    '<div class="id"><div class="nm"></div><div class="md"></div><div class="fn"></div><div class="em"></div></div><div class="qw"><canvas></canvas><div class="cd"></div></div>' +
     '<div class="zn">' + z + '</div><div class="pie">PERSONAL E INTRANSFERIBLE · USO ÚNICO EN ACCESO</div>';
   var pr = d.querySelector('.pr'); pr.textContent = c.nombre; pr.style.fontSize = (c.nombre.length <= 7 ? 1.7 : c.nombre.length <= 8 ? 1.5 : 1.2) + 'cm';
-  d.querySelector('.no').textContent = x.id || ''; d.querySelector('.nm').textContent = x.nombre || ''; d.querySelector('.md').textContent = x.medio || ''; d.querySelector('.em').textContent = x.mail || ''; d.querySelector('.cd').textContent = x.qr || '';
+  d.querySelector('.no').textContent = x.id || ''; d.querySelector('.nm').textContent = x.nombre || ''; d.querySelector('.md').textContent = x.medio || ''; var fn = d.querySelector('.fn'); if (x.fun) fn.textContent = x.fun; else fn.style.display = 'none'; d.querySelector('.em').textContent = x.mail || ''; d.querySelector('.cd').textContent = x.qr || '';
   dibujarQR(d.querySelector('canvas'), x.qr || 'AQ-0000000000', 600); return d;
 }

@@ -9,6 +9,7 @@
 .gf .id{padding:.26cm .4cm 0}
 .gf .nm{font:900 .62cm/1.1 Montserrat,Arial,sans-serif;text-transform:uppercase}
 .gf .md{font:800 .42cm/1.2 Montserrat,Arial,sans-serif;color:#0017bf;margin-top:.08cm}
+.gf .fn{display:inline-block;margin-top:.12cm;padding:.1cm .35cm;border:.03cm solid #101528;font:800 .3cm/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#101528}
 .gf .em{font:600 .32cm/1.2 Montserrat,Arial,sans-serif;color:#4a5468;margin-top:.04cm;word-break:break-all;min-height:.38cm}
 .gf .qw{margin:.14cm 0 0}.gf canvas{width:3.45cm;height:3.45cm;image-rendering:pixelated;padding:.08cm;border:.03cm solid #101528}
 .gf .cd{font:700 .3cm ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:.06cm}
