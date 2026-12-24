@@ -40,6 +40,13 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 4px
 .ok2{color:var(--ok);font-weight:600}.mal{color:var(--rojo);font-weight:600}
 #estado{position:fixed;right:14px;bottom:14px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;z-index:9;display:none}
 @media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#side{border-left:0}}
+#lst .it{position:relative;padding-left:32px;user-select:none;-webkit-user-select:none}
+.grip{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#b0b0b5;font:600 14px/1 var(--sf);letter-spacing:-2px;cursor:grab;touch-action:none;padding:8px 4px}
+.lst .it{cursor:grab}.lst{max-height:260px}
+body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.fantasma{position:fixed;z-index:2147483000;pointer-events:none;background:#fff;color:var(--tinta);border-radius:12px;padding:10px 14px;font:600 13px var(--sf);box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translate(14px,14px)}
+.fantasma small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.fantasma.ok{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 2px #34c759}.fantasma.no{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 2px #ff3b30}
 </style></head><body>
 <div class="top"><img src="../alcaldia.png" alt=""><h1><span class="cb">[</span> Admin de asientos <span class="cb">]</span></h1><span class="mut" id="cab"></span></div>
 
@@ -268,7 +275,7 @@ function sinLugar(i) { var t = { inv: 0, acomp: 0 }; Object.keys(AS).forEach(fun
 function actualizaLista() {
   var q = norm(BUSCA), L = INVL.filter(function (x) { return !q || norm(x.nombre + ' ' + x.cargo + ' ' + x.id).indexOf(q) >= 0; }).slice(0, 60);
   $('lst').innerHTML = L.map(function (x) { var t = sinLugar(x);
-    return '<div class="it' + (ELEG === x.id ? ' on' : '') + '" data-i="' + esc(x.id) + '"><b>' + esc(x.nombre) + '</b> ' + (t.inv ? '<span class="pill v">Lugar</span>' : '<span class="pill a">Sin lugar</span>') + (x.acomp ? (t.acomp ? '<span class="pill v">Acomp.</span>' : '<span class="pill a">Acomp. sin lugar</span>') : '') + '<small>' + esc(x.cargo || x.cat) + ' · ' + esc(x.estado || 'pendiente') + '</small></div>'; }).join('') || '<div class="it mut">Sin resultados</div>';
+    return '<div class="it' + (ELEG === x.id ? ' on' : '') + '" data-i="' + esc(x.id) + '"><span class="grip" title="Arrastra al mapa">⋮⋮</span><b>' + esc(x.nombre) + '</b> ' + (t.inv ? '<span class="pill v">Lugar</span>' : '<span class="pill a">Sin lugar</span>') + (x.acomp ? (t.acomp ? '<span class="pill v">Acomp.</span>' : '<span class="pill a">Acomp. sin lugar</span>') : '') + '<small>' + esc(x.cargo || x.cat) + ' · ' + esc(x.estado || 'pendiente') + '</small></div>'; }).join('') || '<div class="it mut">Sin resultados</div>';
   var its = $('lst').querySelectorAll('.it[data-i]'); for (var i = 0; i < its.length; i++) its[i].onclick = function () { ELEG = this.dataset.i; ELEG_P = 'inv'; actualizaLista(); eleg(); };
   eleg();
 }
@@ -381,4 +388,71 @@ $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').valu
 window.addEventListener('resize', function () { if (window.SVG) ajustar(); });
 if (K) cargar(false);
 setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) cargar(false); }, 45000);
+
+/* ---------- arrastrar un invitado y soltarlo en un asiento ---------- */
+(function () {
+  var D = null, G = null, HK = null;
+  function libre(k) { var a = AS[k]; return !a || (!a.inv && a.est !== 'bloqueado'); }
+  function quien(e) {
+    var o = [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7]], i, el;
+    for (i = 0; i < o.length; i++) { el = document.elementFromPoint(e.clientX + o[i][0], e.clientY + o[i][1]); if (el && el.dataset && el.dataset.k && ELSEAT[el.dataset.k]) return { k: el.dataset.k }; }
+    el = document.elementFromPoint(e.clientX, e.clientY);
+    if (el && el.dataset && el.dataset.s && SECS[el.dataset.s] && SECS[el.dataset.s].ga) return { sec: el.dataset.s };
+    return null;
+  }
+  function quitaHover() { if (HK && ELSEAT[HK]) { var c = ELSEAT[HK], sel = SEL[HK] ? 1 : 0; c.setAttribute('r', sel ? SR + 6 : SR); c.setAttribute('stroke', sel ? '#fff' : 'none'); c.setAttribute('stroke-width', sel ? 6 : 0); } HK = null; }
+  function hover(t) {
+    var k = t && t.k; if (k === HK) return; quitaHover(); if (!k) return; HK = k;
+    var c = ELSEAT[k], f = libre(k); c.setAttribute('r', SR + 9); c.setAttribute('stroke', f ? '#34c759' : '#ff3b30'); c.setAttribute('stroke-width', 8);
+  }
+  function inicio() {
+    var x = INV[D.id]; if (!x) { D = null; return; }
+    D.on = true; ELEG = D.id; ELEG_P = ELEG_P || 'inv'; actualizaLista();
+    G = document.createElement('div'); G.className = 'fantasma'; G.innerHTML = esc(x.nombre) + '<small>Suéltalo sobre un asiento libre</small>'; document.body.appendChild(G);
+    document.body.classList.add('arr');
+  }
+  function mueve(e) {
+    if (!D) return;
+    if (!D.on) { if (Math.hypot(e.clientX - D.x, e.clientY - D.y) < 6) return; inicio(); if (!D) return; }
+    e.preventDefault(); G.style.left = e.clientX + 'px'; G.style.top = e.clientY + 'px';
+    var t = quien(e); hover(t);
+    G.className = 'fantasma' + (t ? (t.sec || libre(t.k) ? ' ok' : ' no') : '');
+  }
+  function fin(e, cancela) {
+    if (!D) return; var en = D.on; D.on = false;
+    if (en) { quitaHover(); if (G) G.remove(); G = null; document.body.classList.remove('arr'); window._arr = Date.now(); if (!cancela) suelta(quien(e)); }
+    D = null;
+  }
+  function suelta(t) {
+    var x = INV[ELEG]; if (!x) return;
+    if (!t) return aviso('No se asignó. Suéltalo sobre un asiento del mapa.', 3000);
+    var per = $('per') && $('per').value ? $('per').value : 'inv', its = [];
+    if (t.sec) {
+      if (per === 'inv' || per === 'ambos') its.push({ k: t.sec + '|*|' + x.id + '-i', inv: x.id, per: 'inv', est: 'zona' });
+      if (per === 'acomp' || per === 'ambos') its.push({ k: t.sec + '|*|' + x.id + '-a', inv: x.id, per: 'acomp', est: 'zona' });
+      return guardarAsientos(its).then(function (r) { if (r.ok) { aviso(x.nombre + ' quedó en ' + SECS[t.sec].n); pintar(); } });
+    }
+    var k = t.k, a = AS[k], q = SEATS[k];
+    if (a && a.est === 'bloqueado') return aviso('Ese asiento está bloqueado. Libéralo primero.', 3500);
+    if (a && a.inv && !(a.inv === x.id)) return aviso('Ese asiento ya es de ' + ((INV[a.inv] || {}).nombre || 'otra persona') + '. Libéralo primero.', 3800);
+    its.push({ k: k, inv: x.id, per: per === 'acomp' ? 'acomp' : 'inv', est: 'asignado' });
+    if (per === 'ambos') {
+      var n = parseInt(q.n, 10), vec = null, c, kk;
+      if (!isNaN(n)) [n + 1, n - 1].forEach(function (m) { kk = skey(q.s.id, q.f, String(m)); if (!vec && SEATS[kk] && libre(kk)) vec = kk; });
+      if (!vec) return aviso('No hay un asiento libre junto a ese para el acompañante.', 4000);
+      its.push({ k: vec, inv: x.id, per: 'acomp', est: 'asignado' });
+    }
+    guardarAsientos(its).then(function (r) { if (r.ok) { aviso(x.nombre + ' quedó en ' + lugarTxt(k)); pintar(); } });
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var it = e.target.closest && e.target.closest('#lst .it[data-i]'); if (!it || (e.button && e.button > 0)) return;
+    var grip = e.target.closest('.grip'); if (e.pointerType === 'touch' && !grip) return;
+    D = { id: it.dataset.i, x: e.clientX, y: e.clientY, on: false };
+  });
+  window.addEventListener('pointermove', mueve, { passive: false });
+  window.addEventListener('pointerup', function (e) { if (D && D.on) e.stopPropagation(); fin(e, false); }, true);
+  window.addEventListener('pointercancel', function (e) { fin(e, true); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && D) fin(e, true); });
+  window.addEventListener('click', function (e) { if (window._arr && Date.now() - window._arr < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
 </script><script src="../vip/dock.js?v=1"></script></body></html>
