@@ -76,6 +76,13 @@ button{font-family:inherit}
 @media(min-width:960px){.reloj .t2{font-size:15px;margin-top:6px}.wd{grid-template-columns:minmax(0,420px);justify-content:end}}
 .pant,.mb,.dk{position:relative;z-index:1}.mb,.dk{position:fixed}
 .reloj .h{font-weight:200}.w1 .n{font-weight:200}
+.w1.cd{text-align:right;align-items:flex-end}
+.cdn{display:flex;gap:18px;justify-content:flex-end;margin:6px 0}
+.cdn div{display:flex;flex-direction:column;align-items:flex-end}
+.cdn b{font:200 44px/1 Montserrat,sans-serif;letter-spacing:-.04em;color:var(--az);font-variant-numeric:tabular-nums}
+.cdn i{font:500 11px Montserrat,sans-serif;font-style:normal;color:var(--mut);margin-top:4px}
+.w1.cd small{align-self:flex-end}
+@media(min-width:960px){.w1.cd{min-height:176px}.cdn{gap:28px}.cdn b{font-size:64px}.cdn i{font-size:12.5px}}
 /* hoja (usuarios) */
 #hojaU{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fa .2s}
 @keyframes fa{from{opacity:0}to{opacity:1}}@keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -122,7 +129,7 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
  <div class="pant">
   <div class="reloj"><div class="f" id="fecha"></div><div class="h" id="hora"></div><div class="t">2º Informe de Actividades · Arena México</div><div class="t2"><b id="quien">–</b> · <span id="npan">7</span> apps para ti</div></div>
   <div class="wd">
-   <div class="w1"><small>Faltan</small><div><div class="n" id="dias">–</div></div><div class="p">días para el 16 de enero</div></div>
+   <div class="w1 cd"><small>Faltan</small><div class="cdn"><div><b id="dias">–</b><i>días</i></div><div><b id="hrs">–</b><i>horas</i></div><div><b id="mins">–</b><i>min</i></div><div><b id="segs">–</b><i>seg</i></div></div><div class="p">para el sábado 16 de enero · 11:00 h</div></div>
   </div>
   <div class="rej" id="rej">
    <a class="ap" style="--i:0" data-rol="admin" href="../admin/"><div class="ic g-az"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg></div><div class="nm">Seater</div><div class="cp">Asientos, áreas y puertas</div></a>
@@ -160,8 +167,13 @@ function entrar(r, k) {
   document.querySelectorAll('[data-rol]').forEach(function (e) { e.classList.toggle('oculto', r.roles.indexOf(e.dataset.rol) < 0); });
   $('npan').textContent = document.querySelectorAll('#rej .ap:not(.oculto)').length + 2; $('quien').textContent = r.nombre; $('mbq').textContent = r.nombre;
   $('login').classList.add('oculto'); $('hub').classList.remove('oculto');
-  var d = Math.ceil((new Date(2027, 0, 16) - new Date()) / 864e5); $('dias').textContent = d > 0 ? d : (d === 0 ? 'HOY' : '0');
+  cuenta(); if (!window._cd) window._cd = setInterval(cuenta, 1000);
   if (adm) cargarUsr();
+}
+function cuenta() {
+  var ms = new Date(2027, 0, 16, 11, 0, 0) - new Date(); if (ms < 0) ms = 0;
+  var t = Math.floor(ms / 1000), z = function (n) { return n < 10 ? '0' + n : '' + n; };
+  $('dias').textContent = Math.floor(t / 86400); $('hrs').textContent = z(Math.floor(t % 86400 / 3600)); $('mins').textContent = z(Math.floor(t % 3600 / 60)); $('segs').textContent = z(t % 60);
 }
 function pedir() { $('login').classList.remove('oculto'); $('hub').classList.add('oculto'); $('clave').value = ''; $('clave').focus(); }
 function quien(k) {
