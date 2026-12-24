@@ -12,8 +12,11 @@ var GF_CATS = {
 function gafete(x, cat) {
   var c = GF_CATS[cat || x.cat || 'prensa'], d = document.createElement('div'), z = '';
   d.className = 'gf'; d.style.setProperty('--c', c.color);
-  var q = c.zonas.map(function (n) { return '<i><b>' + n + '</b></i>'; }), m = Math.ceil(q.length / 2);
-  z = '<small>ZONAS DE ACCESO</small><div class="r1">' + q.slice(0, m).join('') + '</div>' + (q.length > m ? '<div class="r2">' + q.slice(m).join('') + '</div>' : '');
+  // Posiciones fijas: fila 1 = zonas 1-4, fila 2 = zonas 5-8. Solo se dibujan las autorizadas; las demás dejan el hueco vacío.
+  var f1 = '', f2 = '';
+  for (var n = 1; n <= 8; n++) { var it = '<i' + (c.zonas.indexOf(n) >= 0 ? '' : ' class="x"') + '><b>' + n + '</b></i>'; if (n <= 4) f1 += it; else f2 += it; }
+  z = '<small>ZONAS DE ACCESO</small><div class="r1">' + f1 + '</div>' + (c.zonas.some(function (n) { return n > 4; }) ? '<div class="r2">' + f2 + '</div>' : '');
+  if (!c.zonas.some(function (n) { return n > 4; })) d.classList.add('u1');   // una sola fila de zonas: el QR crece
   d.innerHTML = '<div class="top"><img src="../alcaldia.png" alt=""><div class="tt">2º INFORME DE ACTIVIDADES<br>16 ENERO 2027 · ARENA MÉXICO</div><div class="no"></div></div><div class="pr"></div>' +
     '<div class="id"><div class="nm"></div><div class="md"></div><div class="fn"></div><div class="em"></div></div><div class="qw"><canvas></canvas><div class="cd"></div></div>' +
     '<div class="zn">' + z + '</div><div class="pie">PERSONAL E INTRANSFERIBLE · USO ÚNICO EN ACCESO</div>';
