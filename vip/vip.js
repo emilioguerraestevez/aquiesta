@@ -1,7 +1,26 @@
 var EXEC = 'https://script.google.com/macros/s/AKfycbw6vElQIbY4dTt1Azn4M4fqI1byjR2br9To57a82wv-RH0VJAIsZEYE8bzwhRHwAn7L/exec';
-function api(p) {
+var OFICINA = !!document.querySelector('link[href*="office.css"]');          // solo las pantallas internas llevan reintento y barra
+var LEE = /(_get|_lista|_ok|_yo|_leer)$|^(panel|puertas|inv|conf|no|scan|rg_lista)$/;
+function barra(on) {
+  var b = document.getElementById('bfina');
+  if (!b) { b = document.createElement('div'); b.id = 'bfina'; b.innerHTML = '<i></i>'; (document.body || document.documentElement).appendChild(b); }
+  barra.n = Math.max(0, (barra.n || 0) + (on ? 1 : -1)); b.className = barra.n ? 'on' : '';
+}
+function api(p, intento) {
   var q = Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
-  return fetch(EXEC + '?' + q, { cache: 'no-store' }).then(function (r) { return r.json(); });
+  var escribe = OFICINA && !LEE.test(p.a || ''), n = intento || 0;
+  if (escribe && !n) barra(true);
+  return fetch(EXEC + '?' + q, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) { if (escribe && !n) barra(false); return r; }, function (e) {
+    if (OFICINA && n < 2) return new Promise(function (ok) { setTimeout(ok, 500 * (n + 1)); }).then(function () { return api(p, n + 1).then(function (r) { if (escribe && !n) barra(false); return r; }); });
+    if (escribe && !n) barra(false); throw e;
+  });
+}
+// Botón ocupado: tres puntos que saltan en lugar del texto; el botón no cambia de ancho.
+function ocupado(b, prom) {
+  if (!b || !prom || !prom.then) return prom;
+  var h = b.innerHTML, w = b.offsetWidth; b.style.minWidth = w + 'px'; b.disabled = true; b.innerHTML = '<span class="pts" aria-label="Trabajando"><i></i><i></i><i></i></span>';
+  var fin = function () { b.disabled = false; b.innerHTML = h; b.style.minWidth = ''; };
+  prom.then(fin, fin); return prom;
 }
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

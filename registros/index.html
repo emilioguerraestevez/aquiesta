@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es"><head><script src="../vip/carga.js?v=1"></script><meta charset="utf-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0017bf">
+<html lang="es"><head><script src="../vip/carga.js?v=2"></script><meta charset="utf-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0017bf">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Registros · 2º Informe de Actividades</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css?v=5">
-<link rel="stylesheet" href="../vip/office.css?v=1">
+<link rel="stylesheet" href="../vip/office.css?v=2">
 <style>
 .wrap.ancho{max-width:1180px}
 .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
@@ -30,11 +30,11 @@ td.num,th.num{color:var(--mut);width:40px}
 <div class="top2"><img src="../alcaldia.png" alt="Alcaldía Cuauhtémoc"></div>
 <div class="cab"><div><span class="k">Registros</span><h1 class="tt"><span class="cb">[</span> Registros <span class="cb">]</span></h1></div>
 <div class="tabs" id="tabs"><button data-t="reg" class="on">Público</button><button data-t="pr">Prensa</button><button data-t="inv">Invitados</button></div></div>
-<div class="barra"><input type="search" id="q" placeholder="Buscar por nombre, correo, medio…"><span class="n" id="n"></span><button class="btn peq" id="xl">Descargar Excel</button></div>
+<div class="barra"><input type="search" id="q" placeholder="Buscar por nombre, correo, medio…"><span class="n" id="n"></span><span class="act" id="act"></span><button class="btn peq" id="xl">Descargar Excel</button></div>
 <div class="caja2"><table><thead id="th"></thead><tbody id="tb"></tbody></table><div class="vacio oculto" id="vac">Sin resultados.</div></div>
 <p class="imp"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></p>
 </main>
-<script src="../vip/vip.js?v=3"></script>
+<script src="../vip/vip.js?v=4"></script>
 <script>
 var K = leer('adK') || leer('hubK') || '', T = 'reg', DATA = {};
 var DEF = {
@@ -52,9 +52,11 @@ function pintar() {
 }
 function cargar() {
   var d = DEF[T]; $('n').textContent = 'Cargando…';
+  if (!DATA[T]) { $('th').innerHTML = '<tr>' + d.col.map(function () { return '<th><span class="sk" style="width:60px;height:10px"></span></th>'; }).join('') + '</tr>'; $('tb').innerHTML = [1, 2, 3, 4, 5, 6].map(function () { return '<tr>' + d.col.map(function () { return '<td><span class="sk" style="width:' + (50 + Math.random() * 40 | 0) + '%"></span></td>'; }).join('') + '</tr>'; }).join(''); }
+  $('act').classList.add('v');
   return api({ a: d.a, k: K }).then(function (r) {
     if (!r || !r.ok) { if (r && r.e === 'clave') { location.href = '../hub/'; return; } $('n').textContent = 'No se pudo cargar.'; return; }
-    DATA[T] = r.lista || []; pintar();
+    DATA[T] = r.lista || []; pintar(); var h = new Date(); $('act').classList.remove('v'); $('act').textContent = 'Actualizado ' + ('0' + h.getHours()).slice(-2) + ':' + ('0' + h.getMinutes()).slice(-2);
   }).catch(function () { $('n').textContent = 'Sin conexión.'; });
 }
 $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; T = b.dataset.t; [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); }); $('q').value = ''; DATA[T] ? pintar() : cargar(); });

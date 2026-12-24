@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es"><head><script src="../vip/carga.js?v=1"></script><meta charset="utf-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0017bf">
+<html lang="es"><head><script src="../vip/carga.js?v=2"></script><meta charset="utf-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0017bf">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Admin · Asientos, áreas y accesos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../vip/vip.css?v=4">
-<link rel="stylesheet" href="../vip/office.css?v=1">
+<link rel="stylesheet" href="../vip/office.css?v=2">
 <style>
 body{overflow-x:hidden}
 .top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--linea)}
@@ -63,6 +63,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
 #lst .it{padding-left:76px;min-height:52px}
 #elegido .pf{background:var(--fondo);border-radius:16px;padding:12px;margin-bottom:6px}
 .pf6{margin-top:8px;font-size:12.5px}.pf6 summary{cursor:pointer;color:var(--az);font-weight:600;list-style:none}.pf6 summary::-webkit-details-marker{display:none}.fo{display:flex;gap:6px;margin-top:6px}.fo input{margin:0;padding:8px 10px;font-size:12.5px;min-width:0}.fo button{border:0;background:var(--az);color:#fff;border-radius:12px;font:600 12px var(--sf);padding:0 12px;cursor:pointer}
+#sil{position:absolute;inset:0;z-index:5;background:#0a1070;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,.7);font:500 13px var(--sf)}#sil.oculto{display:none}.rsp{animation:rsp 1.4s ease-in-out infinite}@keyframes rsp{50%{opacity:.25}}
 </style></head><body>
 <div class="top"><img src="../alcaldia.png" alt=""><h1><span class="cb">[</span> Admin de asientos <span class="cb">]</span></h1><span class="mut" id="cab"></span></div>
 
@@ -77,7 +78,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
   <div class="tools"><button id="b-sel" title="Selector: haz clic en un asiento para ver quién es (V)">↖ Selector</button><button id="b-lazo" title="Arrastra para seleccionar varios asientos">Selección por área</button><button id="b-mas">＋</button><button id="b-menos">－</button><button id="b-fit">Ver todo</button><button id="b-limpiar">Limpiar selección</button></div>
   <div class="leyenda"><span><i style="background:#cfd6ff"></i>Libre (el color del área si tiene)</span><span><i style="background:#12b76a"></i>Asignado</span><span><i style="background:#f5a524"></i>Asignado (sin confirmar)</span><span><i style="background:#fe0000"></i>Bloqueado</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff9f0a"></i>Asignado a mano (iniciales)</span><span><i style="background:#ffa368;box-shadow:0 0 0 2px #fff"></i>Seleccionado</span></div>
   <div class="pwr"><span>powered by</span><img src="../cosmos.png" alt="cosmos.ai"></div>
-  <div class="tip" id="tip"></div><div id="pop" class="oculto"></div>
+  <div id="sil"><svg width="180" height="76" viewBox="0 0 120 50" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1"><ellipse cx="60" cy="25" rx="56" ry="22"/><ellipse cx="60" cy="25" rx="34" ry="13"/><ellipse cx="60" cy="25" rx="12" ry="5" fill="#0088ff" stroke="none" class="rsp"/></svg><small>Dibujando asientos…</small></div><div class="tip" id="tip"></div><div id="pop" class="oculto"></div>
  </div>
  <aside id="side">
   <div class="tabs"><button data-t="asignar" class="on">Asignar</button><button data-t="areas">Áreas y accesos</button><button data-t="resumen">Resumen</button></div>
@@ -85,7 +86,7 @@ body.arr,body.arr *{cursor:grabbing!important;user-select:none!important;-webkit
  </aside>
 </div>
 <div id="estado"></div>
-<script src="../vip/vip.js?v=3"></script>
+<script src="../vip/vip.js?v=4"></script>
 <script src="arena_data.js"></script><script src="bloqueos_venue.js"></script>
 <script>
 var K = leer('adK'), INV = {}, INVL = [], AS = {}, CFG = { areas: [], secarea: {}, puertas: [] }, SEL = {}, SECS = {}, SEATS = {}, ELSEAT = {};
@@ -108,7 +109,7 @@ function cargar(primera) {
     CFG = { areas: r.cfg.areas || [], secarea: r.cfg.secarea || {}, puertas: (r.cfg.puertas && r.cfg.puertas.length) ? r.cfg.puertas : [{ id: 'p1', nombre: 'Puerta 1' }], secnom: r.cfg.secnom || {}, fotos: r.cfg.fotos || {}, prio: r.cfg.prio || {} };
     var sn = {}; ARENA.secs.forEach(function (s) { sn[s.id] = s.n; });          // la puerta y el pase del invitado muestran el nombre, no la clave
     if (JSON.stringify(sn) !== JSON.stringify(CFG.secnom)) { CFG.secnom = sn; guardarCfg('secnom'); }
-    if (!$('mapa').dataset.ok) { $('login').classList.add('oculto'); $('app').classList.remove('oculto'); dibujar(); $('mapa').dataset.ok = 1; }
+    if (!$('mapa').dataset.ok) { $('login').classList.add('oculto'); $('app').classList.remove('oculto'); $('mapa').dataset.ok = 1; var sl = $('sil'); if (sl) sl.classList.remove('oculto'); setTimeout(function () { dibujar(); if (sl) sl.classList.add('oculto'); }, 60); }
     pintar();
   }).catch(function () { if (primera) { $('l-err').textContent = 'No se pudo conectar.'; $('l-err').classList.remove('oculto'); } });
 }
@@ -183,7 +184,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.fo button'); if (!b) return; var f = b.parentElement, id = f.dataset.id, u = f.querySelector('input').value.trim();
   if (u && !/^https:\/\/[^\s;~]{6,300}$/.test(u)) return aviso('El enlace debe empezar con https:// y no tener espacios.', 3500);
-  api({ a: 'as_fotos', k: K, i: id + '~' + u }).then(function (r) {
+  ocupado(b, api({ a: 'as_fotos', k: K, i: id + '~' + u })).then(function (r) {
     if (!r.ok) return aviso('No se pudo guardar la foto.', 3000);
     CFG.fotos = CFG.fotos || {}; if (u) CFG.fotos[id] = u; else delete CFG.fotos[id]; aviso(u ? 'Foto guardada' : 'Foto quitada', 1800);
     if (POPK) abrePop(POPK); eleg(); if (ELEG_K) infoAsiento(ELEG_K); actualizaLista();
@@ -341,7 +342,7 @@ function vAsignar() {
   h += '<div id="gacard"></div><div id="info"></div>';
   el.innerHTML = h; el.dataset.f = 1; actualizaSel(); actualizaLista();
   $('q').oninput = function () { BUSCA = this.value; actualizaLista(); };
-  $('b-asig').onclick = asignar; $('b-bloq').onclick = function () { masivo('bloqueado'); }; $('b-lib').onclick = function () { masivo(''); };
+  $('b-asig').onclick = function () { ocupado(this, asignar()); }; $('b-bloq').onclick = function () { ocupado(this, masivo('bloqueado')); }; $('b-lib').onclick = function () { ocupado(this, masivo('')); };
   if (foco) infoAsiento(foco);
 }
 function infoAsiento(k) { var a = AS[k], q = SEATS[k], d = $('info'); if (!d) return; var ar = areaDe(q.s.id);
@@ -381,12 +382,12 @@ function asignar() {
   if (ks.length === 0) return aviso('Elige primero los asientos en el mapa.', 2500);
   if (ks.length !== n) return aviso('Para esta opción selecciona exactamente ' + n + ' asiento' + (n > 1 ? 's' : '') + '.', 3500);
   var items = ks.map(function (k, i) { return { k: k, inv: x.id, per: per === 'ambos' ? (i === 0 ? 'inv' : 'acomp') : per, est: 'asignado' }; });
-  guardarAsientos(items).then(function (r) { if (r.ok) { SEL = {}; pintar(); } });
+  return guardarAsientos(items).then(function (r) { if (r.ok) { SEL = {}; pintar(); } });
 }
 function masivo(est) {
   var ks = selArr(); if (!ks.length) return aviso('Elige asientos primero.', 2200);
   if (est === '' && ks.some(function (k) { return false; })) return;
-  guardarAsientos(ks.map(function (k) { return { k: k, est: est }; }), est === '').then(function (r) { if (r.ok) { SEL = {}; pintar(); } });
+  return guardarAsientos(ks.map(function (k) { return { k: k, est: est }; }), est === '').then(function (r) { if (r.ok) { SEL = {}; pintar(); } });
 }
 
 /* ---------- pestaña Áreas y accesos ---------- */
