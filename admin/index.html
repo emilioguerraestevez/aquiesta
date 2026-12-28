@@ -339,18 +339,18 @@ function resumenSel(ks) {
 }
 
 /* ---------- pestaña Asignar ---------- */
-var BUSCA = '';
+var BUSCA = '', LIM = 60;
 function vAsignar() {
   var el = $('t-asignar'), ks = selArr(), foco = ELEG_K && SEATS[ELEG_K] ? ELEG_K : null, h = '';
   if (el.dataset.f) { actualizaSel(); actualizaLista(); return; }
   h += '<div class="card"><h2>Asientos seleccionados: <span id="nsel">' + ks.length + '</span></h2><div id="rsel"></div>' +
     '<button class="btn peq sec" id="b-secc" style="display:none"></button><p class="mut" style="font-size:12px;margin:6px 0 0">Clic en un asiento para elegirlo. Arrastra para mover el mapa; con «Selección por área» (o Shift) arrastra para elegir muchos. Clic en una sección lejana para acercarte.</p></div>';
   h += '<div class="card"><h2>Asignar a un invitado</h2><input id="q" type="search" placeholder="Buscar invitado por nombre, cargo o ID" value="' + esc(BUSCA) + '" autocomplete="off">' +
-    '<div class="lst" id="lst"></div><div id="elegido" style="margin-top:8px"></div>' +
+    '<div class="lst" id="lst"></div><div id="lmas" style="margin:6px 2px 0;font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div><div id="elegido" style="margin-top:8px"></div>' +
     '<button class="btn peq" id="b-asig">Asignar</button><button class="btn peq sec" id="b-bloq">Bloquear</button><button class="btn peq sec" id="b-lib">Liberar</button></div>';
   h += '<div id="gacard"></div><div id="info"></div>';
   el.innerHTML = h; el.dataset.f = 1; actualizaSel(); actualizaLista();
-  $('q').oninput = function () { BUSCA = this.value; actualizaLista(); };
+  $('q').oninput = function () { BUSCA = this.value; LIM = 60; actualizaLista(); };
   $('b-asig').onclick = function () { ocupado(this, asignar()); }; $('b-bloq').onclick = function () { ocupado(this, masivo('bloqueado')); }; $('b-lib').onclick = function () { var b = this, n = selArr().length; if (!n) return aviso('Elige asientos primero.', 2200); confirmar({ titulo: n === 1 ? '¿Liberar el asiento?' : '¿Liberar ' + n + ' asientos?', texto: 'Quien esté asignado quedará sin lugar.', ok: 'Liberar' }).then(function (v) { if (v) ocupado(b, masivo('')); }); };
   if (foco) infoAsiento(foco);
 }
@@ -376,9 +376,10 @@ function actualizaSel() { gaCard(); var ks = selArr(), bs = $('b-secc');
   if (bs) { var sid = ELEG_K && SEATS[ELEG_K] ? SEATS[ELEG_K].s : null; bs.style.display = sid ? 'inline-block' : 'none'; if (sid) { bs.textContent = 'Seleccionar toda la sección ' + sid.n; bs.onclick = function () { selSec(sid.id); }; } } if ($('nsel')) { $('nsel').textContent = ks.length; $('rsel').innerHTML = ks.length ? resumenSel(ks) : '<span class="mut">Ninguno. Elige asientos en el mapa.</span>'; } if (ELEG_K && SEATS[ELEG_K]) infoAsiento(ELEG_K); }
 function sinLugar(i) { var t = { inv: 0, acomp: 0 }; Object.keys(AS).forEach(function (k) { if (AS[k].inv === i.id && (AS[k].est === 'asignado' || AS[k].est === 'zona')) t[AS[k].per] = 1; }); return t; }
 function actualizaLista() {
-  var q = norm(BUSCA), L = INVL.filter(function (x) { return !q || norm(x.nombre + ' ' + x.cargo + ' ' + x.id).indexOf(q) >= 0; }).slice(0, 60);
+  var q = norm(BUSCA), F = INVL.filter(function (x) { return !q || norm(x.nombre + ' ' + x.cargo + ' ' + x.id).indexOf(q) >= 0; }), L = F.slice(0, LIM);
   $('lst').innerHTML = L.map(function (x) { var t = sinLugar(x);
     return '<div class="it' + (ELEG === x.id ? ' on' : '') + '" data-i="' + esc(x.id) + '"><span class="grip" title="Arrastra al mapa">⋮⋮</span>' + avatarHTML(x, 'inv').replace('class="ph"', 'class="ph s"') + '<b>' + esc(x.nombre) + '</b> ' + (t.inv ? '<span class="pill v">Lugar</span>' : '<span class="pill a">Sin lugar</span>') + (x.acomp ? (t.acomp ? '<span class="pill v">Acomp.</span>' : '<span class="pill a">Acomp. sin lugar</span>') : '') + '<small>' + esc(x.cargo || x.cat) + ' · ' + esc(x.estado || 'pendiente') + '</small></div>'; }).join('') || '<div class="it mut">Sin resultados</div>';
+  var lm = $('lmas'); if (lm) { lm.innerHTML = '<span class="mut">Mostrando ' + L.length + ' de ' + F.length + (q ? ' (filtrado de ' + INVL.length + ')' : '') + '</span>' + (F.length > L.length ? '<button type="button" id="b-mas" class="btn peq">Mostrar más</button>' : ''); var bm = $('b-mas'); if (bm) bm.onclick = function () { LIM += 60; actualizaLista(); }; }
   var its = $('lst').querySelectorAll('.it[data-i]'); for (var i = 0; i < its.length; i++) its[i].onclick = function () { ELEG = this.dataset.i; ELEG_P = 'inv'; actualizaLista(); eleg(); };
   eleg();
 }
