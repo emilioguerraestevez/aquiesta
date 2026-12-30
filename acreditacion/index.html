@@ -79,6 +79,7 @@ function dibujar() {
         '<a class="btn peq" style="background:#128c7e" target="_blank" rel="noopener" href="' + wa(x) + '">WhatsApp</a>' +
         '<button class="btn peq sec" data-g="' + esc(x.id) + '">Imprimir gafete</button>';
     }
+    acc += '<button class="btn peq sec" data-b="' + esc(x.id) + '">Borrar</button>';
     return '<div class="fila p"><div><div class="nm">' + esc(x.nombre) + ' <span class="est ' + esc(x.est) + '">' + esc(x.est === 'pendiente' ? 'por validar' : x.est) + '</span></div>' +
       '<div class="cg"><b>' + esc(x.medio) + '</b> · ' + esc(x.fun) + '<br>' + esc(x.mail) + ' · ' + esc(x.cel) + '<br>' + lk +
       '<br>Registro: ' + esc(fh(x.fecha)) + (x.ori ? ' · origen: ' + esc(x.ori) : '') + '<br>Acuse de recibo: ' + (x.acuse === 'sí' ? 'enviado' : x.acuse ? 'falló (' + esc(x.acuse) + ')' : 'no enviado') + (x.est === 'aprobado' ? '<br>' + (x.pase ? 'Gafete con QR generado' : 'Aprobada · el QR se genera al imprimir') : '') + (x.env ? ' · enviado por correo: ' + esc(x.env) : '') + '</div></div><div class="ac">' + acc + '</div></div>';
@@ -114,6 +115,12 @@ document.addEventListener('click', function (ev) {
     var nom = (LISTA.filter(function (x) { return x.id === t.dataset.i; })[0] || {}).nombre || '';
     if (t.dataset.a === 'rechazado' && !confirm('¿Rechazar la solicitud de ' + nom + '?')) return;
     t.disabled = true; api({ a: 'pr_set', k: K, id: t.dataset.i, est: t.dataset.a, auto: (t.dataset.a === 'aprobado' && $('auto').checked) ? '1' : '' }).then(function (r) { if (r.ok) { aplicar(r); if (r.mail) alert('Quedó aprobada, pero el correo no salió' + (r.mail === 'cuota' ? ' (Gmail alcanzó su tope diario)' : '') + '. Usa «Enviar aviso por correo» más tarde.'); } else { alert('No se pudo guardar. Intenta de nuevo.'); t.disabled = false; } }).catch(function () { alert('Sin conexión.'); t.disabled = false; });
+  } else if (t.dataset.b) {
+    var r = LISTA.filter(function (x) { return x.id === t.dataset.b; })[0]; if (!r) return;
+    confirmar({ titulo: 'Borrar solicitud', texto: 'Se borrará la solicitud de «' + r.nombre + '». Deja de contar, y si ya tenía gafete, su QR deja de servir.', ok: 'Borrar' }).then(function (si) {
+      if (!si) return;
+      ocupado(t, api({ a: 'pr_borrar', k: K, id: r.id }).then(function (x) { if (x.ok) aplicar(x); else alert(x.e === 'no' ? 'Falta actualizar el script para poder borrar.' : 'No se pudo borrar.'); }, function () { alert('Sin conexión. No se borró.'); }));
+    });
   } else if (t.dataset.g) {
     imprimir(LISTA.filter(function (x) { return x.id === t.dataset.g; }));
   } else if (t.dataset.p) {

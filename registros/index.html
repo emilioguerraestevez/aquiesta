@@ -52,8 +52,8 @@ function fecha(v) {                      // 16 ene 2027 · 11:00
 function filas() { var q = $('q').value.trim().toLowerCase(), L = DATA[T] || []; if (!q) return L; return L.filter(function (r) { return Object.keys(r).some(function (k) { return String(r[k]).toLowerCase().indexOf(q) >= 0; }); }); }
 function pintar() {
   var d = DEF[T], L = filas();
-  $('th').innerHTML = '<tr><th class="num">#</th>' + d.col.map(function (c) { return '<th>' + esc(c[0]) + '</th>'; }).join('') + '</tr>';
-  $('tb').innerHTML = L.map(function (r, i) { return '<tr><td class="num">' + (i + 1) + '</td>' + d.col.map(function (c) { return '<td>' + esc(KF[c[1]] ? fecha(r[c[1]]) : (r[c[1]] == null ? '' : r[c[1]])) + '</td>'; }).join('') + '</tr>'; }).join('');
+  $('th').innerHTML = '<tr><th class="num">#</th>' + d.col.map(function (c) { return '<th>' + esc(c[0]) + '</th>'; }).join('') + (BORRA[T] ? '<th></th>' : '') + '</tr>';
+  $('tb').innerHTML = L.map(function (r, i) { return '<tr><td class="num">' + (i + 1) + '</td>' + d.col.map(function (c) { return '<td>' + esc(KF[c[1]] ? fecha(r[c[1]]) : (r[c[1]] == null ? '' : r[c[1]])) + '</td>'; }).join('') + (BORRA[T] ? '<td><button class="btn peq sec brr" data-i="' + i + '">Borrar</button></td>' : '') + '</tr>'; }).join('');
   $('vac').classList.toggle('oculto', L.length > 0);
   $('n').textContent = L.length + (L.length === (DATA[T] || []).length ? (L.length === 1 ? ' registro' : ' registros') : ' de ' + DATA[T].length);
 }
@@ -66,6 +66,21 @@ function cargar() {
     DATA[T] = r.lista || []; pintar(); var h = new Date(); $('act').classList.remove('v'); $('act').textContent = 'Actualizado ' + ('0' + h.getHours()).slice(-2) + ':' + ('0' + h.getMinutes()).slice(-2);
   }).catch(function () { $('n').textContent = 'Sin conexión.'; });
 }
+var BORRA = {
+  reg: function (r) { return { a: 'pr_borrarreg', k: K, f: r.fecha, n: r.nombre, em: r.correo }; },
+  pr: function (r) { return { a: 'pr_borrar', k: K, id: r.id }; }
+};
+$('tb').addEventListener('click', function (e) {
+  var b = e.target.closest('button.brr'); if (!b) return;
+  var t = T, r = filas()[+b.dataset.i]; if (!r) return;
+  confirmar({ titulo: 'Borrar registro', texto: 'Se borrará «' + r.nombre + '». Deja de contar en la lista y el Excel' + (t === 'pr' ? ', y si ya tenía gafete, su QR deja de servir.' : '.'), ok: 'Borrar' }).then(function (si) {
+    if (!si) return;
+    ocupado(b, api(BORRA[t](r)).then(function (x) {
+      if (!x || !x.ok) { $('n').textContent = x && x.e === 'no' ? 'Falta actualizar el script para poder borrar.' : 'No se pudo borrar.'; return; }
+      DATA[t] = DATA[t].filter(function (y) { return y !== r; }); delete DATA.inv; pintar();
+    }, function () { $('n').textContent = 'Sin conexión. No se borró.'; }));
+  });
+});
 $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; T = b.dataset.t; [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); }); $('q').value = ''; DATA[T] ? pintar() : cargar(); });
 $('q').addEventListener('input', pintar);
 $('xl').addEventListener('click', function () {
