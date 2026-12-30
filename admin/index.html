@@ -107,7 +107,7 @@ function aviso(t, ms) {
 var UNDO = null;
 function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function mk(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-function areaDe(sid) { var id = CFG.secarea[sid]; return CFG.areas.filter(function (a) { return a.id === id; })[0] || null; }
+function areaDe(sid, fila) { var id = CFG.secarea[sid], x = CFG.areas.filter(function (a) { return a.id === id; })[0] || null; return x && x.filas && fila != null && +fila > x.filas ? null : x; }   // x.filas: el área solo cubre las primeras N filas
 function lugarTxt(k) { var p = k.split('|'), s = SECS[p[0]]; return (s ? s.n : p[0]) + (p[1] === '*' ? '' : ' · fila ' + p[1] + ' · asiento ' + p[2]); }
 
 /* ---------- carga y guardado ---------- */
@@ -210,7 +210,7 @@ function abrePop(k) {
   var q = SEATS[k], a = AS[k], el = ELSEAT[k], m = $('mapa'), pop = $('pop'); if (!q || !el) return;
   var x = a && a.inv && INV[a.inv], h;
   if (x) h = perfilHTML(x, { per: a.per, edit: true });
-  else h = '<div class="pf"><div class="pf2"><b>' + esc(lugarTxt(k)) + '</b><span>' + (a && a.est === 'bloqueado' ? 'Bloqueado' : 'Libre') + (areaDe(q.s.id) ? ' · ' + esc(areaDe(q.s.id).nombre) : '') + '</span></div></div>';
+  else h = '<div class="pf"><div class="pf2"><b>' + esc(lugarTxt(k)) + '</b><span>' + (a && a.est === 'bloqueado' ? 'Bloqueado' : 'Libre') + (areaDe(q.s.id, q.f) ? ' · ' + esc(areaDe(q.s.id, q.f).nombre) : '') + '</span></div></div>';
   pop.innerHTML = '<button class="x" aria-label="Cerrar">×</button>' + h; POPK = k; pop.classList.remove('oculto');
   var r = el.getBoundingClientRect(), mr = m.getBoundingClientRect(), pw = 300, ph = pop.offsetHeight || 220;
   var left = r.right - mr.left + 14; if (left + pw > mr.width - 8) left = r.left - mr.left - pw - 14; left = Math.max(8, left);
@@ -322,12 +322,12 @@ function colorSeat(k) {
   var a = AS[k]; if (SEL[k]) return '#ffa368';
   if (a && a.est === 'bloqueado') return '#fe0000';
   if (a && a.inv) { var i = INV[a.inv]; return i && i.estado === 'confirmó' ? '#12b76a' : '#f5a524'; }
-  var ar = areaDe(SEATS[k].s.id); return ar ? ar.color : '#cfd6ff';
+  var ar = areaDe(SEATS[k].s.id, SEATS[k].f); return ar ? ar.color : '#cfd6ff';
 }
 function pintar() {
   if (!window.SVG) return;
   Object.keys(ELSEAT).forEach(function (k) { var c = ELSEAT[k], sel = SEL[k] ? 1 : 0; c.setAttribute('fill', colorSeat(k)); c.setAttribute('r', sel ? SR + 6 : SR); c.setAttribute('stroke', sel ? '#fff' : 'none'); c.setAttribute('stroke-width', sel ? 6 : 0); });
-  ARENA.secs.forEach(function (s) { var ar = areaDe(s.id); s.el.setAttribute('fill', ar ? ar.color + '1f' : 'rgba(255,255,255,.04)'); var asg = s.ga ? gaCuenta(s.id) : 0; });
+  ARENA.secs.forEach(function (s) { var ar = areaDe(s.id); s.el.setAttribute('fill', ar && !ar.filas ? ar.color + '1f' : 'rgba(255,255,255,.04)'); var asg = s.ga ? gaCuenta(s.id) : 0; });
   var cab = $('cab'); if (cab) { if (!cab.dataset.ok) { cab.innerHTML = '<span id="c1"></span> lugares asignados · <span id="c2"></span> seleccionados'; cab.dataset.ok = 1; } contar($('c1'), Object.keys(AS).filter(function (k) { return AS[k].inv; }).length); contar($('c2'), Object.keys(SEL).length); }
   ['asignar', 'areas', 'resumen'].forEach(function (t) { $('t-' + t).classList.toggle('oculto', t !== tabAct); });
   avatares();
@@ -359,7 +359,7 @@ function vAsignar() {
   $('b-asig').onclick = function () { ocupado(this, asignar()); }; $('b-bloq').onclick = function () { ocupado(this, masivo('bloqueado')); }; $('b-lib').onclick = function () { var b = this, n = selArr().length; if (!n) return aviso('Elige asientos primero.', 2200); confirmar({ titulo: n === 1 ? '¿Liberar el asiento?' : '¿Liberar ' + n + ' asientos?', texto: 'Quien esté asignado quedará sin lugar.', ok: 'Liberar' }).then(function (v) { if (v) ocupado(b, masivo('')); }); };
   if (foco) infoAsiento(foco);
 }
-function infoAsiento(k) { var a = AS[k], q = SEATS[k], d = $('info'); if (!d) return; var ar = areaDe(q.s.id);
+function infoAsiento(k) { var a = AS[k], q = SEATS[k], d = $('info'); if (!d) return; var ar = areaDe(q.s.id, q.f);
   d.innerHTML = '<div class="card"><h2>' + esc(lugarTxt(k)) + '</h2><div class="mut">' + (ar ? 'Área: ' + esc(ar.nombre) : 'Sin área asignada') + '</div>' +
     (a && a.inv && INV[a.inv] ? '<div style="margin-top:8px">' + perfilHTML(INV[a.inv], { per: a.per, edit: true }) + '</div>' : a && a.est === 'bloqueado' ? '<div class="mal" style="margin-top:6px">Bloqueado</div>' : '<div class="ok2" style="margin-top:6px">Libre</div>') + '</div>'; }
 function gaCard() {
