@@ -571,4 +571,28 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && D) fin(e, true); });
   window.addEventListener('click', function (e) { if (window._arr && Date.now() - window._arr < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
 })();
+</script><script>
+/* ---------- arena 3D en vivo: manda qué asientos están ocupados (y la foto); nada se publica ---------- */
+(function () {
+  var W = null, antes = '', O = 'https://objects-cosmos.ai';
+  function datos() {
+    var sn = {}; ARENA.secs.forEach(function (s) { sn[s.id] = s.n; });
+    return Object.keys(AS).filter(function (k) { return AS[k].inv && AS[k].est === 'asignado'; }).sort().map(function (k) {
+      var p = k.split('|'), a = AS[k];
+      return [sn[p[0]], p[1], p[2], a.per === 'acomp' ? '' : ((CFG.fotos || {})[a.inv] || '')];
+    });
+  }
+  function manda(forzar) {
+    if (!W || W.closed) return;
+    var a = datos(), s = JSON.stringify(a); if (!forzar && s === antes) return;
+    antes = s; W.postMessage({ t: 'asientos', a: a }, O);
+  }
+  window.addEventListener('message', function (e) { if (e.origin === O && e.data && e.data.t === 'arena-lista') { W = e.source; manda(true); } });
+  setInterval(manda, 700);
+  var barra = document.querySelector('#mapa .tools'); if (!barra || document.getElementById('b-3d')) return;
+  var b = document.createElement('button'); b.type = 'button'; b.id = 'b-3d'; b.textContent = 'Ver en 3D';
+  b.title = 'Abre la arena en otra pestaña y se va llenando conforme asignas';
+  b.onclick = function () { W = window.open(O + '/arena/', 'arena3d'); antes = ''; };
+  barra.appendChild(b);
+})();
 </script><script src="../vip/dock.js?v=1"></script></body></html>
