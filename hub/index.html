@@ -137,7 +137,8 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
   <div class="rej" id="rej">
    <a class="ap" style="--i:0" data-rol="admin" href="../admin/"><div class="ic g-az"><svg viewBox="0 0 24 24"><path d="M4 16h16M6 16v-4h12v4M7 12V8h10v4M9 8V5h6v3"/></svg></div><div class="nm">Seater</div><div class="cp">Asientos y áreas</div></a>
    <a class="ap" style="--i:1" data-rol="rp" href="../rp/"><div class="ic g-mo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></div><div class="nm">Invitados</div><div class="cp">Panel de RP</div></a>
-   <a class="ap" style="--i:2" data-rol="admin" href="../acreditacion/"><div class="ic g-na"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div class="nm">Prensa</div><div class="cp">Acreditar prensa</div></a>
+   <a class="ap" style="--i:2" data-rol="prensa" href="../acreditacion/"><div class="ic g-na"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><div class="nm">Prensa</div><div class="cp">Acreditar prensa</div></a>
+   <a class="ap" style="--i:2" data-rol="prensa" href="https://wa.me/?text=Registro%20de%20prensa%20%C2%B7%202%C2%BA%20Informe%20de%20Actividades%20%C2%B7%20s%C3%A1bado%2016%20de%20enero%2C%20Arena%20M%C3%A9xico.%20Reg%C3%ADstrate%20aqu%C3%AD%3A%20https%3A//aquiesta.online/prensa/%3Fo%3Dcomsoc" target="_blank" rel="noopener noreferrer"><div class="ic g-ci"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></div><div class="nm">Enviar registro</div><div class="cp">Para prensa</div></a>
    <a class="ap" style="--i:3" data-rol="admin" href="../gafetes/"><div class="ic g-ro"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1.8"/><path d="M9 7h6M9 11h6M9 15h2M13 15h2"/></svg></div><div class="nm">Gafetes</div><div class="cp">Zonas y letreros</div></a>
    <a class="ap" style="--i:4" data-rol="admin" href="../registros/"><div class="ic g-vd"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></svg></div><div class="nm">Registros</div><div class="cp">Listas y Excel</div></a>
    <a class="ap" style="--i:4" data-rol="puerta" href="../puerta/"><div class="ic g-rj"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></svg></div><div class="nm">Puerta</div><div class="cp">Escaneo de QR</div></a>
@@ -156,7 +157,7 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
   <p class="sub">Una clave por persona, que abre todo lo que le asignes. Las claves anteriores siguen funcionando.</p>
   <div class="caja2"><table id="ut"></table>
    <div class="nuevo"><input type="text" id="un" placeholder="Nombre de la persona" maxlength="40">
-   <label><input type="checkbox" id="r-admin"> Admin</label><label><input type="checkbox" id="r-rp" checked> RP</label><label><input type="checkbox" id="r-puerta"> Puerta</label>
+   <label><input type="checkbox" id="r-admin"> Admin</label><label><input type="checkbox" id="r-rp" checked> RP</label><label><input type="checkbox" id="r-puerta"> Puerta</label><label><input type="checkbox" id="r-prensa"> Prensa</label>
    <button class="bt" id="uadd">Crear usuario</button></div><div id="umsg" class="mu"></div></div>
  </div></div>
 </main>
@@ -165,11 +166,13 @@ td code{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.06em;backgrou
 <script>
 var $ = function (i) { return document.getElementById(i); };
 var ME = null, USR = [];
-var RN = { admin: 'ADMIN', rp: 'RP', puerta: 'PUERTA' };
+var RN = { admin: 'ADMIN', rp: 'RP', puerta: 'PUERTA', prensa: 'PRENSA' };
 function entrar(r, k) {
   ME = r; var adm = r.roles.indexOf('admin') >= 0;
-  guardar('acK', adm ? k : ''); guardar('adK', adm ? k : ''); guardar('rpK', r.roles.indexOf('rp') >= 0 ? k : ''); guardar('puK', r.roles.indexOf('puerta') >= 0 ? k : '');
+  guardar('acK', adm || r.roles.indexOf('prensa') >= 0 ? k : ''); guardar('adK', adm ? k : ''); guardar('rpK', r.roles.indexOf('rp') >= 0 ? k : ''); guardar('puK', r.roles.indexOf('puerta') >= 0 ? k : '');
   document.querySelectorAll('[data-rol]').forEach(function (e) { e.classList.toggle('oculto', r.roles.indexOf(e.dataset.rol) < 0); });
+  var solo = r.roles.join() === 'prensa';                              // la clave de prensa no ve el registro de invitados
+  document.querySelector('.dk a[data-t="Registro de invitados"]').classList.toggle('oculto', solo);
   $('npan').textContent = document.querySelectorAll('#rej .ap:not(.oculto)').length + 2; $('quien').textContent = r.nombre; $('mbq').textContent = r.nombre;
   $('login').classList.add('oculto'); $('hub').classList.remove('oculto');
   cuenta(); if (!window._cd) window._cd = setInterval(cuenta, 1000);
@@ -184,7 +187,7 @@ function pedir() { $('login').classList.remove('oculto'); $('hub').classList.add
 function quien(k) {
   return api({ a: 'us_yo', k: k }).then(function (r) {
     if (r && r.ok) return r;
-    if (r && r.e === 'no') return api({ a: 'pr_lista', k: k }).then(function (q) { return q && q.ok ? { ok: true, nombre: 'Administrador', roles: ['admin', 'rp', 'puerta'] } : { ok: false }; });
+    if (r && r.e === 'no') return api({ a: 'pr_lista', k: k }).then(function (q) { return q && q.ok ? { ok: true, nombre: 'Administrador', roles: ['admin', 'rp', 'puerta', 'prensa'] } : { ok: false }; });
     return { ok: false };
   });
 }
@@ -220,7 +223,7 @@ function guardarUsr(msg) {
   }).catch(function () { $('umsg').textContent = 'Sin conexión.'; });
 }
 $('uadd').onclick = function () {
-  var n = $('un').value.trim(), r = ['admin', 'rp', 'puerta'].filter(function (x) { return $('r-' + x).checked; });
+  var n = $('un').value.trim(), r = ['admin', 'rp', 'puerta', 'prensa'].filter(function (x) { return $('r-' + x).checked; });
   if (!n || !r.length) { $('umsg').textContent = 'Escribe el nombre y marca al menos un rol.'; return; }
   USR.push({ n: n, r: r }); $('un').value = ''; guardarUsr('Usuario creado. Copia su clave y mándasela.');
 };
