@@ -28,6 +28,8 @@
  <div class="chips" id="chips"></div>
  <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px"><input type="search" id="buscar" placeholder="Buscar por nombre o cargo"><select id="cat"></select></div>
  <p class="mut" id="cuenta" style="margin-top:12px"></p>
+ <div class="ac" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px"><button class="btn peq sec" id="selTodos">Seleccionar los mostrados</button><button class="btn peq no" id="quitarSel" style="display:none"></button></div>
+ <div id="aviso" class="mut"></div>
  <div id="lista"></div>
  <p class="pie">Para que el botón de WhatsApp abra el chat directo, escribe el celular de 10 dígitos en la columna «Celular» de la hoja Invitados. Sin celular, usa «Copiar mensaje».</p>
 </section>
@@ -35,7 +37,7 @@
 </main>
 <script src="../vip/vip.js?v=5"></script>
 <script>
-var K = leer('rpK'), D = [], FILTRO = 'todos', SEDE = '';
+var K = leer('rpK'), D = [], FILTRO = 'todos', SEDE = '', SEL = {}, EDIT = null, FUERA = [], VISTOS = [];
 var PLANT = 'Estimado(a) {nombre}:\n\nLa alcaldesa Alessandra Rojo de la Vega tiene el honor de invitarle a su 2º Informe de Actividades, el sábado 16 de enero de 2027{sede}.\n\nPara confirmar su asistencia y recibir su acceso personal (incluye un acompañante), ingrese a su enlace:\n{enlace}\n\nAgradecemos de antemano su respuesta.\nComisión de Relaciones Públicas · Alcaldía Cuauhtémoc';
 try { PLANT = localStorage.getItem('rpPlantilla') || PLANT; } catch (e) {}
 $('plantilla').value = PLANT;
@@ -49,7 +51,7 @@ var ROT = { confirmo: 'Confirmó', declino: 'Declinó', visto: 'Abrió, sin resp
 function cargar(primera) {
   return api({ a: 'panel', k: K }).then(function (r) {
     if (!r.ok) { if (primera) { $('l-err').classList.remove('oculto'); } return; }
-    guardar('rpK', K); D = r.lista; SEDE = r.sede || ''; $('login').classList.add('oculto'); $('panel').classList.remove('oculto'); pintar();
+    guardar('rpK', K); if (primera) fuera(); if (EDIT !== null) return; D = r.lista; SEDE = r.sede || ''; $('login').classList.add('oculto'); $('panel').classList.remove('oculto'); pintar();
   }).catch(function () { if (primera) { $('l-err').textContent = 'No se pudo conectar.'; $('l-err').classList.remove('oculto'); } });
 }
 function pintar() {
@@ -58,25 +60,53 @@ function pintar() {
   var cnt = { todos: n, pendiente: 0, visto: 0, confirmo: 0, declino: 0 }; D.forEach(function (x) { cnt[estado(x)]++; });
   $('cifras').innerHTML = [['Invitados', n], ['Confirmaron', c.length], ['Acompañantes', ac], ['Asistentes esperados', c.length + ac], ['Declinaron', cnt.declino], ['Sin responder', cnt.pendiente + cnt.visto], ['Han entrado', ent]]
     .map(function (a) { return '<div><b>' + a[1] + '</b><span>' + a[0] + '</span></div>'; }).join('');
-  $('chips').innerHTML = [['todos', 'Todos'], ['pendiente', 'Sin abrir'], ['visto', 'Abrió, sin responder'], ['confirmo', 'Confirmaron'], ['declino', 'Declinaron']]
-    .map(function (a) { return '<button class="chip' + (FILTRO === a[0] ? ' on' : '') + '" data-f="' + a[0] + '">' + a[1] + ' (' + cnt[a[0]] + ')</button>'; }).join('');
+  $('chips').innerHTML = [['todos', 'Todos'], ['pendiente', 'Sin abrir'], ['visto', 'Abrió, sin responder'], ['confirmo', 'Confirmaron'], ['declino', 'Declinaron'], ['quitados', 'Quitados']]
+    .map(function (a) { return '<button class="chip' + (FILTRO === a[0] ? ' on' : '') + '" data-f="' + a[0] + '">' + a[1] + ' (' + (a[0] === 'quitados' ? FUERA.length : cnt[a[0]]) + ')</button>'; }).join('');
   var cats = {}; D.forEach(function (x) { cats[x.cat] = 1; }); var sel = $('cat'), v = sel.value;
   sel.innerHTML = '<option value="">Todas las categorías</option>' + Object.keys(cats).sort().map(function (k) { return '<option>' + esc(k) + '</option>'; }).join(''); sel.value = v;
   var q = $('buscar').value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  if (FILTRO === 'quitados') {
+    VISTOS = []; $('cuenta').textContent = FUERA.length + ' quitados'; $('selTodos').style.display = $('quitarSel').style.display = 'none';
+    $('lista').innerHTML = FUERA.map(function (x) { return '<div class="fila"><div><div class="nm">' + esc(x.nombre) + '</div><div class="cg">' + esc(x.cargo) + '</div></div><span></span><div class="ac"><button class="btn peq sec" data-r="' + esc(x.id) + '">Regresar</button></div></div>'; }).join('');
+    return;
+  }
+  $('selTodos').style.display = '';
   var L = D.filter(function (x) {
     return (FILTRO === 'todos' || estado(x) === FILTRO) && (!sel.value || x.cat === sel.value) &&
       (!q || (x.nombre + ' ' + x.cargo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q) >= 0);
   });
   $('cuenta').textContent = L.length + ' de ' + n;
+  VISTOS = L.map(function (x) { return x.id; }); botonSel();
   $('lista').innerHTML = L.map(function (x) {
     var e = estado(x), i = D.indexOf(x);
+    if (EDIT === x.id) return '<div class="fila"><div style="display:grid;gap:8px;width:100%"><input id="eNom" value="' + att(x.nombre) + '" placeholder="Nombre"><input id="eCar" value="' + att(x.cargo) + '" placeholder="Cargo"><input id="eCel" inputmode="tel" value="' + att(x.cel) + '" placeholder="Celular (10 dígitos)"><div class="ac"><button class="btn peq" data-g="' + att(x.id) + '">Guardar</button><button class="btn peq sec" data-x="1">Cancelar</button></div></div></div>';
     var wa = x.cel && x.cel.length === 10 ? '<a class="btn peq" target="_blank" rel="noopener" href="https://wa.me/52' + x.cel + '?text=' + encodeURIComponent(msg(x)) + '">WhatsApp</a>' : '';
-    return '<div class="fila"><div><div class="nm">' + esc(x.nombre) + ' <small class="mut">' + esc(/^\d{1,4}$/.test(x.id) ? ('0000' + x.id).slice(-4) : x.id) + '</small></div><div class="cg">' + esc(x.cargo) + '</div></div>' +
+    return '<div class="fila"><div><div class="nm"><input type="checkbox" data-s="' + att(x.id) + '"' + (SEL[x.id] ? ' checked' : '') + ' style="width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px">' + esc(x.nombre) + ' <small class="mut">' + esc(/^\d{1,4}$/.test(x.id) ? ('0000' + x.id).slice(-4) : x.id) + '</small></div><div class="cg">' + esc(x.cargo) + '</div></div>' +
       '<span class="est ' + e + '">' + ROT[e] + '</span><div class="ac">' + wa +
       '<button class="btn peq sec" data-m="' + i + '">Copiar mensaje</button><button class="btn peq sec" data-e="' + i + '">Copiar enlace</button>' +
+      '<button class="btn peq sec" data-ed="' + att(x.id) + '">Editar</button><button class="btn peq no" data-q="' + att(x.id) + '">Quitar</button>' +
       (x.estado === 'confirmó' ? '<span class="mut" style="align-self:center;font-size:12.5px">' + (x.acomp ? 'Con acompañante' + (x.nacomp ? ': ' + esc(x.nacomp) : '') : 'Sin acompañante') + (x.ent1 || x.ent2 ? ' · entró ' + esc(x.ent1 || x.ent2) : '') + '</span>' : '') + '</div></div>';
   }).join('');
 }
+function att(v) { return esc(v == null ? '' : v).replace(/"/g, '&quot;'); }
+function marcados() { return D.filter(function (x) { return SEL[x.id]; }).map(function (x) { return x.id; }); }
+function botonSel() { var n = marcados().length; $('quitarSel').style.display = n ? '' : 'none'; $('quitarSel').textContent = 'Quitar seleccionados (' + n + ')'; }
+function fuera() { return api({ a: 'pr_inv_fuera_lista', k: K }).then(function (r) { if (r.ok) { FUERA = r.lista; pintar(); } }); }
+function hacer(p, listo) {
+  $('aviso').textContent = 'Guardando…';
+  return api(p).then(function (r) {
+    if (!r.ok) { $('aviso').textContent = r.e === 'no' ? 'Falta publicar la nueva versión en Apps Script.' : 'No se pudo (' + (r.e || 'error') + ').'; return; }
+    $('aviso').textContent = listo; EDIT = null; SEL = {}; return cargar(false).then(fuera);
+  }).catch(function () { $('aviso').textContent = 'Sin conexión. Revisa e intenta de nuevo.'; });
+}
+function quitar(ids) {
+  var x = D.filter(function (y) { return ids.indexOf(y.id) >= 0; });
+  if (!ids.length || !confirm('¿Quitar ' + (ids.length === 1 ? 'a ' + x[0].nombre : ids.length + ' invitados') + '? Su enlace deja de funcionar. Los puedes regresar desde «Quitados».')) return;
+  hacer({ a: 'pr_inv_quitar', k: K, ids: ids.join(',') }, 'Quitados: ' + ids.length + '.');
+}
+$('selTodos').onclick = function () { VISTOS.forEach(function (id) { SEL[id] = 1; }); pintar(); };
+$('quitarSel').onclick = function () { quitar(marcados()); };
+document.addEventListener('change', function (ev) { var d = ev.target.dataset; if (d && d.s !== undefined) { if (ev.target.checked) SEL[d.s] = 1; else delete SEL[d.s]; botonSel(); } });
 function copiar(txt, btn) {
   var ok = function () { var t = btn.textContent; btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = t; }, 1400); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { prompt('Copia el texto:', txt); });
@@ -87,9 +117,14 @@ document.addEventListener('click', function (ev) {
   if (b.dataset.f) { FILTRO = b.dataset.f; pintar(); }
   if (b.dataset.m) copiar(msg(D[b.dataset.m]), b);
   if (b.dataset.e) copiar(enlace(D[b.dataset.e].t), b);
+  if (b.dataset.ed) { EDIT = b.dataset.ed; pintar(); }
+  if (b.dataset.x) { EDIT = null; pintar(); }
+  if (b.dataset.q) quitar([b.dataset.q]);
+  if (b.dataset.r) hacer({ a: 'pr_inv_regresar', k: K, ids: b.dataset.r }, 'Regresado a la lista.');
+  if (b.dataset.g) { var g = { a: 'pr_inv_editar', k: K, id: b.dataset.g, nombre: $('eNom').value.trim(), cargo: $('eCar').value.trim(), cel: $('eCel').value }; if (g.nombre) hacer(g, 'Cambios guardados.'); }
 });
 $('buscar').oninput = $('cat').onchange = pintar; $('plantilla').addEventListener('input', pintar);
 $('f-login').onsubmit = function (ev) { ev.preventDefault(); K = $('clave').value.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '').toUpperCase(); $('l-err').classList.add('oculto'); cargar(true); };
 if (K) cargar(false);
-setInterval(function () { if (K && !$('panel').classList.contains('oculto') && document.activeElement.id !== 'plantilla') cargar(false); }, 60000);
+setInterval(function () { if (K && !$('panel').classList.contains('oculto') && document.activeElement.id !== 'plantilla' && EDIT === null) cargar(false); }, 60000);
 </script><script src="../vip/dock.js?v=1"></script><script src="../vip/ui.js?v=2"></script></body></html>
