@@ -595,4 +595,14 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
   b.onclick = function () { W = window.open(O + '/arena/', 'arena3d'); antes = ''; };
   barra.appendChild(b);
 })();
+
+/* interruptor de fotos e iniciales sobre los asientos */
+(function () {
+  var barra = document.querySelector('#mapa .tools'); if (!barra || document.getElementById('b-fotos')) return;
+  var css = document.createElement('style'), ver = true, b = document.createElement('button');
+  css.textContent = '#mapa.sinfotos svg g.avs{display:none}'; document.head.appendChild(css);
+  b.type = 'button'; b.id = 'b-fotos'; b.textContent = 'Fotos: sí'; b.title = 'Muestra u oculta las fotos e iniciales';
+  b.onclick = function () { ver = !ver; if (window.GV) window.GV.classList.add('avs'); document.getElementById('mapa').classList.toggle('sinfotos', !ver); b.textContent = ver ? 'Fotos: sí' : 'Fotos: no'; };
+  barra.appendChild(b);
+})();
 </script><script src="../vip/dock.js?v=1"></script></body></html>
