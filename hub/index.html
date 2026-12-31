@@ -174,8 +174,11 @@ function entrar(r, k) {
   guardar('acK', adm || r.roles.indexOf('prensa') >= 0 ? k : ''); guardar('adK', adm ? k : ''); guardar('rpK', r.roles.indexOf('rp') >= 0 ? k : ''); guardar('puK', r.roles.indexOf('puerta') >= 0 ? k : '');
   document.querySelectorAll('[data-rol]').forEach(function (e) { e.classList.toggle('oculto', r.roles.indexOf(e.dataset.rol) < 0); });
   var solo = r.roles.join() === 'prensa';                              // la clave de prensa no ve el registro de invitados
-  document.querySelector('.dk a[data-t="Registro de invitados"]').classList.toggle('oculto', solo);
-  $('npan').textContent = document.querySelectorAll('#rej .ap:not(.oculto)').length + 2; $('quien').textContent = r.nombre; $('mbq').textContent = r.nombre;
+  var sin = /fer(nanda)? torres/i.test(r.nombre);            // Fer: sin Prensa ni Registros en su hub
+  if (sin) document.querySelectorAll('#rej [data-rol="prensa"], #rej a[href="../registros/"]').forEach(function (e) { e.classList.add('oculto'); });
+  document.querySelector('.dk a[data-t="Registro de invitados"]').classList.toggle('oculto', solo || sin);
+  document.querySelector('.dk a[data-t="Registro de prensa"]').classList.toggle('oculto', sin);
+  $('npan').textContent = document.querySelectorAll('#rej .ap:not(.oculto)').length + (sin ? 0 : 2); $('quien').textContent = r.nombre; $('mbq').textContent = r.nombre;
   $('login').classList.add('oculto'); $('hub').classList.remove('oculto');
   cuenta(); if (!window._cd) window._cd = setInterval(cuenta, 1000);
   if (adm) cargarUsr();
