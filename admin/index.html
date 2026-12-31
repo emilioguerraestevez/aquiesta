@@ -19,7 +19,7 @@ body{overflow-x:hidden}
 .tools{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
 .tools button{border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--tinta);font:600 12px var(--sf);padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .tools button.on{background:var(--azul);color:#fff}
-.leyenda{position:absolute;left:72px;bottom:16px;background:rgba(255,255,255,.94);color:var(--tinta);border-radius:14px;padding:8px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
+.leyenda{position:absolute;left:72px;bottom:16px;background:rgba(255,255,255,.94);color:#1d1d1f;border-radius:14px;padding:8px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap;max-width:80%}
 .pwr{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:6px;opacity:.4;pointer-events:none}.pwr span{font:600 8px var(--sf);letter-spacing:.2em;text-transform:uppercase}.pwr img{height:10px;width:auto}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .tip{position:absolute;pointer-events:none;background:#fff;color:#101528;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;z-index:3;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
@@ -666,10 +666,10 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
 (function () {
   var css = document.createElement('style');
   css.textContent = '#alta{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:16px;font-family:var(--sf)}' +
-    '#alta .c{width:420px;max-width:100%;max-height:90vh;overflow:auto;background:#fff;color:var(--tinta);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}' +
-    '#alta h3{margin:0 0 10px;font-size:18px}#alta input,#alta select{box-sizing:border-box;width:100%;padding:11px 12px;border:0;border-radius:12px;background:#f2f2f7;font:500 14px var(--sf);margin:4px 0;color:inherit}' +
-    '#alta .op{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:14px;background:#f7f7fa;padding:8px;margin:6px 0;cursor:pointer;font:500 12.5px var(--sf);color:inherit}' +
-    '#alta .op.on{border-color:#007aff;background:#eef6ff}#alta .op img,#alta .op i{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center top;background:#e5e5ea;flex:0 0 auto}' +
+    '#alta .c{width:420px;max-width:100%;max-height:90vh;overflow:auto;background:var(--sup,#fff);color:var(--tinta);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}' +
+    '#alta h3{margin:0 0 10px;font-size:18px}#alta input,#alta select{box-sizing:border-box;width:100%;padding:11px 12px;border:0;border-radius:12px;background:var(--fondo,#f2f2f7);font:500 14px var(--sf);margin:4px 0;color:var(--tinta)}' +
+    '#alta .op{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:14px;background:var(--fondo,#f7f7fa);padding:8px;margin:6px 0;cursor:pointer;font:500 12.5px var(--sf);color:inherit}' +
+    '#alta .op.on{border-color:#007aff;background:rgba(0,122,255,.14)}#alta .op img,#alta .op i{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center top;background:#e5e5ea;flex:0 0 auto}' +
     '#alta .op b{display:block;font-size:14px}#alta .op span{display:block;color:var(--mut);line-height:1.3}#alta .m{font-size:12.5px;color:var(--mut);margin:8px 2px}' +
     '#alta .f{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#b-alta{margin:2px 0 6px}';
   document.head.appendChild(css);
@@ -705,7 +705,7 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     var v = document.createElement('div'); v.id = 'alta';
     v.innerHTML = '<div class="c"><h3>Añadir invitado</h3><input id="al-n" placeholder="Nombre y apellidos" autocomplete="off">' +
       '<div class="f" style="margin-top:4px"><button class="btn peq" id="al-b">Buscar cargo y foto</button></div><div id="al-r"></div>' +
-      '<input id="al-c" placeholder="Cargo" autocomplete="off"><select id="al-k">' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
+      '<input id="al-c" placeholder="Cargo" autocomplete="off"><input id="al-t" inputmode="tel" placeholder="Celular (para mandarle su WhatsApp)" autocomplete="off"><select id="al-k">' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
       '<input id="al-f" placeholder="Enlace de la foto (opcional)" autocomplete="off"><div class="m" id="al-m"></div>' +
       '<div class="f"><button class="btn peq sec" id="al-x">Cancelar</button><button class="btn peq" id="al-ok">Añadir</button></div></div>';
     document.body.appendChild(v);
@@ -738,7 +738,7 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
       if (ya && !seguro) { seguro = true; M.textContent = 'Ya está en la lista (ID ' + ya.id + '). Toca «Añadir» otra vez solo si es otra persona.'; return; }
       if (foto && !/^https:\/\/[\w.\-]+\/[^\s"'<>~;]{4,300}$/.test(foto)) { M.textContent = 'El enlace de la foto debe empezar con https y no llevar ; ni ~.'; return; }
       ok.disabled = true; M.textContent = 'Guardando…';
-      api({ a: 'pr_inv_nuevo', k: K, nombre: nom, cargo: q('al-c').value.trim(), cat: q('al-k').value, otro: seguro ? 1 : 0 }).then(function (r) {
+      api({ a: 'pr_inv_nuevo', k: K, nombre: nom, cargo: q('al-c').value.trim(), cat: q('al-k').value, cel: q('al-t').value.replace(/\D/g, '').slice(-10), otro: seguro ? 1 : 0 }).then(function (r) {
         if (!r.ok) throw new Error(r.e || 'error');
         return (foto ? api({ a: 'as_fotos', k: K, i: r.id + '~' + foto }) : Promise.resolve({ ok: true })).then(function (f) {
           cerrar(); BUSCA = nom; ELEG = r.id; ELEG_P = 'inv'; cargar();
@@ -754,5 +754,32 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     b.onclick = function () { abrir(q.value.trim()); }; q.parentNode.insertBefore(b, q);
   }
   new MutationObserver(boton).observe(document.body, { childList: true, subtree: true }); boton();
+})();
+</script>
+<script>
+/* × en cada invitado de la lista: lo saca de la lista y libera su asiento (se recupera en el panel de RP → Quitados) */
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '#lst .it,#lst2 .it{position:relative;padding-right:40px}.it .quita{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(120,120,128,.18);color:var(--mut);font:500 17px/1 var(--sf);cursor:pointer}.it .quita:hover{background:#d70015;color:#fff}';
+  document.head.appendChild(css);
+  function pon() {
+    document.querySelectorAll('#lst .it[data-i],#lst2 .it[data-i]').forEach(function (it) {
+      if (it.querySelector('.quita')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'quita'; b.textContent = '×'; b.title = 'Quitar de la lista';
+      b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      b.addEventListener('click', function (e) {
+        e.stopPropagation(); e.preventDefault();
+        var x = INV[it.dataset.i]; if (!x) return;
+        confirmar({ titulo: '¿Quitar a ' + x.nombre + '?', texto: 'Sale de la lista, se libera su asiento y su enlace deja de funcionar. Se puede recuperar en el panel de RP, en «Quitados».', ok: 'Quitar' }).then(function (v) {
+          if (!v) return; b.disabled = true;
+          api({ a: 'pr_inv_quitar', k: K, ids: x.id }).then(function (r) {
+            if (!r.ok) throw 0; if (ELEG === x.id) ELEG = null; aviso(x.nombre + ' quitado de la lista.', 3000); cargar();
+          }).catch(function () { b.disabled = false; aviso('No se pudo quitar', 2500); });
+        });
+      });
+      it.appendChild(b);
+    });
+  }
+  new MutationObserver(pon).observe(document.body, { childList: true, subtree: true }); pon();
 })();
 </script><script src="../vip/dock.js?v=1"></script></body></html>

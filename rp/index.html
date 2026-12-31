@@ -38,7 +38,7 @@
 <script src="../vip/vip.js?v=5"></script>
 <script>
 var K = leer('rpK'), D = [], FILTRO = 'todos', SEDE = '', SEL = {}, EDIT = null, FUERA = [], VISTOS = [];
-var PLANT = 'Estimado(a) {nombre}:\n\nLa alcaldesa Alessandra Rojo de la Vega tiene el honor de invitarle a su 2º Informe de Actividades, el sábado 16 de enero de 2027{sede}.\n\nPara confirmar su asistencia y recibir su acceso personal (incluye un acompañante), ingrese a su enlace:\n{enlace}\n\nAgradecemos de antemano su respuesta.\nComisión de Relaciones Públicas · Alcaldía Cuauhtémoc';
+var PLANT = 'Estimado(a) {nombre}:\n\nLa alcaldesa Alessandra Rojo de la Vega tiene el honor de invitarle a su 2º Informe de Actividades, el sábado 16 de enero de 2027{sede}.{lugar}\n\nPara confirmar su asistencia y recibir su acceso personal (incluye un acompañante), ingrese a su enlace:\n{enlace}\n\nAgradecemos de antemano su respuesta.\nComisión de Relaciones Públicas · Alcaldía Cuauhtémoc';
 try { PLANT = localStorage.getItem('rpPlantilla') || PLANT; } catch (e) {}
 $('plantilla').value = PLANT;
 $('plantilla').oninput = function () { try { localStorage.setItem('rpPlantilla', this.value); } catch (e) {} };
@@ -49,7 +49,11 @@ function plano(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 function pila(n) { var t = String(n).replace(/\([^)]*\)/g, ' ').trim().replace(/^((cardenal|dr|dra|lic|mtro|mtra|ing|sen|dip|emb|mons|sr|sra|don|doña|gral)\.?\s+)+/i, '').split(/\s+/), d = t.slice(0, 2).join(' '); return COMPUESTOS.indexOf(plano(d)) >= 0 ? d : t[0]; }
 function enlace(x) { var s = plano(pila(x.nombre)).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return location.origin + (SLUGS.indexOf(s) >= 0 ? '/para/' + s + '/' : '/invitado/') + '?t=' + x.t; }
 // saludos:fin
-function msg(x) { return $('plantilla').value.replace('{nombre}', x.nombre.replace(/\s*\(.*\)\s*$/, '')).replace('{sede}', SEDE ? ', ' + SEDE : '').replace('{enlace}', enlace(x)); }
+function msg(x) {
+  var t = $('plantilla').value, l = x.lugar ? '\n\nSu lugar: ' + x.lugar + (x.lugar2 ? '\nAcompañante: ' + x.lugar2 : '') : '';
+  if (t.indexOf('{lugar}') < 0) t = t.indexOf('\n\nPara confirmar') >= 0 ? t.replace('\n\nPara confirmar', '{lugar}\n\nPara confirmar') : t.replace('{enlace}', '{enlace}{lugar}');   // plantillas guardadas antes
+  return t.replace('{lugar}', l).replace('{nombre}', x.nombre.replace(/\s*\(.*\)\s*$/, '')).replace('{sede}', SEDE ? ', ' + SEDE : '').replace('{enlace}', enlace(x));
+}
 function estado(x) { return x.estado === 'confirmó' ? 'confirmo' : x.estado === 'declinó' ? 'declino' : x.visto ? 'visto' : 'pendiente'; }
 var ROT = { confirmo: 'Confirmó', declino: 'Declinó', visto: 'Abrió, sin responder', pendiente: 'Sin abrir' };
 
@@ -87,7 +91,7 @@ function pintar() {
     if (EDIT === x.id) return '<div class="fila"><div style="display:grid;gap:8px;width:100%"><input id="eNom" value="' + att(x.nombre) + '" placeholder="Nombre"><input id="eCar" value="' + att(x.cargo) + '" placeholder="Cargo"><input id="eCel" inputmode="tel" value="' + att(x.cel) + '" placeholder="Celular (10 dígitos)"><div class="ac"><button class="btn peq" data-g="' + att(x.id) + '">Guardar</button><button class="btn peq sec" data-x="1">Cancelar</button></div></div></div>';
     var wa = x.cel && x.cel.length === 10 ? '<a class="btn peq" target="_blank" rel="noopener" href="https://wa.me/52' + x.cel + '?text=' + encodeURIComponent(msg(x)) + '">WhatsApp</a>' : '';
     return '<div class="fila"><div><div class="nm"><input type="checkbox" data-s="' + att(x.id) + '"' + (SEL[x.id] ? ' checked' : '') + ' style="width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px">' + esc(x.nombre) + ' <small class="mut">' + esc(/^\d{1,4}$/.test(x.id) ? ('0000' + x.id).slice(-4) : x.id) + '</small></div><div class="cg">' + esc(x.cargo) + '</div></div>' +
-      '<span class="est ' + e + '">' + ROT[e] + '</span><div class="ac">' + wa +
+      '<span class="est ' + e + '">' + ROT[e] + '</span><div class="ac">' + (x.lugar ? '<span class="mut" style="flex-basis:100%;font-size:12.5px">' + esc(x.lugar) + '</span>' : '<span class="mut" style="flex-basis:100%;font-size:12.5px">Sin lugar todavía</span>') + wa +
       '<button class="btn peq sec" data-m="' + i + '">Copiar mensaje</button><button class="btn peq sec" data-e="' + i + '">Copiar enlace</button>' +
       '<button class="btn peq sec" data-ed="' + att(x.id) + '">Editar</button><button class="btn peq no" data-q="' + att(x.id) + '">Quitar</button>' +
       (x.estado === 'confirmó' ? '<span class="mut" style="align-self:center;font-size:12.5px">' + (x.acomp ? 'Con acompañante' + (x.nacomp ? ': ' + esc(x.nacomp) : '') : 'Sin acompañante') + (x.ent1 || x.ent2 ? ' · entró ' + esc(x.ent1 || x.ent2) : '') + '</span>' : '') + '</div></div>';
