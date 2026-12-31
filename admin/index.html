@@ -671,7 +671,7 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     '#alta .op{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:14px;background:var(--fondo,#f7f7fa);padding:8px;margin:6px 0;cursor:pointer;font:500 12.5px var(--sf);color:inherit}' +
     '#alta .op.on{border-color:#007aff;background:rgba(0,122,255,.14)}#alta .op img,#alta .op i{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center top;background:#e5e5ea;flex:0 0 auto}' +
     '#alta .op b{display:block;font-size:14px}#alta .op span{display:block;color:var(--mut);line-height:1.3}#alta .m{font-size:12.5px;color:var(--mut);margin:8px 2px}' +
-    '#alta .f{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#b-alta{margin:2px 0 6px}';
+    '#alta .f{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#al-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 6px}#side #b-alta{background:linear-gradient(120deg,#0017bf 0%,#5b1fb0 48%,#e3001b 100%);color:#fff;border:0;margin:0}#al-fila small{font:500 10px var(--sf);color:var(--mut);opacity:.75;letter-spacing:.02em}#al-fila small b{font-weight:700}';
   document.head.appendChild(css);
 
   function wj(host, q) { return fetch('https://' + host + '/w/api.php?format=json&origin=*&' + q, { referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }); }
@@ -750,8 +750,8 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
 
   function boton() {
     var q = document.getElementById('q'); if (!q || document.getElementById('b-alta')) return;
-    var b = document.createElement('button'); b.type = 'button'; b.id = 'b-alta'; b.className = 'btn peq'; b.textContent = '+ Añadir invitado';
-    b.onclick = function () { abrir(q.value.trim()); }; q.parentNode.insertBefore(b, q);
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'b-alta'; b.className = 'btn peq'; b.textContent = 'Añadir invitado';
+    b.onclick = function () { abrir(q.value.trim()); }; var f = document.createElement('div'), s = document.createElement('small'); f.id = 'al-fila'; s.innerHTML = 'powered with <b>astraIntelligence</b>'; f.appendChild(b); f.appendChild(s); q.parentNode.insertBefore(f, q);
   }
   new MutationObserver(boton).observe(document.body, { childList: true, subtree: true }); boton();
 })();
