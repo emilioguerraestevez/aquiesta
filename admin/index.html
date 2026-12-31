@@ -660,4 +660,99 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
   b.onclick = function () { ver = !ver; if (window.GV) window.GV.classList.add('avs'); document.getElementById('mapa').classList.toggle('sinfotos', !ver); b.textContent = ver ? 'IDs: sí' : 'IDs: no'; };
   barra.appendChild(b);
 })();
+</script>
+<script>
+/* + Añadir invitado: busca cargo y foto en Wikipedia; la persona elegida la confirma quien captura */
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '#alta{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:16px;font-family:var(--sf)}' +
+    '#alta .c{width:420px;max-width:100%;max-height:90vh;overflow:auto;background:#fff;color:var(--tinta);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}' +
+    '#alta h3{margin:0 0 10px;font-size:18px}#alta input,#alta select{box-sizing:border-box;width:100%;padding:11px 12px;border:0;border-radius:12px;background:#f2f2f7;font:500 14px var(--sf);margin:4px 0;color:inherit}' +
+    '#alta .op{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:14px;background:#f7f7fa;padding:8px;margin:6px 0;cursor:pointer;font:500 12.5px var(--sf);color:inherit}' +
+    '#alta .op.on{border-color:#007aff;background:#eef6ff}#alta .op img,#alta .op i{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center top;background:#e5e5ea;flex:0 0 auto}' +
+    '#alta .op b{display:block;font-size:14px}#alta .op span{display:block;color:var(--mut);line-height:1.3}#alta .m{font-size:12.5px;color:var(--mut);margin:8px 2px}' +
+    '#alta .f{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#b-alta{margin:2px 0 6px}';
+  document.head.appendChild(css);
+
+  function wj(host, q) { return fetch('https://' + host + '/w/api.php?format=json&origin=*&' + q, { referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }); }
+  function buscar(nombre) {
+    return wj('es.wikipedia.org', 'action=query&generator=search&gsrlimit=5&gsrsearch=' + encodeURIComponent(nombre) +
+      '&prop=pageimages|description|extracts|pageprops&piprop=thumbnail&pithumbsize=330&exintro=1&explaintext=1&exsentences=2&exlimit=5').then(function (r) {
+      var pal = norm(nombre).split(/\s+/).filter(function (w) { return w.length > 2; });
+      var L = Object.keys((r.query || {}).pages || {}).map(function (k) { return r.query.pages[k]; }).sort(function (a, b) { return a.index - b.index; })
+        .filter(function (p) { var t = norm(p.title); return pal.filter(function (w) { return t.indexOf(w) >= 0; }).length >= Math.min(2, pal.length); });   // que el artículo sea de esa persona, no uno que solo la menciona
+      return L.map(function (p) { return { titulo: p.title.replace(/\s*\(.*\)$/, ''), desc: p.description || '', resumen: p.extract || '', foto: p.thumbnail ? p.thumbnail.source : '', q: (p.pageprops || {}).wikibase_item || '' }; });
+    }).then(cargosVigentes);
+  }
+  function cargosVigentes(L) {                              // cargo sin fecha de término según Wikidata; si no hay, se queda la descripción
+    var qs = L.map(function (x) { return x.q; }).filter(Boolean); if (!qs.length) return L;
+    return wj('www.wikidata.org', 'action=wbgetentities&props=claims&ids=' + qs.join('|')).then(function (r) {
+      var ids = [];
+      L.forEach(function (x) {
+        var c = (((r.entities || {})[x.q] || {}).claims || {}), v = (c.P39 || []).filter(function (s) { return s.rank !== 'deprecated' && !(s.qualifiers || {}).P582 && (s.qualifiers || {}).P580 && s.mainsnak.datavalue; })
+          .sort(function (a, b) { return a.qualifiers.P580[0].datavalue.value.time < b.qualifiers.P580[0].datavalue.value.time ? 1 : -1; })[0];
+        if (v && !c.P570) { x.pq = v.mainsnak.datavalue.value.id; ids.push(x.pq); }
+      });
+      if (!ids.length) return L;
+      return wj('www.wikidata.org', 'action=wbgetentities&props=labels&languages=es&ids=' + ids.join('|')).then(function (l) {
+        L.forEach(function (x) { var e = x.pq && l.entities[x.pq]; if (e && e.labels.es) { x.cargo = e.labels.es.value; x.cargo = x.cargo.charAt(0).toUpperCase() + x.cargo.slice(1); x.cargo = x.cargo.replace(/^Gobernantes? del? /, 'Gobernador(a) de '); } }); return L;
+      });
+    }).catch(function () { return L; });
+  }
+
+  function abrir(inicial) {
+    var cuenta = {}; INVL.forEach(function (x) { if (x.cat) cuenta[x.cat] = (cuenta[x.cat] || 0) + 1; }); var cats = Object.keys(cuenta).sort(function (p, q) { return cuenta[q] - cuenta[p]; });   // la más común queda por defecto
+    var v = document.createElement('div'); v.id = 'alta';
+    v.innerHTML = '<div class="c"><h3>Añadir invitado</h3><input id="al-n" placeholder="Nombre y apellidos" autocomplete="off">' +
+      '<div class="f" style="margin-top:4px"><button class="btn peq" id="al-b">Buscar cargo y foto</button></div><div id="al-r"></div>' +
+      '<input id="al-c" placeholder="Cargo" autocomplete="off"><select id="al-k">' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
+      '<input id="al-f" placeholder="Enlace de la foto (opcional)" autocomplete="off"><div class="m" id="al-m"></div>' +
+      '<div class="f"><button class="btn peq sec" id="al-x">Cancelar</button><button class="btn peq" id="al-ok">Añadir</button></div></div>';
+    document.body.appendChild(v);
+    var q = function (i) { return v.querySelector('#' + i); }, n = q('al-n'), seguro = false;
+    n.value = inicial || ''; n.focus();
+    function cerrar() { v.remove(); }
+    q('al-x').onclick = cerrar; v.addEventListener('pointerdown', function (e) { if (e.target === v) cerrar(); });
+    v.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') cerrar(); if (e.key === 'Enter' && e.target === n) q('al-b').click(); });
+    var puesto = { c: '', f: '' };                           // lo que llenó la búsqueda, para no arrastrarlo a otro nombre
+    function poner(c, f) { q('al-c').value = puesto.c = c; q('al-f').value = puesto.f = f; }
+    n.oninput = function () { q('al-r').innerHTML = ''; if (q('al-c').value === puesto.c) q('al-c').value = ''; if (q('al-f').value === puesto.f) q('al-f').value = ''; seguro = false; q('al-m').textContent = ''; };
+    q('al-b').onclick = function () {
+      var nom = n.value.trim(), R = q('al-r'); if (nom.length < 4) return;
+      R.innerHTML = '<div class="m">Buscando…</div>';
+      buscar(nom).then(function (L) {
+        if (n.value.trim() !== nom) return;
+        if (!L.length) { R.innerHTML = '<div class="m">No aparece en Wikipedia. Escribe el cargo y, si tienes, el enlace de su foto; o pídele a Claude que lo investigue.</div>'; return; }
+        R.innerHTML = '<div class="m">¿Quién es? Toca la persona correcta y revisa el cargo: puede estar atrasado.</div>' + L.map(function (x, i) {
+          return '<button class="op" data-o="' + i + '">' + (x.foto ? '<img referrerpolicy="no-referrer" src="' + esc(x.foto) + '" alt="">' : '<i></i>') + '<span><b>' + esc(x.titulo) + '</b><span>' + esc(x.cargo || x.desc) + '</span><span>' + esc(x.resumen.slice(0, 130)) + '</span></span></button>'; }).join('');
+        R.querySelectorAll('.op').forEach(function (b) { b.onclick = function () {
+          var x = L[+b.dataset.o]; R.querySelectorAll('.op').forEach(function (o) { o.classList.toggle('on', o === b); });
+          poner(x.cargo || x.desc, x.foto);
+        }; });
+      }).catch(function () { R.innerHTML = '<div class="m">No se pudo buscar. Puedes capturarlo a mano.</div>'; });
+    };
+    q('al-ok').onclick = function () {
+      var ok = q('al-ok'), nom = n.value.trim().replace(/\s+/g, ' '), foto = q('al-f').value.trim(), M = q('al-m');
+      if (nom.length < 4) { M.textContent = 'Falta el nombre.'; return; }
+      var ya = INVL.filter(function (x) { return norm(x.nombre) === norm(nom); })[0];
+      if (ya && !seguro) { seguro = true; M.textContent = 'Ya está en la lista (ID ' + ya.id + '). Toca «Añadir» otra vez solo si es otra persona.'; return; }
+      if (foto && !/^https:\/\/[\w.\-]+\/[^\s"'<>~;]{4,300}$/.test(foto)) { M.textContent = 'El enlace de la foto debe empezar con https y no llevar ; ni ~.'; return; }
+      ok.disabled = true; M.textContent = 'Guardando…';
+      api({ a: 'pr_inv_nuevo', k: K, nombre: nom, cargo: q('al-c').value.trim(), cat: q('al-k').value, otro: seguro ? 1 : 0 }).then(function (r) {
+        if (!r.ok) throw new Error(r.e || 'error');
+        return (foto ? api({ a: 'as_fotos', k: K, i: r.id + '~' + foto }) : Promise.resolve({ ok: true })).then(function (f) {
+          cerrar(); BUSCA = nom; ELEG = r.id; ELEG_P = 'inv'; cargar();
+          aviso(f.ok ? nom + ' añadido. Ya puedes sentarlo.' : nom + ' añadido, pero la foto no se guardó.', 4000);
+        });
+      }).catch(function () { ok.disabled = false; M.textContent = 'No se pudo guardar.'; });
+    };
+  }
+
+  function boton() {
+    var q = document.getElementById('q'); if (!q || document.getElementById('b-alta')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'b-alta'; b.className = 'btn peq'; b.textContent = '+ Añadir invitado';
+    b.onclick = function () { abrir(q.value.trim()); }; q.parentNode.insertBefore(b, q);
+  }
+  new MutationObserver(boton).observe(document.body, { childList: true, subtree: true }); boton();
+})();
 </script><script src="../vip/dock.js?v=1"></script></body></html>
