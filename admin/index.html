@@ -704,7 +704,7 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     var cuenta = {}; INVL.forEach(function (x) { if (x.cat) cuenta[x.cat] = (cuenta[x.cat] || 0) + 1; }); var cats = Object.keys(cuenta).sort(function (p, q) { return cuenta[q] - cuenta[p]; });   // la más común queda por defecto
     var v = document.createElement('div'); v.id = 'alta';
     v.innerHTML = '<div class="c"><h3>Añadir invitado</h3><input id="al-n" placeholder="Nombre y apellidos" autocomplete="off">' +
-      '<div class="f" style="margin-top:4px"><button class="btn peq" id="al-b">Buscar cargo y foto</button></div><div id="al-r"></div>' +
+      '<div class="f" style="margin-top:4px"><button class="btn peq" id="al-b">Buscar cargo y foto</button></div><div id="al-g"></div><div id="al-r"></div>' +
       '<input id="al-c" placeholder="Cargo" autocomplete="off"><input id="al-t" inputmode="tel" placeholder="Celular (para mandarle su WhatsApp)" autocomplete="off"><select id="al-k">' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
       '<input id="al-f" placeholder="Enlace de la foto (opcional)" autocomplete="off"><div class="m" id="al-m"></div>' +
       '<div class="f"><button class="btn peq sec" id="al-x">Cancelar</button><button class="btn peq" id="al-ok">Añadir</button></div></div>';
@@ -719,6 +719,7 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     n.oninput = function () { q('al-r').innerHTML = ''; if (q('al-c').value === puesto.c) q('al-c').value = ''; if (q('al-f').value === puesto.f) q('al-f').value = ''; seguro = false; q('al-m').textContent = ''; };
     q('al-b').onclick = function () {
       var nom = n.value.trim(), R = q('al-r'); if (nom.length < 4) return;
+      registro(nom);
       R.innerHTML = '<div class="m">Buscando…</div>';
       buscar(nom).then(function (L) {
         if (n.value.trim() !== nom) return;
@@ -731,6 +732,23 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
         }; });
       }).catch(function () { R.innerHTML = '<div class="m">No se pudo buscar. Puedes capturarlo a mano.</div>'; });
     };
+    // Registro público (Hoja 1): quien ya se apuntó aparece mientras escribes; al tocarlo se llenan nombre y celular
+    var rt = 0;
+    function registro(nom) {
+      var G = q('al-g'); clearTimeout(rt); if (nom.length < 4) { G.innerHTML = ''; return; }
+      api({ a: 'pr_inv_registro', k: K, nombre: nom }).then(function (r) {
+        if (n.value.trim() !== nom) return;
+        var L = (r && r.ok && r.r) || []; if (!L.length) { G.innerHTML = '<div class="m">No está en el registro público.</div>'; return; }
+        G.innerHTML = '<div class="m">En el registro público. Toca a la persona:</div>' + L.map(function (x, i) {
+          return '<button type="button" class="op" data-g="' + i + '"><i></i><span><b>' + esc(x.nombre) + '</b><span>' + esc([x.colonia, x.cel ? 'cel. terminado en ' + x.cel.slice(-4) : ''].filter(Boolean).join(' · ')) + '</span></span></button>'; }).join('');
+        G.querySelectorAll('.op').forEach(function (b) { b.onclick = function () {
+          var x = L[+b.dataset.g]; n.value = x.nombre; if (x.cel) q('al-t').value = x.cel; seguro = false; q('al-m').textContent = '';
+          G.querySelectorAll('.op').forEach(function (o) { o.classList.toggle('on', o === b); });
+        }; });
+      }).catch(function () { G.innerHTML = ''; });
+    }
+    n.addEventListener('input', function () { q('al-g').innerHTML = ''; clearTimeout(rt); rt = setTimeout(function () { registro(n.value.trim()); }, 600); });
+    if (n.value.trim().length >= 4) registro(n.value.trim());
     q('al-ok').onclick = function () {
       var ok = q('al-ok'), nom = n.value.trim().replace(/\s+/g, ' '), foto = q('al-f').value.trim(), M = q('al-m');
       if (nom.length < 4) { M.textContent = 'Falta el nombre.'; return; }
