@@ -580,7 +580,7 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     return Object.keys(AS).filter(function (k) { return AS[k].inv && AS[k].est === 'asignado'; }).sort().map(function (k) {
       var p = k.split('|'), a = AS[k];
       var x = INV[a.inv] || {}, nom = a.per === 'acomp' ? (x.nacomp || 'Acompañante') : x.nombre;
-      return [sn[p[0]], p[1], p[2], a.per === 'acomp' ? '' : ((CFG.fotos || {})[a.inv] || ''), iniciales(nom)];
+      return [sn[p[0]], p[1], p[2], a.per === 'acomp' ? '' : ((CFG.fotos || {})[a.inv] || ''), iniciales(nom), nom || ''];
     });
   }
   function manda(forzar) {
