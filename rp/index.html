@@ -54,6 +54,7 @@ function msg(x) {
   if (t.indexOf('{lugar}') < 0) t = t.indexOf('\n\nPara confirmar') >= 0 ? t.replace('\n\nPara confirmar', '{lugar}\n\nPara confirmar') : t.replace('{enlace}', '{enlace}{lugar}');   // plantillas guardadas antes
   return t.replace('{lugar}', l).replace('{nombre}', x.nombre.replace(/\s*\(.*\)\s*$/, '')).replace('{sede}', SEDE ? ', ' + SEDE : '').replace('{enlace}', enlace(x));
 }
+function conLugar(x) { var i = Number(x.id); return !!x.lugar && !(i >= 388 && i <= 403); }   // ya sentados, sin el gabinete
 function estado(x) { return x.estado === 'confirmó' ? 'confirmo' : x.estado === 'declinó' ? 'declino' : x.visto ? 'visto' : 'pendiente'; }
 var ROT = { confirmo: 'Confirmó', declino: 'Declinó', visto: 'Abrió, sin responder', pendiente: 'Sin abrir' };
 
@@ -66,10 +67,10 @@ function cargar(primera) {
 function pintar() {
   var n = D.length, c = D.filter(function (x) { return x.estado === 'confirmó'; }), ac = c.filter(function (x) { return x.acomp; }).length;
   var ent = D.reduce(function (s, x) { return s + (x.ent1 ? 1 : 0) + (x.ent2 ? 1 : 0); }, 0);
-  var cnt = { todos: n, pendiente: 0, visto: 0, confirmo: 0, declino: 0 }; D.forEach(function (x) { cnt[estado(x)]++; });
+  var cnt = { todos: n, pendiente: 0, visto: 0, confirmo: 0, declino: 0 }; D.forEach(function (x) { cnt[estado(x)]++; }); cnt.lugar = D.filter(conLugar).length;
   $('cifras').innerHTML = [['Invitados', n], ['Confirmaron', c.length], ['Acompañantes', ac], ['Asistentes esperados', c.length + ac], ['Declinaron', cnt.declino], ['Sin responder', cnt.pendiente + cnt.visto], ['Han entrado', ent]]
     .map(function (a) { return '<div><b>' + a[1] + '</b><span>' + a[0] + '</span></div>'; }).join('');
-  $('chips').innerHTML = [['todos', 'Todos'], ['pendiente', 'Sin abrir'], ['visto', 'Abrió, sin responder'], ['confirmo', 'Confirmaron'], ['declino', 'Declinaron'], ['quitados', 'Quitados']]
+  $('chips').innerHTML = [['todos', 'Todos'], ['lugar', 'Con lugar'], ['pendiente', 'Sin abrir'], ['visto', 'Abrió, sin responder'], ['confirmo', 'Confirmaron'], ['declino', 'Declinaron'], ['quitados', 'Quitados']]
     .map(function (a) { return '<button class="chip' + (FILTRO === a[0] ? ' on' : '') + '" data-f="' + a[0] + '">' + a[1] + ' (' + (a[0] === 'quitados' ? FUERA.length : cnt[a[0]]) + ')</button>'; }).join('');
   var cats = {}; D.forEach(function (x) { cats[x.cat] = 1; }); var sel = $('cat'), v = sel.value;
   sel.innerHTML = '<option value="">Todas las categorías</option>' + Object.keys(cats).sort().map(function (k) { return '<option>' + esc(k) + '</option>'; }).join(''); sel.value = v;
@@ -81,7 +82,7 @@ function pintar() {
   }
   $('selTodos').style.display = '';
   var L = D.filter(function (x) {
-    return (FILTRO === 'todos' || estado(x) === FILTRO) && (!sel.value || x.cat === sel.value) &&
+    return (FILTRO === 'todos' || (FILTRO === 'lugar' ? conLugar(x) : estado(x) === FILTRO)) && (!sel.value || x.cat === sel.value) &&
       (!q || (x.nombre + ' ' + x.cargo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q) >= 0);
   });
   $('cuenta').textContent = L.length + ' de ' + n;
