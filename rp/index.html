@@ -50,7 +50,7 @@ function pila(n) { var t = String(n).replace(/\([^)]*\)/g, ' ').trim().replace(/
 function enlace(x) { var s = plano(pila(x.nombre)).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return location.origin + (SLUGS.indexOf(s) >= 0 ? '/para/' + s + '/' : '/invitado/') + '?t=' + x.t; }
 // saludos:fin
 function msg(x) {
-  var t = $('plantilla').value, l = x.lugar ? '\n\nSu lugar: ' + x.lugar + (x.lugar2 ? '\nAcompañante: ' + x.lugar2 : '') : '';
+  var t = $('plantilla').value, l = '';   // el lugar ya queda asignado en el sistema, pero no se le dice al invitado
   if (t.indexOf('{lugar}') < 0) t = t.indexOf('\n\nPara confirmar') >= 0 ? t.replace('\n\nPara confirmar', '{lugar}\n\nPara confirmar') : t.replace('{enlace}', '{enlace}{lugar}');   // plantillas guardadas antes
   return t.replace('{lugar}', l).replace('{nombre}', x.nombre.replace(/\s*\(.*\)\s*$/, '')).replace('{sede}', SEDE ? ', ' + SEDE : '').replace('{enlace}', enlace(x));
 }

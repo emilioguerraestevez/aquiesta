@@ -93,7 +93,7 @@ function pase(titulo, nombre, codigo, entro, nota) {
   d.querySelector('button').onclick = function () { descargar(titulo, nombre, codigo); };
   return d;
 }
-function lugar(l) { if (!l) return ''; var t = [l.area, l.sec, l.fila ? 'fila ' + l.fila : '', l.asiento ? 'asiento ' + l.asiento : ''].filter(String).join(' · '); return 'Tu lugar: ' + t + (l.puertas && l.puertas.length ? '. Entrada por ' + l.puertas.join(' o ') : '') + '.'; }
+function lugar(l) { return l && l.puertas && l.puertas.length ? 'Entrada por ' + l.puertas.join(' o ') + '.' : ''; }   // el asiento no se le dice al invitado
 function pintarOk(e) {
   var c = $('o-pases'); c.innerHTML = '';
   if (e.cat === 'Prensa') { document.querySelector('#v-ok .k').textContent = 'Acreditación de prensa'; document.querySelector('#v-ok h1').innerHTML = '<span class="cb">[</span> PRENSA <span class="cb">]</span>'; $('o-mod').classList.add('oculto'); }
