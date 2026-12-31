@@ -579,7 +579,8 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
     var sn = {}; ARENA.secs.forEach(function (s) { sn[s.id] = s.n; });
     return Object.keys(AS).filter(function (k) { return AS[k].inv && AS[k].est === 'asignado'; }).sort().map(function (k) {
       var p = k.split('|'), a = AS[k];
-      return [sn[p[0]], p[1], p[2], a.per === 'acomp' ? '' : ((CFG.fotos || {})[a.inv] || '')];
+      var x = INV[a.inv] || {}, nom = a.per === 'acomp' ? (x.nacomp || 'Acompañante') : x.nombre;
+      return [sn[p[0]], p[1], p[2], a.per === 'acomp' ? '' : ((CFG.fotos || {})[a.inv] || ''), iniciales(nom)];
     });
   }
   function manda(forzar) {
