@@ -393,7 +393,7 @@ function actualizaLista() {
   var fila = function (x) { var t = sinLugar(x), k = Object.keys(AS).filter(function (k) { return AS[k].inv === x.id && AS[k].per === 'inv'; })[0];
     return '<div class="it' + (x.cat === 'Familia' ? ' oro' : '') + (ELEG === x.id ? ' on' : '') + '" data-i="' + esc(x.id) + '"><span class="grip" title="Arrastra al mapa">⋮⋮</span>' + avatarHTML(x, 'inv').replace('class="ph"', 'class="ph s"') + '<b>' + esc(x.nombre) + '</b> ' + (t.inv ? '<span class="pill v">Lugar</span>' : '<span class="pill a">Sin lugar</span>') + (x.acomp ? (t.acomp ? '<span class="pill v">Acomp.</span>' : '<span class="pill a">Acomp. sin lugar</span>') : '') + '<small>' + (k ? '<b>' + esc(lugarTxt(k)) + '</b><br>' : '') + esc(x.cargo || x.cat) + ' · ' + esc(x.estado || 'pendiente') + '</small></div>'; };
   $('lst').innerHTML = L.map(fila).join('') || '<div class="it mut">' + (q ? 'Sin resultados' : 'No falta nadie') + '</div>';
-  YA.sort(function (a, b) { return norm(a.nombre) < norm(b.nombre) ? -1 : 1; });
+  YA.sort(function (a, b) { var fa = a.cat === 'Familia' ? 0 : 1, fb = b.cat === 'Familia' ? 0 : 1; return fa - fb || (norm(a.nombre) < norm(b.nombre) ? -1 : 1); });   // familia primero
   $('lst2').innerHTML = YA.map(fila).join('') || '<div class="it mut">Todavía nadie</div>';
   $('n-falta').textContent = F.length; $('n-ya').textContent = YA.length;
   var lm = $('lmas'); if (lm) { lm.innerHTML = '<span class="mut">Mostrando ' + L.length + ' de ' + F.length + (q ? ' (filtrado de ' + INVL.length + ')' : ' que faltan') + '</span>' + (F.length > L.length ? '<button type="button" id="b-vermas" class="btn peq">Mostrar más</button>' : ''); var bm = $('b-vermas'); if (bm) bm.onclick = function () { var L0 = $('lst'), n0 = L0.querySelectorAll('.it[data-i]').length; LIM += 60; actualizaLista(); var its2 = L0.querySelectorAll('.it[data-i]'); if (its2[n0]) L0.scrollTop = its2[n0].getBoundingClientRect().top - L0.getBoundingClientRect().top + L0.scrollTop - 8; }; }
@@ -609,6 +609,48 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
   barra.appendChild(b);
 })();
 
+
+/* arrastrar el circulito de alguien ya sentado a otro lugar (si está ocupado, se intercambian) */
+(function () {
+  var mapa = document.getElementById('mapa'), M = null; if (!mapa) return;
+  function cerca(e) {
+    var r = mapa.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return null;
+    var p = aSVG(e.clientX, e.clientY), mejor = null, d = SR * 1.6;
+    Object.keys(SEATS).forEach(function (k) { var q = SEATS[k], x = Math.hypot(q.x - p.x, q.y - p.y); if (x < d) { d = x; mejor = k; } });
+    return mejor;
+  }
+  function quita() { if (M && M.el) M.el.remove(); M = null; }
+  mapa.addEventListener('pointerdown', function (e) {
+    if (M) return quita();                                      // segundo dedo: es zoom, no arrastre
+    if (e.button > 0 || lazo || e.shiftKey || !window.SVG || !window.SVG.contains(e.target)) return;
+    var k = cerca(e), a = k && AS[k]; if (!a || !a.inv || a.est !== 'asignado') return;
+    M = { k: k, id: e.pointerId, x: e.clientX, y: e.clientY, el: null };
+  }, true);
+  window.addEventListener('pointermove', function (e) {
+    if (!M || e.pointerId !== M.id) return;
+    e.stopPropagation();                                        // el mapa no se mueve mientras cargas a alguien
+    if (!M.el) {
+      if (Math.hypot(e.clientX - M.x, e.clientY - M.y) < 6) return;
+      var x = INV[AS[M.k].inv] || {}; DR = null; cierraPop(); $('tip').style.display = 'none';
+      M.el = document.createElement('div'); M.el.textContent = iniciales(x.nombre);
+      M.el.style.cssText = 'position:fixed;z-index:99;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;pointer-events:none;display:flex;align-items:center;justify-content:center;font:700 13px var(--sf);border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45);' + (x.cat === 'Familia' ? 'background:#d4a93c;color:#3a2a05' : 'background:#ff9f0a;color:#fff');
+      document.body.appendChild(M.el);
+    }
+    M.el.style.left = e.clientX + 'px'; M.el.style.top = e.clientY + 'px'; e.stopPropagation();
+  }, true);
+  window.addEventListener('pointerup', function (e) {
+    if (!M || e.pointerId !== M.id) return;
+    var m = M; quita(); if (!m.el) return;                       // no se movió: es un clic normal
+    e.stopPropagation(); delete PT[e.pointerId]; DR = null;
+    var d = cerca(e), a = AS[m.k]; if (!d || d === m.k || !a) return;
+    var b = AS[d]; if (b && b.est === 'bloqueado') return aviso('Ese asiento está bloqueado.', 2500);
+    var its = [{ k: d, inv: a.inv, per: a.per, est: 'asignado', nota: a.nota || '' }], cambio = !!(b && b.inv);
+    if (cambio) its.push({ k: m.k, inv: b.inv, per: b.per, est: 'asignado', nota: b.nota || '' });
+    var nom = (INV[a.inv] || {}).nombre || '';
+    guardarAsientos(its, cambio).then(function (r) { if (r.ok) { pintar(); aviso(cambio ? 'Intercambiados' : nom + ' → ' + lugarTxt(d), 3000); } });
+  }, true);
+  window.addEventListener('pointercancel', quita, true);
+})();
 /* interruptor de fotos e iniciales sobre los asientos */
 (function () {
   var barra = document.querySelector('#mapa .tools'); if (!barra || document.getElementById('b-fotos')) return;
