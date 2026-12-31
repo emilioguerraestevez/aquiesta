@@ -604,9 +604,22 @@ setInterval(function () { if (K && !$('app').classList.contains('oculto') && !(d
   setInterval(manda, 700);
   var barra = document.querySelector('#mapa .tools'); if (!barra || document.getElementById('b-3d')) return;
   var b = document.createElement('button'); b.type = 'button'; b.id = 'b-3d'; b.textContent = 'Ver en 3D';
-  b.title = 'Abre la arena en otra pestaña y se va llenando conforme asignas';
-  b.onclick = function () { W = window.open(O + '/arena/', 'arena3d'); antes = ''; };
+  b.title = 'La arena con tus invitados, aquí mismo';
+  var capa = null;                                           // se oculta, no se destruye: así no pide la clave otra vez
+  function abre3d() {
+    if (!capa) {
+      capa = document.createElement('div'); capa.style.cssText = 'position:fixed;inset:0;z-index:2000;background:#fff';
+      var f = document.createElement('iframe'); f.src = O + '/arena/'; f.title = 'Arena 3D'; f.style.cssText = 'width:100%;height:100%;border:0';
+      var v = document.createElement('button'); v.type = 'button'; v.textContent = '← Seater';
+      v.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#1d1d1f;color:#fff;font:600 14px -apple-system,Arial,sans-serif;cursor:pointer';
+      v.onclick = function () { capa.style.display = 'none'; if (location.hash === '#3d') history.replaceState(null, '', location.pathname); };
+      capa.appendChild(f); capa.appendChild(v); document.body.appendChild(capa); antes = '';
+    }
+    capa.style.display = '';
+  }
+  b.onclick = abre3d;
   barra.appendChild(b);
+  if (location.hash === '#3d') var espera = setInterval(function () { if (document.getElementById('mapa').dataset.ok) { clearInterval(espera); abre3d(); } }, 300);
 })();
 
 
